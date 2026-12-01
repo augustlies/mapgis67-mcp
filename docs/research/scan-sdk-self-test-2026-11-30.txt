@@ -1,0 +1,1 @@
+synthetic scanner test passed (temporary inputs only; no SDK scanned)

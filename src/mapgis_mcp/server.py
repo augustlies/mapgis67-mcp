@@ -1,0 +1,200 @@
+from __future__ import annotations
+
+import argparse
+import asyncio
+from pathlib import Path
+from typing import Any
+
+from mcp.server import MCPServer
+from mcp.types import ToolAnnotations
+from pydantic import BaseModel, Field
+
+from .bridge_client import call_bridge
+from .errors import ERRORS, MapGISError
+from .models import (
+    AppendData, AttributeUpdate, Backend, CRSData, DiagnoseData, DeleteData, ExportData,
+    ExportFormat, Feature, JobStatusData, LayerInfoData, QueryData, RegionBuildData,
+    ReprojectData, ToolResult, TopologyCheckData, TopologyRule, UpdateData,
+)
+from .path_policy import validate_workspace_path
+
+
+server = MCPServer(
+    name="mapgis67-mcp",
+    version="0.1.0",
+    instructions="MapGIS 6.7 control plane. Tool results identify the backend as simulated until a verified Windows Worker bridge is connected.",
+)
+
+READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
+WRITE = ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=False)
+OUTPUT = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False)
+
+
+async def execute(
+    method: str,
+    params: dict[str, Any],
+    output_model: type[BaseModel],
+    *,
+    inputs: tuple[str, ...] = (),
+    outputs: tuple[str, ...] = (),
+    must_differ: tuple[str, str] | None = None,
+) -> ToolResult:
+    try:
+        checked = dict(params)
+        artifacts = []
+        for field in inputs:
+            checked[field] = str(validate_workspace_path(checked[field]))
+            artifacts.append(Path(checked[field]))
+        for field in outputs:
+            checked[field] = str(validate_workspace_path(checked[field], output=True))
+        if must_differ and checked[must_differ[0]] == checked[must_differ[1]]:
+            raise MapGISError("ERR_INVALID_ARGUMENT", "Input and output paths must be different", "Choose a new output path and preserve the original source layer.")
+        response = await call_bridge(method, checked, artifacts)
+        data = response.get("data", {})
+        status = response.get("status", "succeeded")
+        simulated = bool(response.get("simulated", True))
+        # Preserve transport/provenance metadata from the bridge. A real Worker
+        # that reports session/pid evidence must not be relabelled as simulated.
+        provenance = {key: value for key, value in response.items()
+                      if key in {"backend", "bridge_platform", "worker_pid", "session_id"}}
+        return ToolResult(simulated=simulated, operation=method, status=status,
+                          data=output_model.model_validate(data), error=response.get("error"), **provenance)
+    except MapGISError as exc:
+        return ToolResult(
+            simulated=True,
+            operation=method,
+            status="failed",
+            data=output_model(),
+            error={"code": exc.code, "message": exc.message, "hint": exc.hint},
+        )
+    except (KeyError, TypeError, ValueError) as exc:
+        payload = ERRORS["ERR_INVALID_ARGUMENT"]
+        return ToolResult(
+            simulated=True,
+            operation=method,
+            status="failed",
+            data=output_model(),
+            error={"code": "ERR_INVALID_ARGUMENT", "message": str(exc) or payload[1], "hint": payload[2]},
+        )
+
+
+@server.tool(annotations=READ_ONLY, description="Check MCP-to-bridge health and expose Worker, licence, dongle, session, and staging diagnostics.")
+async def mapgis_diagnose(check_dongle: bool = False) -> ToolResult[DiagnoseData]:
+    return await execute("mapgis.diagnose", {"check_dongle": check_dongle}, DiagnoseData)
+
+
+@server.tool(annotations=READ_ONLY, description="Inspect a MapGIS vector layer and return its type, counts, fields, bbox, and CRS summary.")
+async def mapgis_inspect_layer(path: str, backend: Backend = "auto") -> ToolResult[LayerInfoData]:
+    return await execute("mapgis.inspect_layer", {"path": path, "backend": backend}, LayerInfoData, inputs=("path",))
+
+
+@server.tool(annotations=READ_ONLY, description="Query features with an optional where expression or bbox and bounded pagination.")
+async def mapgis_query_features(
+    path: str,
+    where: str | None = None,
+    bbox: list[float] | None = Field(default=None, min_length=4, max_length=4),
+    limit: int = Field(default=100, ge=1, le=1000),
+    offset: int = Field(default=0, ge=0),
+    include_geometry: bool = False,
+) -> ToolResult[QueryData]:
+    return await execute("mapgis.query_features", {"path": path, "where": where, "bbox": bbox, "limit": limit, "offset": offset, "include_geometry": include_geometry}, QueryData, inputs=("path",))
+
+
+@server.tool(annotations=READ_ONLY, description="Read a MapGIS layer's native coordinate reference parameters and EPSG hint.")
+async def mapgis_get_crs(path: str) -> ToolResult[CRSData]:
+    return await execute("mapgis.get_crs", {"path": path}, CRSData, inputs=("path",))
+
+
+@server.tool(annotations=WRITE, description="Update attributes by stable entity ID. Dry-run defaults to true. Writes may target a separate output file.")
+async def mapgis_update_attributes(
+    path: str,
+    updates: list[AttributeUpdate],
+    output_path: str | None = None,
+    dry_run: bool = True,
+    pack_on_save: bool = True,
+) -> ToolResult[UpdateData]:
+    params = {"path": path, "updates": [item.model_dump() for item in updates], "output_path": output_path, "dry_run": dry_run, "pack_on_save": pack_on_save}
+    return await execute("mapgis.update_attributes", params, UpdateData, inputs=("path",), outputs=(("output_path",) if output_path else ()))
+
+
+@server.tool(annotations=WRITE, description="Append point, line, or region features to a layer, optionally writing to a separate output.")
+async def mapgis_append_features(
+    path: str,
+    features: list[Feature],
+    output_path: str | None = None,
+    create_if_missing: bool = False,
+) -> ToolResult[AppendData]:
+    params = {"path": path, "features": [item.model_dump() for item in features], "output_path": output_path, "create_if_missing": create_if_missing}
+    if create_if_missing:
+        if output_path:
+            return await execute("mapgis.append_features", params, AppendData, outputs=("path", "output_path"))
+        return await execute("mapgis.append_features", params, AppendData, outputs=("path",))
+    return await execute("mapgis.append_features", params, AppendData, inputs=("path",), outputs=(("output_path",) if output_path else ()))
+
+
+@server.tool(annotations=WRITE, description="Soft-delete features by entity ID, optionally compacting the layer.")
+async def mapgis_delete_features(path: str, ent_ids: list[int], compact: bool = True, confirm_token: str | None = None) -> ToolResult[DeleteData]:
+    return await execute("mapgis.delete_features", {"path": path, "ent_ids": ent_ids, "compact": compact, "confirm_token": confirm_token}, DeleteData, inputs=("path",))
+
+
+@server.tool(annotations=OUTPUT, description="Reproject to a new output layer. In-place output is rejected by the bridge contract.")
+async def mapgis_reproject_layer(
+    input_path: str,
+    output_path: str,
+    target_crs_params: dict[str, Any],
+    source_crs_override: dict[str, Any] | None = None,
+) -> ToolResult[ReprojectData]:
+    return await execute("mapgis.reproject_layer", {"input_path": input_path, "output_path": output_path, "target_crs_params": target_crs_params, "source_crs_override": source_crs_override}, ReprojectData, inputs=("input_path",), outputs=("output_path",), must_differ=("input_path", "output_path"))
+
+
+@server.tool(annotations=READ_ONLY, description="Check selected topology rules; large jobs may return a job_id for polling.")
+async def mapgis_topology_check(
+    path: str,
+    rules: list[TopologyRule],
+    tolerance: float = Field(default=0.0, ge=0),
+    async_mode: bool = False,
+) -> ToolResult[TopologyCheckData]:
+    return await execute("mapgis.topology_check", {"path": path, "rules": rules, "tolerance": tolerance, "async_mode": async_mode}, TopologyCheckData, inputs=("path",))
+
+
+@server.tool(annotations=OUTPUT, description="Build regions from a line layer and write a new .wp output, normally as an asynchronous job.")
+async def mapgis_topology_build_regions(
+    input_wl_path: str,
+    output_wp_path: str,
+    auto_clip: bool = True,
+    min_line_length: float = Field(default=0.0, ge=0),
+    async_mode: bool = True,
+) -> ToolResult[RegionBuildData]:
+    return await execute("mapgis.topology_build_regions", {"input_wl_path": input_wl_path, "output_wp_path": output_wp_path, "auto_clip": auto_clip, "min_line_length": min_line_length, "async_mode": async_mode}, RegionBuildData, inputs=("input_wl_path",), outputs=("output_wp_path",))
+
+
+@server.tool(annotations=READ_ONLY, description="Poll the state, progress, elapsed time, and output path of an asynchronous operation.")
+async def mapgis_get_job_status(job_id: str) -> ToolResult[JobStatusData]:
+    return await execute("mapgis.get_job_status", {"job_id": job_id}, JobStatusData)
+
+
+@server.tool(annotations=OUTPUT, description="Export to GeoPackage, Shapefile, or GeoJSON.")
+async def mapgis_export_standard(
+    input_path: str,
+    output_path: str,
+    format: ExportFormat,
+    scale_factor: float | None = None,
+    wkid: int | None = None,
+) -> ToolResult[ExportData]:
+    return await execute("mapgis.export_standard", {"input_path": input_path, "output_path": output_path, "format": format, "scale_factor": scale_factor, "wkid": wkid}, ExportData, inputs=("input_path",), outputs=("output_path",))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="MapGIS 6.7 MCP server")
+    parser.add_argument("--transport", choices=("stdio", "http"), default="stdio")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+    if args.transport == "stdio":
+        asyncio.run(server.run_stdio_async())
+    else:
+        asyncio.run(server.run_streamable_http_async(host=args.host, port=args.port, stateless_http=True, json_response=True))
+
+
+if __name__ == "__main__":
+    main()

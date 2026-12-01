@@ -1,0 +1,38 @@
+services:
+  windows:
+    image: docker.io/dockurr/windows:latest
+    container_name: mapgis67-windows
+    environment:
+      VERSION: "10l"
+      CPU_CORES: "4"
+      RAM_SIZE: "8G"
+      DISK_SIZE: "100G"
+      USERNAME: ${MAPGIS_WINDOWS_USERNAME:-MapGISAdmin}
+      PASSWORD: ${MAPGIS_WINDOWS_PASSWORD:?Set MAPGIS_WINDOWS_PASSWORD outside the repository}
+    devices:
+      - /dev/kvm:/dev/kvm
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    mem_limit: 10g
+    ports:
+      - "127.0.0.1:2222:22/tcp"
+      - "127.0.0.1:18765:18765/tcp"
+      - "127.0.0.1:8006:8006/tcp"
+      - "127.0.0.1:${MAPGIS_RDP_HOST_PORT:-3389}:3389/tcp"
+      - "127.0.0.1:${MAPGIS_RDP_HOST_PORT:-3389}:3389/udp"
+    volumes:
+      - mapgis_windows:/storage
+      - ./shared:/shared:ro
+      - ./oem:/oem:ro
+    networks:
+      - mapgis_bridge
+    restart: unless-stopped
+    stop_grace_period: 2m
+
+volumes:
+  mapgis_windows:
+
+networks:
+  mapgis_bridge:
+    driver: bridge

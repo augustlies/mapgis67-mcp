@@ -1,0 +1,383 @@
+{
+  "backend": {
+    "distribution": "mapgis2shp",
+    "version": "2.7.3",
+    "import_name": "pymapgis"
+  },
+  "runtime": {
+    "python": "3.11.2",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "input_directory": "/tmp/mapgis67-sdk-20261130/site-packages/pymapgis/testing/fixtures/testdata",
+  "input_mutated": false,
+  "exports_retained": false,
+  "temporary_export_count": 14,
+  "layers": [
+    {
+      "file": "LDZOFBA002.WL",
+      "sha256": "120afd623c772cf84f6ff3d42278d2b2e9154ec59667b5ada968e35d35924768",
+      "features": 5327,
+      "geometry_family": "LINE",
+      "geometry_types": [
+        "LineString"
+      ],
+      "bbox": [
+        615530.8022909295,
+        3735141.4361675447,
+        627277.7555708406,
+        3749149.321715857
+      ],
+      "crs": "+proj=tmerc +lat_0=0 +lon_0=-117.0 +k=0.9996 +x_0=500000 +y_0=0 +datum=WGS84 +units=m +no_defs +type=crs",
+      "attribute_fields": [
+        "ID",
+        "长度",
+        "FEATUREID",
+        "CHFCAC",
+        "GZBD",
+        "PKIGJ",
+        "AUX_LTYPE",
+        "TRANSPAR",
+        "L_TAG",
+        "L_SYMB",
+        "L_DEF",
+        "FEAT_TYPE",
+        "source_id"
+      ],
+      "soft_delete_fields_found": [],
+      "soft_delete_status": "not exercised: no recognized soft-delete field in this fixture",
+      "exports": {
+        "GPKG": {
+          "output_bytes": 6336512,
+          "reopened_features": 5327,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        },
+        "GeoJSON": {
+          "output_bytes": 12025456,
+          "reopened_features": 5327,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        }
+      }
+    },
+    {
+      "file": "LDZOFBA003.WL",
+      "sha256": "bb28d82f862f3bd9508e30d9d29c96c507e26c7d7cc383cc9f1e7d484ec6cc5f",
+      "features": 664,
+      "geometry_family": "LINE",
+      "geometry_types": [
+        "LineString"
+      ],
+      "bbox": [
+        615597.2225048695,
+        3735166.0269283485,
+        627199.6874550349,
+        3749090.1456204443
+      ],
+      "crs": "+proj=tmerc +lat_0=0 +lon_0=-117.0 +k=0.9996 +x_0=500000 +y_0=0 +datum=WGS84 +units=m +no_defs +type=crs",
+      "attribute_fields": [
+        "ID",
+        "长度",
+        "FEATUREID",
+        "CHFCAC",
+        "GZBD",
+        "PKIGJ",
+        "AUX_LTYPE",
+        "TRANSPAR",
+        "L_TAG",
+        "L_SYMB",
+        "L_DEF",
+        "FEAT_TYPE",
+        "source_id"
+      ],
+      "soft_delete_fields_found": [],
+      "soft_delete_status": "not exercised: no recognized soft-delete field in this fixture",
+      "exports": {
+        "GPKG": {
+          "output_bytes": 643072,
+          "reopened_features": 664,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        },
+        "GeoJSON": {
+          "output_bytes": 909999,
+          "reopened_features": 664,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        }
+      }
+    },
+    {
+      "file": "LDZOFBA016.WT",
+      "sha256": "fb7106b7216f115d2c853e74306c7f73fe4cb8bbd53765ee4248475d79a6997b",
+      "features": 23,
+      "geometry_family": "POINT",
+      "geometry_types": [
+        "Point"
+      ],
+      "bbox": [
+        618315.9361355434,
+        3735283.0913208653,
+        627121.7940658722,
+        3748456.283860047
+      ],
+      "crs": "+proj=tmerc +lat_0=0 +lon_0=-117.0 +k=0.9996 +x_0=500000 +y_0=0 +datum=WGS84 +units=m +no_defs +type=crs",
+      "attribute_fields": [
+        "ID",
+        "FEATUREID",
+        "CHFCAC",
+        "GZBBGA",
+        "GZBBAC",
+        "GZBBAD",
+        "GZBBAB",
+        "CHFCEC",
+        "CHFCED",
+        "P_TAG",
+        "P_SYMB",
+        "P_STRIKE",
+        "P_DIP",
+        "P_DIPDIR",
+        "P_PLUNGE",
+        "P_BEARING",
+        "P_SOURCE",
+        "PTTYPE",
+        "source_id"
+      ],
+      "soft_delete_fields_found": [],
+      "soft_delete_status": "not exercised: no recognized soft-delete field in this fixture",
+      "exports": {
+        "GPKG": {
+          "output_bytes": 114688,
+          "reopened_features": 23,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        },
+        "GeoJSON": {
+          "output_bytes": 24856,
+          "reopened_features": 23,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        }
+      }
+    },
+    {
+      "file": "LDZOFBB001.WP",
+      "sha256": "ce0a135d406fc455caf072a10d9506bf0eb5801c789ae7ba964cb8b6ce684161",
+      "features": 1932,
+      "geometry_family": "POLYGON",
+      "geometry_types": [
+        "MultiPolygon",
+        "Polygon"
+      ],
+      "bbox": [
+        615530.8022909295,
+        3735203.7172080087,
+        627262.4215526541,
+        3749149.321715857
+      ],
+      "crs": "+proj=tmerc +lat_0=0 +lon_0=-117.0 +k=0.9996 +x_0=500000 +y_0=0 +datum=WGS84 +units=m +no_defs +type=crs",
+      "attribute_fields": [
+        "ID",
+        "周长",
+        "面积",
+        "FEATUREID",
+        "CHFCAC",
+        "QDUECD",
+        "QDUECC",
+        "PATTERN_H",
+        "PATTERN_W",
+        "PATTERN_C",
+        "LABL",
+        "PLABL",
+        "SHDPS",
+        "SHDFIL",
+        "NAME",
+        "source_id"
+      ],
+      "soft_delete_fields_found": [],
+      "soft_delete_status": "not exercised: no recognized soft-delete field in this fixture",
+      "exports": {
+        "GPKG": {
+          "output_bytes": 5685248,
+          "reopened_features": 1932,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        },
+        "GeoJSON": {
+          "output_bytes": 13728429,
+          "reopened_features": 1932,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        }
+      }
+    },
+    {
+      "file": "LDZOFBB002.WP",
+      "sha256": "b4350f354e77f7cebcc8d90c97022e7534e8f4fea6e77126df0ffb00e16f5433",
+      "features": 9,
+      "geometry_family": "POLYGON",
+      "geometry_types": [
+        "MultiPolygon",
+        "Polygon"
+      ],
+      "bbox": [
+        616401.8160165654,
+        3741573.4277628865,
+        619233.0260975938,
+        3746302.5088202115
+      ],
+      "crs": "+proj=tmerc +lat_0=0 +lon_0=-117.0 +k=0.9996 +x_0=500000 +y_0=0 +datum=WGS84 +units=m +no_defs +type=crs",
+      "attribute_fields": [
+        "ID",
+        "周长",
+        "面积",
+        "FEATUREID",
+        "CHFCAC",
+        "QDUECD",
+        "QDUECC",
+        "PATTERN_H",
+        "PATTERN_W",
+        "PATTERN_C",
+        "LABL",
+        "PLABL",
+        "SHDPS",
+        "SHDFIL",
+        "NAME",
+        "source_id"
+      ],
+      "soft_delete_fields_found": [],
+      "soft_delete_status": "not exercised: no recognized soft-delete field in this fixture",
+      "exports": {
+        "GPKG": {
+          "output_bytes": 114688,
+          "reopened_features": 9,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        },
+        "GeoJSON": {
+          "output_bytes": 39122,
+          "reopened_features": 9,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        }
+      }
+    },
+    {
+      "file": "LDZOFBB003.WP",
+      "sha256": "b79d53bd4d5905e8b2408fa8ba3f0b59d264d537a2bf5dba65f4ef55c45aaf82",
+      "features": 461,
+      "geometry_family": "POLYGON",
+      "geometry_types": [
+        "MultiPolygon",
+        "Polygon"
+      ],
+      "bbox": [
+        615574.2921075318,
+        3735141.4361675447,
+        627123.3597530195,
+        3749114.6371193808
+      ],
+      "crs": "+proj=tmerc +lat_0=0 +lon_0=-117.0 +k=0.9996 +x_0=500000 +y_0=0 +datum=WGS84 +units=m +no_defs +type=crs",
+      "attribute_fields": [
+        "ID",
+        "周长",
+        "面积",
+        "FEATUREID",
+        "CHFCAC",
+        "QDUECD",
+        "QDUECC",
+        "PATTERN_H",
+        "PATTERN_W",
+        "PATTERN_C",
+        "LABL",
+        "PLABL",
+        "SHDPS",
+        "SHDFIL",
+        "NAME",
+        "source_id"
+      ],
+      "soft_delete_fields_found": [],
+      "soft_delete_status": "not exercised: no recognized soft-delete field in this fixture",
+      "exports": {
+        "GPKG": {
+          "output_bytes": 950272,
+          "reopened_features": 461,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        },
+        "GeoJSON": {
+          "output_bytes": 1953447,
+          "reopened_features": 461,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        }
+      }
+    },
+    {
+      "file": "LDZOFBB004.WP",
+      "sha256": "99223e14ea920dd1acc349494aa51f035c648cf0d232a952930b99846a8397d1",
+      "features": 96,
+      "geometry_family": "POLYGON",
+      "geometry_types": [
+        "MultiPolygon",
+        "Polygon"
+      ],
+      "bbox": [
+        616690.8623913047,
+        3735192.7372825188,
+        627277.7555708406,
+        3748647.036157299
+      ],
+      "crs": "+proj=tmerc +lat_0=0 +lon_0=-117.0 +k=0.9996 +x_0=500000 +y_0=0 +datum=WGS84 +units=m +no_defs +type=crs",
+      "attribute_fields": [
+        "ID",
+        "周长",
+        "面积",
+        "FEATUREID",
+        "CHFCAC",
+        "QDUECD",
+        "QDUECC",
+        "PATTERN_H",
+        "PATTERN_W",
+        "PATTERN_C",
+        "LABL",
+        "PLABL",
+        "SHDPS",
+        "SHDFIL",
+        "NAME",
+        "source_id"
+      ],
+      "soft_delete_fields_found": [],
+      "soft_delete_status": "not exercised: no recognized soft-delete field in this fixture",
+      "exports": {
+        "GPKG": {
+          "output_bytes": 454656,
+          "reopened_features": 96,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        },
+        "GeoJSON": {
+          "output_bytes": 911114,
+          "reopened_features": 96,
+          "attribute_values_equal": true,
+          "geometries_equal": true,
+          "crs": "EPSG:32611"
+        }
+      }
+    }
+  ]
+}

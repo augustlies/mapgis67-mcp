@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mapgis.example.invalid/protocol/rpc_schema.json",
+  "title": "MapGIS Linux-to-Windows Bridge JSON-RPC Contract",
+  "description": "Custom reliable TCP binding for JSON-RPC 2.0. The bridge is a private network service and requires runtime token authentication.",
+  "type": "object",
+  "additionalProperties": true,
+  "definitions": {
+    "frame": {
+      "description": "One UTF-8 JSON-RPC object followed by LF (0x0A). CRLF is accepted. The JSON bytes before LF are limited to 8 MiB. A connection may carry multiple frames.",
+      "type": "object",
+      "properties": {
+        "jsonrpc": {"const": "2.0"},
+        "id": {"oneOf": [{"type": "string"}, {"type": "integer"}]},
+        "method": {"type": "string", "minLength": 1},
+        "params": {"type": "object"},
+        "auth": {
+          "type": "object",
+          "required": ["token"],
+          "properties": {"token": {"type": "string", "minLength": 1}},
+          "additionalProperties": false
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/artifact"}
+        }
+      },
+      "required": ["jsonrpc", "id", "method", "params", "auth", "artifacts"]
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}
+      },
+      "required": ["path", "sha256"],
+      "additionalProperties": false
+    },
+    "success": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {"const": "2.0"},
+        "id": {"oneOf": [{"type": "string"}, {"type": "integer"}]},
+        "result": {"type": "object"}
+      },
+      "required": ["jsonrpc", "id", "result"],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {"const": "2.0"},
+        "id": {"oneOf": [{"type": "string"}, {"type": "integer"}, {"type": "null"}]},
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {"type": "integer"},
+            "message": {"type": "string"},
+            "data": {
+              "type": "object",
+              "properties": {
+                "code": {"$ref": "#/$defs/errorCode"},
+                "message": {"type": "string"},
+                "hint": {"type": "string"}
+              },
+              "required": ["code", "message", "hint"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["code", "message", "data"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["jsonrpc", "id", "error"],
+      "additionalProperties": false
+    },
+    "errorCode": {
+      "type": "string",
+      "enum": [
+        "ERR_AUTHENTICATION_FAILED", "ERR_PATH_OUT_OF_WORKSPACE", "ERR_PATH_SYMLINK",
+        "ERR_PATH_PARENT_MISSING", "ERR_PATH_INVALID", "ERR_HASH_MISMATCH",
+        "ERR_BRIDGE_TIMEOUT", "ERR_BRIDGE_UNAVAILABLE", "ERR_FRAME_TOO_LARGE",
+        "ERR_BRIDGE_PROTOCOL", "ERR_WORKER_SESSION_INVALID", "ERR_SDK_DONGLE_NOT_FOUND",
+        "ERR_MODAL_DIALOG_BLOCKED", "ERR_WORKER_CRASHED_DUMP_CAPTURED", "ERR_JOB_NOT_FOUND",
+        "ERR_INVALID_ARGUMENT", "ERR_INTERNAL"
+      ]
+    }
+  },
+  "$defs": {
+    "artifact": {"$ref": "#/definitions/artifact"},
+    "errorCode": {"$ref": "#/definitions/errorCode"}
+  },
+  "x-mapgis-contract": {
+    "encoding": "UTF-8",
+    "framing": "newline-delimited JSON, one JSON-RPC message per line; LF is the terminator and CRLF is accepted",
+    "max_frame_bytes": 8388608,
+    "partial_frames": "The receiver buffers until LF. A peer that does not finish a frame within 15 seconds is closed. Frames exceeding the byte cap are rejected and the connection is closed.",
+    "request_timeout_seconds": 15,
+    "auth": "Each request carries auth.token. The expected value is injected via MAPGIS_BRIDGE_TOKEN and is never stored in source control.",
+    "sha256": "The MCP process hashes each existing input file and sends artifacts[].path plus its lowercase SHA-256. The bridge recomputes the digest before dispatch and returns ERR_HASH_MISMATCH on mismatch.",
+    "jobs": "Long operations return result.data.job_id. mapgis.get_job_status accepts job_id and reports pending, running, succeeded, or failed plus progress, elapsed_ms, and output_path.",
+    "error_mapping": "JSON-RPC error.code carries a stable negative integer and error.data carries stable code, readable message, and corrective hint. Tool-level failures are returned as simulated structured results with status=failed and the same code/message/hint fields.",
+    "methods": [
+      "mapgis.diagnose", "mapgis.inspect_layer", "mapgis.query_features", "mapgis.get_crs",
+      "mapgis.update_attributes", "mapgis.append_features", "mapgis.delete_features",
+      "mapgis.reproject_layer", "mapgis.topology_check", "mapgis.topology_build_regions",
+      "mapgis.get_job_status", "mapgis.export_standard"
+    ]
+  }
+}
