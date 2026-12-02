@@ -2,11 +2,11 @@
 
 日期：2026-12-01
 仓库：https://github.com/augustlies/mapgis67-mcp （私有，分支 `master`）
-提交：`8785a23`
+提交：本次整理前核实的基线 HEAD `9b8d0b349475b339c980c2431ef37c5e8efde018`（Add developer handoff document）；本文件本次改动尚未提交。旧 `8785a23` 是原交接基线。
 
 ## 一句话现状
 
-MCP 控制面已完整实现；真实 Windows Bridge 链路已实测打通；12 个真实 MapGIS 样本可只读解析。**真正的 MapGIS SDK ABI、交互 Worker 和写回仍未实现**，这是剩余工作的核心。
+MCP 控制面已完整实现；本文档历史记录中曾有一次真实 Windows Bridge 链路成功（仅历史记载，不是当前可用证明）；12 个真实 MapGIS 样本可只读解析。**真正的 MapGIS SDK ABI、交互 Worker 和写回仍未实现**，这是剩余工作的核心。
 
 ## 已经做好的
 
@@ -22,7 +22,7 @@ MCP 控制面已完整实现；真实 Windows Bridge 链路已实测打通；12 
 ## 已实测证据（不是推测）
 
 - 常规测试：`cd /tmp/mapgis67-mcp-work && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.runtime:src python3 -m pytest -q -p no:cacheprovider` → `13 passed, 1 skipped`。
-- 真实 Bridge 链路：Windows 上 Python 3.14.2 启动 `real_bridge.py`（自包含版）监听 `127.0.0.1:18765`；Titan 用 `-L 127.0.0.1:18765:127.0.0.1:18765` 本地转发；`mapgis.diagnose` 返回 `bridge_platform: Windows-11-10.0.26300-SP0`。会话结束后进程、临时密钥、隧道和临时脚本都已清理。
+- 真实 Bridge 链路（仅历史记录，不是当前可用证明）：本文档自身记载，2026-12-01 曾在 Windows 上用 Python 3.14.2 启动 `real_bridge.py`（自包含版）监听 `127.0.0.1:18765`；文档所记 Titan 侧历史 `-L` 转发参数为 `-L 127.0.0.1:18765:127.0.0.1:18765`（发起端与完整命令未由本次核实，本次未重跑，也不据此声明当前可用）；`mapgis.diagnose` 当时返回 `bridge_platform: Windows-11-10.0.26300-SP0`；现存记录未提供该次 `simulated` 字段值，因此不能将这次历史链路描述为真实 GIS 后端验收。会话结束后进程、临时密钥、隧道和临时脚本都已清理。该成功记录与 infra 在 2026-12-01 的后续/独立只读检查分开；后者记录 Windows `127.0.0.1:18765` 无监听、Titan 无 `18765` 监听且无 MapGIS MCP 容器，故当时没有真实 Bridge 路径验收。
 - 真实样本读回：PC 安装 `C:\3DMine Plus Mining Software Remote\` 中发现真实 `.WT/.WL/.WP` 样本和 x86 `Module_Mapgis.dll`；12 个样本已复制到 `sdk/samples/`，在 Titan 用 `mapgis2shp==2.7.3` 全部只读解析，拿到类型/记录数/字段/bbox。详见 `docs/research/real-mapgis-samples-2026-12-01.md`。
 
 ## 明确未验收

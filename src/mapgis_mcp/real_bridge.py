@@ -51,10 +51,17 @@ class RealBridge:
         self.calls = 0
 
     async def handle(self, request: dict[str, Any]) -> dict[str, Any]:
+        if not isinstance(request, dict):
+            return self._error(None, "ERR_INVALID_ARGUMENT")
         request_id = request.get("id")
         if request.get("jsonrpc") != "2.0" or not isinstance(request_id, (str, int)):
             return self._error(request_id, "ERR_INVALID_ARGUMENT")
-        if not self.token or (request.get("auth") or {}).get("token") != self.token:
+        auth = request.get("auth")
+        if auth is None:
+            return self._error(request_id, "ERR_AUTHENTICATION_FAILED")
+        if not isinstance(auth, dict):
+            return self._error(request_id, "ERR_INVALID_ARGUMENT")
+        if not self.token or auth.get("token") != self.token:
             return self._error(request_id, "ERR_AUTHENTICATION_FAILED")
         try:
             self._verify_artifacts(request.get("artifacts", []))
@@ -134,7 +141,6 @@ def _simulated_data(method: str, params: dict[str, Any]) -> dict[str, Any]:
     """Explicitly unverified stand-in responses for non-async operations."""
     if method == "mapgis.diagnose":
         return {
-            "mcp_version": "2026-07-28",
             "bridge_rtt_ms": None,
             "worker_pid": None,
             "worker_memory_bytes": None,
@@ -185,12 +191,26 @@ async def serve(host: str, port: int, token: str, ready: asyncio.Event | None = 
 
     async def handle_client(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
         try:
-            while line := await asyncio.wait_for(reader.readline(), timeout=FRAME_TIMEOUT_SECONDS):
-                if len(line) > MAX_FRAME_BYTES + 1:
+            while True:
+                try:
+                    line = await asyncio.wait_for(reader.readline(), timeout=FRAME_TIMEOUT_SECONDS)
+                except ValueError:
+                    # StreamReader.readline raises ValueError when a line exceeds its limit.
+                    response = bridge._error(None, "ERR_FRAME_TOO_LARGE")
+                    data = json.dumps(response, ensure_ascii=False, separators=(",", ":")).encode("utf-8") + b"\n"
+                    writer.write(data)
+                    await writer.drain()
+                    break
+                if not line or not line.endswith(b"\n"):
+                    break
+                frame = line[:-1]  # Exclude LF; CR is optional and excluded from JSON bytes.
+                if frame.endswith(b"\r"):
+                    frame = frame[:-1]
+                if len(frame) > MAX_FRAME_BYTES:
                     response = bridge._error(None, "ERR_FRAME_TOO_LARGE")
                 else:
                     try:
-                        request = json.loads(line.decode("utf-8"))
+                        request = json.loads(frame.decode("utf-8"))
                         response = await bridge.handle(request)
                     except (UnicodeDecodeError, json.JSONDecodeError):
                         payload = error_payload("ERR_INVALID_ARGUMENT")
@@ -200,6 +220,8 @@ async def serve(host: str, port: int, token: str, ready: asyncio.Event | None = 
                 data = json.dumps(response, ensure_ascii=False, separators=(",", ":")).encode("utf-8") + b"\n"
                 writer.write(data)
                 await writer.drain()
+                if len(frame) > MAX_FRAME_BYTES:
+                    break
         except (asyncio.LimitOverrunError, asyncio.TimeoutError, ConnectionError):
             pass
         finally:
@@ -209,7 +231,8 @@ async def serve(host: str, port: int, token: str, ready: asyncio.Event | None = 
             except OSError:
                 pass
 
-    server = await asyncio.start_server(handle_client, host, port, limit=MAX_FRAME_BYTES + 2)
+    # Permit the maximum JSON frame plus CRLF before readline's own limit trips.
+    server = await asyncio.start_server(handle_client, host, port, limit=MAX_FRAME_BYTES + 3)
     if ready is not None:
         ready.set()
     async with server:

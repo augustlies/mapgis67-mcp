@@ -1,6 +1,13 @@
 # Infra Phase 0 状态
 
-更新于 2026-12-01 UTC。Compose 配置与 Titan 宿主预检已完成。已通过 SSH 在主人现有 Windows 电脑上完成最小 x86 编译、PE 架构检查和 WER 崩溃转储探针。Titan 的回环 2222 隧道恢复并可登录；Windows 有活动的 Console Session 6。现有 64 位 Python 3.14 可导入标准库 socket，但本次只读任务未在桌面 Session 启动监听器。当前 Titan 的专用 SSH 公钥只允许 reverse-forward 监听 `127.0.0.1:2222`，不能把 Windows Bridge 映射到 `127.0.0.1:18765`。真实 Bridge 路径未验收。Compose 未启动任何容器。主人明确不付费，不采购任何 Windows 云桌面、不启用付费试用。
+更新于 2026-12-01 UTC。Compose 配置与 Titan 宿主预检已完成。已通过 SSH 在主人现有 Windows 电脑上完成最小 x86 编译、PE 架构检查和 WER 崩溃转储探针。Titan 的回环 2222 隧道恢复并可登录；Windows 有活动的 Console Session 6。现有 64 位 Python 3.14 可导入标准库 socket，但本次只读任务未在桌面 Session 启动监听器。当前 Titan 的专用 SSH 公钥只允许 reverse-forward（`-R`）监听 `127.0.0.1:2222`，不能建立到 `127.0.0.1:18765` 的 `-R` 监听。该限制只针对 `-R`，不与 HANDOFF 所记历史 `-L` 记录混为一谈。真实 Bridge 路径未验收。Compose 未启动任何容器。主人明确不付费，不采购任何 Windows 云桌面、不启用付费试用。
+
+## 时间线与 Bridge 状态口径
+
+- 2026-11-30：Titan 宿主预检与 Compose 渲染完成；因无 KVM/硬件虚拟化，未启动容器。
+- 2026-12-01：`ssh -J titan -p 2222` 验证的是到 Windows 的历史 SSH 登录，不是 Bridge。脱敏命令：`ssh -J titan -p 2222 -i <原有身份私钥> -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes AugustLies@127.0.0.1 'cmd /c hostname'`，退出码 `0`，SSH PowerShell `SessionId=0`。
+- 同日只读检查：Windows `Get-NetTCPConnection -State Listen -LocalPort 18765` 返回 `WINDOWS_BRIDGE_18765_LISTENERS=0`；Titan 无 `18765` 监听器；Titan `docker ps -a`/`docker compose ls --all` 无 MapGIS MCP 容器，Docker network 无 `mapgis_bridge`；OpenBot 容器内对 `127.0.0.1:18765` 和 host-gateway 的只读 connect 均失败。
+- 结论：上述 2222 登录成功不能推断 Bridge 可用；该日没有真实 Bridge 路径验收。HANDOFF 中真实 Bridge 成功只作为其自身历史记载，不是当前可用证明；该历史 `mapgis.diagnose` 记录的 `simulated` 字段值在现存记录中未提供，因此不能将该历史链路描述为真实 GIS 后端验收。
 
 ## 交付内容
 
@@ -84,7 +91,7 @@ int main(void) { volatile int *p = (volatile int *)0; *p = 67; return 0; }
 - Windows 源码候选路径复查结果为 `C:\Users\ASUS\source\repos`、`C:\Users\ASUS\Documents\mapgis67-mcp`、`C:\Users\ASUS\Desktop\mapgis67-mcp` 和 `C:\MapGISWork` 均不存在。`D:\AI Playground\GIS\mapgis67` 仍是 MapGIS 安装目录，顶层未发现 `.git`、`.sln`、`.vcxproj` 或 `CMakeLists.txt`。所检查位置未发现 Windows 源码副本。
 - Python/COM 只读盘点检查了 `where.exe python.exe`、`where.exe py.exe`、`py.exe -0p`、PATH 中的 Python 目录，以及 `C:\Python*`、`C:\Program Files (x86)\Python*`、`C:\Program Files\Python*`、`%LOCALAPPDATA%\Programs\Python\*`。`py -0p` 仅列出 Python 3.14 x64；PATH 中实际可执行候选和 `C:\Users\ASUS\AppData\Local\Python\bin\python.exe`、`C:\Program Language\Python-3.14.0-amd64\python.exe`、`C:\Users\ASUS\AppData\Local\Python\pythoncore-3.14-64\python.exe` 均为 64 位。HKLM 和 Wow6432Node 的 PythonCore 注册项不存在；HKCU 只列出 3.14。最终位数检查使用 `python.exe -c "import struct;print(struct.calcsize(bytes([80]))*8)"`，三条可执行路径均返回 `64`。`PYTHON_32BIT_CANDIDATES=none in checked scope`，因此 `PYTHONCOM_IMPORT=not run`，也未运行 `scripts/probe_mapgis_com_typelibs.py`；本次没有得到真实 TypeLib 清单。
 - 只读 socket 能力检查对 `C:\Users\ASUS\AppData\Local\Python\pythoncore-3.14-64\python.exe` 与 `C:\Program Language\Python-3.14.0-amd64\python.exe` 执行 `python.exe -B -c "import socket,sys;print(sys.version);print(sys.executable);print(socket.__file__)"`，均退出 `0`。Windows 活动 Console Session 为 `6`，但 SSH PowerShell 位于 Session `0`。因此现有 Python 3.14 标准库具备实现 loopback TCP 服务的运行时依赖；按本任务的只读限制，没有在 Session 6 启动进程或实际 bind/listen，桌面 Session 中运行与监听行为未实测。Bridge 应在用户交互 Session 以 `socket.bind(("127.0.0.1", 18765))` 监听，不应暴露公网。Windows 当前 `Get-NetTCPConnection -State Listen -LocalPort 18765` 为 `0`，也没有启动 Bridge。
-- 反向转发限制由 Titan `/root/.ssh/authorized_keys` 第 4 行只读确认：选项为 `restrict,port-forwarding,permitlisten="127.0.0.1:2222"`。`sshd -T` 的全局值 `permitlisten any` 不覆盖该公钥上的逐 key 限制。将来目标命令形如 `ssh -N -R 127.0.0.1:18765:127.0.0.1:18765 <Titan SSH target>`，但该 key 当前只许可监听 `127.0.0.1:2222`，因此不能用这条授权建立 `127.0.0.1:18765` reverse listener。已存在的 2222 隧道只把 Titan 端口转至 Windows SSH 22，不会把 Windows 上的 Bridge 端口转回 Titan。`gatewayports no` 可保证获准的远端监听仅绑定 loopback，但不会放宽 `permitlisten`。未尝试创建转发、未修改 key、sshd、现有隧道或端口。详见 [OpenSSH authorized_keys 选项](https://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT)。
+- 反向转发限制由 Titan `/root/.ssh/authorized_keys` 第 4 行只读确认：选项为 `restrict,port-forwarding,permitlisten="127.0.0.1:2222"`。`sshd -T` 的全局值 `permitlisten any` 不覆盖该公钥上的逐 key 限制。将来目标命令形如 `ssh -N -R 127.0.0.1:18765:127.0.0.1:18765 <Titan SSH target>`，但该 key 当前只许可监听 `127.0.0.1:2222`，因此不能用这条授权建立 `127.0.0.1:18765` reverse listener。该 `permitlisten="127.0.0.1:2222"` 只阻止该 key 建立 `-R 18765` 监听，与 HANDOFF 所记历史 `-L` 记录不是同一类转发，不应混为一谈；本次未验证 `-L`，不声称该历史 `-L` 记录当前可用。已存在的 2222 隧道只把 Titan 端口转至 Windows SSH 22，不会把 Windows 上的 Bridge 端口转回 Titan。`gatewayports no` 可保证获准的远端监听仅绑定 loopback，但不会放宽 `permitlisten`。未尝试创建转发、未修改 key、sshd、现有隧道或端口。详见 [OpenSSH authorized_keys 选项](https://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT)。
 - Titan `docker compose ls --all` 仅列出 `deeptutor` 与 `openbot` 项目；`docker ps -a` 仅有 `deeptutor`、`deeptutor-redis`、`openbot-openbot-1`。没有 MapGIS MCP 容器或 Windows guest，Docker network 列表中没有项目定义的 `mapgis_bridge`。Titan 没有 `18765` 监听器。现有 OpenBot 应用容器连接 `openbot_default` bridge 网络，不是项目 MCP 容器。
 - 在 `openbot-openbot-1` 网络命名空间内运行只读 Python TCP connect 检查。容器自身 `127.0.0.1:2222` 与 `127.0.0.1:18765` 均为 `ConnectionRefusedError`；连接 Docker host-gateway 的 `172.18.0.1:2222` 和 `172.18.0.1:18765` 均超时。执行的是 `docker exec openbot-openbot-1 python3 -c <socket-connect-probe>`，没有写文件。当前 OpenBot 容器的 loopback 不能代表未来 MapGIS MCP 容器，但本次没有发现任何现存 MapGIS MCP 容器可供直接测试。综合 Windows 无 18765 监听、Titan 无 18765 listener、Titan 上无项目 MCP 容器，现有环境没有可验证的真实 Bridge TCP 路径。只验证了到 Windows SSH 的路径。
 - 所有本节检查均为只读；没有启动容器、服务、Worker 或隧道，没有修改配置、端口、授权文件、注册表或防火墙。
@@ -95,3 +102,36 @@ int main(void) { volatile int *p = (volatile int *)0; *p = 67; return 0; }
 2. 若以后在可运行的隔离 Windows 来宾中执行现有 Compose/provision，仍需运行时提供管理员公钥 `infra/oem/authorized_key.pub` 与 `MAPGIS_WINDOWS_PASSWORD`，不得将私钥或密码放进仓库。
 3. 最小 VS2022 x86 编译/PE 与 WER dump 探针已通过。`infra/oem/provision.ps1` 尚未在 Windows 执行。真正的 MapGIS Worker 仍需由用户态 Supervisor 在交互式 Session 1+ 中管理，并配弹窗看门狗；验收须记录 Worker 自身 Session ID。本次发现的 Session 6 尚未用于 Worker 测试。
 4. 后续真实 SDK 读写验收还依赖授权 SDK、样本和只读原始输入，见共享契约。
+
+## 2026-12-02 Provision PowerShell 静态语法解析
+
+- 使用 PowerShell Parser 对 `infra/oem/provision.ps1` 执行静态解析；命令仅读取并解析脚本文本，没有执行 Provision，也没有访问网络或更改配置、服务、注册表、防火墙或容器。
+- 命令：
+  ```powershell
+  $tokens = $null; $errors = $null; [System.Management.Automation.Language.Parser]::ParseFile('D:\AI Playground\mapgis67-mcp\infra\oem\provision.ps1', [ref]$tokens, [ref]$errors) | Out-Null; "PARSE_ERRORS=$($errors.Count)"; if ($errors.Count -gt 0) { $errors | ForEach-Object { "{0}:{1}: {2}" -f $_.Extent.StartLineNumber, $_.Extent.StartColumnNumber, $_.Message }; exit 1 }; 'PowerShell static parse: PASS (script not executed)'
+  ```
+- 输出：`PARSE_ERRORS=0`、`PowerShell static parse: PASS (script not executed)`；退出码 `0`。这仅证明当前脚本可被 PowerShell 语法解析，不代表其在 Windows 来宾中运行或 Provision 验收通过。
+
+## 2026-12-02 合成 MSVC x86 ABI 工具链探针与环境盘点
+
+- 使用本机 MSVC x86 工具链，在隔离临时目录 `C:\Users\ASUS\AppData\Local\Temp\mapgis67-synthetic-x86-abi-20261202-retry` 编译并运行纯合成 C 探针。输入文件 `synthetic_abi_probe.c` 的 SHA-256 为 `15F99FF620D79898C382F3CC1CB9A10650D11F706982951DC2D2C95F87420F03`；源文件、目标文件、可执行文件与命令记录均留在该临时目录，未改项目文件。
+- 编译器为 MSVC 19.44.35230（工具集 14.44.35230.0），从 VS 2022 Build Tools 路径调用 `vcvarsall.bat x86`，仅修改子进程环境。完整命令：
+  ```text
+  call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat" x86 >nul && cl.exe /Bv /? && cl.exe /nologo /TC /W4 /Od /MT /std:c11 /Fo:"C:\Users\ASUS\AppData\Local\Temp\mapgis67-synthetic-x86-abi-20261202-retry\synthetic_abi_probe.obj" /Fe:"C:\Users\ASUS\AppData\Local\Temp\mapgis67-synthetic-x86-abi-20261202-retry\synthetic_abi_probe.exe" "C:\Users\ASUS\AppData\Local\Temp\mapgis67-synthetic-x86-abi-20261202-retry\synthetic_abi_probe.c" && "C:\Users\ASUS\AppData\Local\Temp\mapgis67-synthetic-x86-abi-20261202-retry\synthetic_abi_probe.exe"
+  ```
+- 探针原始输出：
+  ```text
+  SYNTHETIC_ONLY=1
+  POINTER_BITS=32
+  CHAR_BIT=8
+  SIZEOF_SYNTHETIC=24
+  ALIGNOF_SYNTHETIC=8
+  OFFSETOF_tag=0
+  OFFSETOF_count=4
+  OFFSETOF_scale=8
+  OFFSETOF_flags=16
+  PROBE_EXIT=0
+  ```
+  编译器版本输出为 `用于 x86 的 Microsoft (R) C/C++ 优化编译器 19.44.35230 版`；工具扫描版本为 `19.44.35230.0`。此探针只证明 MSVC x86 能编译和运行合成结构体布局检查，不证明任何 MapGIS SDK ABI、函数签名、COM 激活或实际布局。
+- 同日本机只读工具链盘点：`py.exe -0p` 仅列出 Python 3.14 x64；核验的常见 x86 Python 路径不存在。默认 Python 为 3.14 x64，已安装 pywin32 312 位于该 x64 环境，不能用于 32 位 `pythoncom` 探针。存在 MSVC x86 `cl.exe`（VS Build Tools 14.44.35207 路径下）及 Windows SDK x86 MIDL `C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86\midl.exe`；未在 PATH 找到 `cl`、`clang`、`oleview`、`midl`、`tlbexp` 或 `regtlib`。未安装软件、未运行 MIDL/TypeLib 探针，也未改 PATH 或其他配置。
+- 实际 MapGIS SDK/COM/ABI 验收仍为 **BLOCKED**：合成探针不替代授权 SDK 声明或 TypeLib 证据；需先取得有来源与版本/哈希的匹配头文件/IDL/TypeLib及可用的 x86 Python+pywin32，再按授权范围单独验收。未访问或扫描 SDK 文件，未调用 `dumpbin`，未加载、注册或运行任何 DLL/OCX。

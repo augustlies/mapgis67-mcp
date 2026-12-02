@@ -6,6 +6,7 @@ import os
 import socket
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -25,6 +26,12 @@ async def test_real_bridge_dispatch_auth_hash_and_jobs(tmp_path: Path) -> None:
     bad = await bridge.handle({"jsonrpc": "2.0", "id": 1, "method": "mapgis.diagnose",
                                "params": {}, "auth": {"token": "wrong"}, "artifacts": []})
     assert bad["error"]["data"]["code"] == "ERR_AUTHENTICATION_FAILED"
+    for missing_auth in (
+        {"jsonrpc": "2.0", "id": 10, "method": "mapgis.diagnose", "params": {}, "artifacts": []},
+        {"jsonrpc": "2.0", "id": 11, "method": "mapgis.diagnose", "params": {}, "auth": None},
+    ):
+        unauthenticated = await bridge.handle(missing_auth)
+        assert unauthenticated["error"]["data"]["code"] == "ERR_AUTHENTICATION_FAILED"
 
     bad_hash = await bridge.handle({"jsonrpc": "2.0", "id": 2, "method": "mapgis.inspect_layer",
                                     "params": {}, "auth": {"token": "runtime-token"},
@@ -48,6 +55,55 @@ async def test_real_bridge_dispatch_auth_hash_and_jobs(tmp_path: Path) -> None:
 
 
 @pytest.mark.asyncio
+async def test_real_bridge_rejects_non_object_request_and_auth() -> None:
+    bridge = RealBridge("runtime-token")
+    for malformed in ([], None, "request"):
+        response = await bridge.handle(malformed)
+        assert response["id"] is None
+        assert response["error"]["data"]["code"] == "ERR_INVALID_ARGUMENT"
+
+    for malformed_auth in ([], "token", 7, False):
+        request = {"jsonrpc": "2.0", "id": 7, "method": "mapgis.diagnose",
+                   "params": {}, "auth": malformed_auth, "artifacts": []}
+        response = await bridge.handle(request)
+        assert response["id"] == 7
+        assert response["error"]["data"]["code"] == "ERR_INVALID_ARGUMENT"
+
+
+@pytest.mark.asyncio
+async def test_tcp_malformed_json_root_does_not_break_connection() -> None:
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    ready = asyncio.Event()
+    server_task = asyncio.create_task(serve("127.0.0.1", port, "integration-token", ready))
+    await asyncio.wait_for(ready.wait(), timeout=3)
+    try:
+        reader, writer = await asyncio.open_connection("127.0.0.1", port)
+        writer.write(b"[]\n")
+        await writer.drain()
+        malformed = json.loads(await asyncio.wait_for(reader.readline(), timeout=3))
+        assert malformed["id"] is None
+        assert malformed["error"]["data"]["code"] == "ERR_INVALID_ARGUMENT"
+
+        valid = {"jsonrpc": "2.0", "id": 8, "method": "mapgis.diagnose",
+                 "params": {}, "auth": {"token": "integration-token"}, "artifacts": []}
+        writer.write(json.dumps(valid).encode("utf-8") + b"\n")
+        await writer.drain()
+        succeeded = json.loads(await asyncio.wait_for(reader.readline(), timeout=3))
+        assert succeeded["id"] == 8
+        assert succeeded["result"]["simulated"] is True
+        writer.close()
+        await writer.wait_closed()
+    finally:
+        server_task.cancel()
+        try:
+            await server_task
+        except asyncio.CancelledError:
+            pass
+
+
+@pytest.mark.asyncio
 async def test_server_preserves_bridge_provenance(monkeypatch: pytest.MonkeyPatch) -> None:
     """A bridge that identifies a real backend must not be relabelled simulated."""
     from mapgis_mcp import server as server_module
@@ -58,11 +114,14 @@ async def test_server_preserves_bridge_provenance(monkeypatch: pytest.MonkeyPatc
                 "data": {"mcp_version": "2026-07-28", "licence_service": "ok"}}
 
     monkeypatch.setattr(server_module, "call_bridge", fake_call)
-    result = await server_module.mapgis_diagnose(check_dongle=False)
+    ctx = SimpleNamespace(protocol_version="2025-11-25")
+    result = await server_module.mapgis_diagnose(ctx, check_dongle=False)
     assert result.simulated is False
     assert result.backend == "sdk"
     assert result.session_id == 1
     assert result.worker_pid == 4242
+    # A bridge-supplied mcp_version is replaced by the session's negotiated version.
+    assert result.data.mcp_version == "2025-11-25"
 
 
 @pytest.mark.asyncio

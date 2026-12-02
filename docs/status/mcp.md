@@ -1,8 +1,8 @@
 # MCP Architect Status
 
-Updated 2026-12-01. The Linux MCP control plane is implemented, and a real Windows-side TCP bridge is now reachable end-to-end through an SSH tunnel. Data results remain explicitly simulated/unverified because the MapGIS SDK line has not supplied verified signatures, layouts or an interactive Session 1+ Worker.
+Updated 2026-12-01. The Linux MCP control plane is implemented. A Windows-side TCP bridge connection was recorded historically through an SSH tunnel, but this does not establish current reachability or acceptance. Bridge data responses were explicitly marked `simulated: true`; simulated results do not verify the real MapGIS SDK, GIS operations, or a currently usable Bridge. Signatures, layouts and an interactive Session 1+ Worker remain unverified.
 
-## 2026-12-01 real bridge connection
+## 2026-12-01 historical bridge connection (not current verification)
 
 - `src/mapgis_mcp/real_bridge.py`: stdlib-only JSON-RPC bridge that follows `protocol/rpc_schema.json` (runtime token, recomputed SHA-256 artifact digests, `job_id` polling, fixed error codes). It runs under the 64-bit Python 3.14.2 on the Windows host. It deliberately emits no MapGIS SDK calls; every data answer carries `simulated: true` and values such as `licence_service: unverified` until SDK evidence exists.
 - `tests/test_real_bridge.py`: unit and TCP end-to-end tests for the real bridge, including authentication failure, hash mismatch, async job lifecycle and client call through a live `serve()` instance.
@@ -93,3 +93,32 @@ The current verification path uses the existing Titan temporary checkout and Moc
 No paid service, free trial, Tailscale client, tunnel, network, or contract change was used for these runs. Tailscale's Personal plan is listed as free for non-commercial use and limited to six users; MapGIS use has not been established as eligible. Tailscale's free GitHub community offer requires an OSI-licensed open-source project, and this checkout contains no `LICENSE` file. Its pricing page says custom-domain signups start a 14-day Enterprise trial, which is excluded by the no-trial constraint. Sources: [Tailscale pricing and Personal use](https://tailscale.com/pricing), [free plans and GitHub eligibility](https://tailscale.com/docs/account/manage-plans/free-plans-discounts).
 
 Existing Titan SSH forwarding adds no new service or subscription cost, but traverses the public SSH endpoint and is not the current Docker-private TCP path. Its use remains unimplemented; Windows OpenSSH availability, outbound reachability, key-level forwarding restrictions, traffic charges, and a safe route from an MCP container to a loopback-only forward are unverified. Therefore, the verified zero-additional-cost scope remains Mock-only, and no currently evidenced transport completes the real Windows link while preserving the literal shared contract.
+
+## 2026-12-01 Windows local incremental verification
+
+- Hardened `src/mapgis_mcp/real_bridge.py` auth parsing: absent or null `auth` retains `ERR_AUTHENTICATION_FAILED`; non-object auth values return `ERR_INVALID_ARGUMENT` without raising. Added regression cases in `tests/test_real_bridge.py` for absent/null credentials and list/string/number/boolean auth values.
+- Ran in the isolated venv `C:\Users\ASUS\AppData\Local\Temp\mapgis67-mcp-test-venv`: `python scripts/scan_mapgis_sdk.py --self-test` -> passed; `python -m pytest -q` -> `15 passed, 1 skipped in 7.13s`; `git diff --check` -> passed (exit 0).
+- This verifies local protocol/error handling and tests only; it does not establish live Bridge, real SDK calls, ABI/layout, or interactive Worker acceptance.
+
+## 2026-12-02 isolated-copy full local pytest verification
+
+- Re-ran the full local test suite in the temporary isolated copy `C:\Users\ASUS\AppData\Local\Temp\mapgis67-mcp-control-review-79b9dd68ba1d4cb1b086237fbf1f24d4`, based on HEAD `9b8d0b349475b339c980c2431ef37c5e8efde018`. The overlay contained exactly these 10 control-plane source/test files: `src/mapgis_mcp/bridge_client.py`, `src/mapgis_mcp/mock_bridge.py`, `src/mapgis_mcp/real_bridge.py`, `src/mapgis_mcp/server.py`, `tests/test_real_bridge.py`, `tests/test_transports.py`, `tests/test_bridge_boundaries.py`, `tests/test_bridge_client_errors.py`, `tests/test_real_bridge_frame_limits.py`, and `tests/test_real_bridge_frames.py`. `PYTHONPATH` pointed to that copy's `src` directory.
+- Reproducible PowerShell environment and command (working directory is the isolated-copy path above):
+  ```powershell
+  $env:PYTHONPATH = 'C:\Users\ASUS\AppData\Local\Temp\mapgis67-mcp-control-review-79b9dd68ba1d4cb1b086237fbf1f24d4\src'
+  $env:PYTHONDONTWRITEBYTECODE = '1'
+  $env:MAPGIS_E2E_TUNNEL = '0'
+  $env:MAPGIS_BRIDGE_HOST = '127.0.0.2'
+  $env:MAPGIS_BRIDGE_PORT = '18765'
+  $env:MAPGIS_BRIDGE_TOKEN = 'test-only-control-review-token'
+  & 'C:\Users\ASUS\AppData\Local\Temp\mapgis67-mcp-test-venv\Scripts\python.exe' -B -m pytest -q -p no:cacheprovider
+  ```
+- Result: `68 passed, 1 skipped in 8.30s`, exit code `0`. The only skipped test was `tests/test_tunnel_e2e.py`, which requires `MAPGIS_E2E_TUNNEL=1` and a live SSH tunnel. Tests used local temporary endpoints/mock behavior; no external Bridge, SDK, DLL, Titan, service, or container was contacted. `git diff --check` passed in the isolated copy.
+- This is local isolated/mock evidence only. It does not verify a real Bridge, GIS operations, SDK calls, Titan, Worker, ABI, or layout.
+
+## 2026-12-02 current-checkout M1 evidence (reported by Infra)
+
+- Current checkout HEAD: `9b8d0b349475b339c980c2431ef37c5e8efde018`. Infra reports running the full pytest suite on this **current dirty checkout** with Python 3.14.2 at `C:\Users\ASUS\AppData\Local\Temp\mapgis67-mcp-test-venv\Scripts\python.exe`; `PYTHONPATH=.runtime;src`, `MAPGIS_E2E_TUNNEL=0`, `MAPGIS_BRIDGE_HOST=127.0.0.2`, `MAPGIS_BRIDGE_PORT=18765`, and a test-only token. Command: `python -B -m pytest -q -p no:cacheprovider`. Result: `68 passed, 1 skipped in 8.04s`, exit 0. The only skip is `tests/test_tunnel_e2e.py`, requiring `MAPGIS_E2E_TUNNEL=1` and a live SSH tunnel. Infra confirmed `mapgis_mcp` imported from the current checkout `src`.
+- Infra reports `python -B scripts/scan_mapgis_sdk.py --self-test` output exactly `synthetic scanner test passed (temporary inputs only; no SDK scanned)`; `git diff --check` exited 0.
+- Architecture confirmed current-tree bridge test coverage for malformed auth/error mappings and response handling; `RealBridge` EOF without LF does not dispatch a residual frame. Frame tests cover exact maximum accepted with LF/CRLF, max+1 rejected and closed, oversized unterminated rejected, and in-limit unterminated timeout. `tests/test_transports.py` covers stdio → Mock success and asserts `simulated=true`, plus Bridge unavailable/error response. Independent Architecture review noted residual risks: server-side JSON decoding does not catch `RecursionError` for deeply nested requests; client accepts a JSON-RPC envelope containing both `error` and `result` (should be rejected), and this is not covered.
+- These are Infra-reported test results and Architecture-confirmed coverage, not tests run by this pi edit. Mock/local evidence is not live Bridge/GIS/SDK/Worker acceptance. Real SDK calls, ABI/layout, and data read/write remain unverified. No external Bridge/Titan/services/containers were contacted for this test. The preceding isolated-copy result is historical isolated-copy evidence, not this current-checkout run.

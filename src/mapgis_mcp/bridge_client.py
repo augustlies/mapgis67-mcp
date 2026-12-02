@@ -26,18 +26,28 @@ def artifact_manifest(paths: list[Path]) -> list[dict[str, str]]:
 
 async def call_bridge(method: str, params: dict[str, Any], artifacts: list[Path] | None = None) -> dict[str, Any]:
     host = os.environ.get("MAPGIS_BRIDGE_HOST", "127.0.0.1")
-    port = int(os.environ.get("MAPGIS_BRIDGE_PORT", "18765"))
+    raw_port = os.environ.get("MAPGIS_BRIDGE_PORT", "18765")
+    try:
+        port = int(raw_port)
+    except ValueError:
+        raise MapGISError("ERR_BRIDGE_UNAVAILABLE", "MAPGIS_BRIDGE_PORT must be an integer between 1 and 65535") from None
+    if not 1 <= port <= 65535:
+        raise MapGISError("ERR_BRIDGE_UNAVAILABLE", "MAPGIS_BRIDGE_PORT must be an integer between 1 and 65535")
     token = os.environ.get("MAPGIS_BRIDGE_TOKEN", "")
     if not token:
         raise MapGISError("ERR_AUTHENTICATION_FAILED", "MAPGIS_BRIDGE_TOKEN is not set", "Inject a non-empty token into both MCP server and bridge at runtime.")
     request_id = str(uuid.uuid4())
+    try:
+        manifest = artifact_manifest(artifacts or [])
+    except OSError:
+        raise MapGISError("ERR_PATH_INVALID", "Input artifact could not be read for SHA-256 hashing") from None
     payload = {
         "jsonrpc": "2.0",
         "id": request_id,
         "method": method,
         "params": params,
         "auth": {"token": token},
-        "artifacts": artifact_manifest(artifacts or []),
+        "artifacts": manifest,
     }
     frame = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8") + b"\n"
     if len(frame) - 1 > MAX_FRAME_BYTES:
@@ -65,19 +75,27 @@ async def call_bridge(method: str, params: dict[str, Any], artifacts: list[Path]
         raise MapGISError("ERR_BRIDGE_PROTOCOL")
     try:
         response = json.loads(response_line)
-    except (json.JSONDecodeError, UnicodeDecodeError):
+    except (ValueError, RecursionError):
         raise MapGISError("ERR_BRIDGE_PROTOCOL") from None
+    if not isinstance(response, dict):
+        raise MapGISError("ERR_BRIDGE_PROTOCOL")
     if response.get("jsonrpc") != "2.0" or response.get("id") != request_id:
         raise MapGISError("ERR_BRIDGE_PROTOCOL")
     if "error" in response:
         error = response["error"]
-        data = error.get("data") or {}
+        if not isinstance(error, dict):
+            raise MapGISError("ERR_BRIDGE_PROTOCOL")
+        data = error.get("data")
+        if not isinstance(data, dict):
+            data = {}
         code = data.get("code", "ERR_INTERNAL")
+        from .errors import ERRORS
+        if not isinstance(code, str) or code not in ERRORS:
+            code = "ERR_INTERNAL"
         detail = data.get("message", error.get("message"))
         hint = data.get("hint")
-        from .errors import ERRORS
-        rpc_code, message, default_hint = ERRORS.get(code, ERRORS["ERR_INTERNAL"])
-        raise MapGISError(code, detail or message, hint or default_hint, rpc_code)
+        rpc_code, message, default_hint = ERRORS[code]
+        raise MapGISError(code, detail if isinstance(detail, str) and detail else message, hint if isinstance(hint, str) and hint else default_hint, rpc_code)
     result = response.get("result")
     if not isinstance(result, dict):
         raise MapGISError("ERR_BRIDGE_PROTOCOL")

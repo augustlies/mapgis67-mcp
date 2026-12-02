@@ -6,8 +6,9 @@ from pathlib import Path
 from typing import Any
 
 from mcp.server import MCPServer
+from mcp.server.mcpserver import Context
 from mcp.types import ToolAnnotations
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from .bridge_client import call_bridge
 from .errors import ERRORS, MapGISError
@@ -50,15 +51,21 @@ async def execute(
         if must_differ and checked[must_differ[0]] == checked[must_differ[1]]:
             raise MapGISError("ERR_INVALID_ARGUMENT", "Input and output paths must be different", "Choose a new output path and preserve the original source layer.")
         response = await call_bridge(method, checked, artifacts)
-        data = response.get("data", {})
-        status = response.get("status", "succeeded")
-        simulated = bool(response.get("simulated", True))
-        # Preserve transport/provenance metadata from the bridge. A real Worker
-        # that reports session/pid evidence must not be relabelled as simulated.
-        provenance = {key: value for key, value in response.items()
-                      if key in {"backend", "bridge_platform", "worker_pid", "session_id"}}
-        return ToolResult(simulated=simulated, operation=method, status=status,
-                          data=output_model.model_validate(data), error=response.get("error"), **provenance)
+        try:
+            data = response.get("data", {})
+            status = response.get("status", "succeeded")
+            error = response.get("error")
+            if (status == "failed") != (error is not None):
+                raise MapGISError("ERR_BRIDGE_PROTOCOL", "Bridge result status and error do not match")
+            simulated = bool(response.get("simulated", True))
+            # Preserve transport/provenance metadata from the bridge. A real Worker
+            # that reports session/pid evidence must not be relabelled as simulated.
+            provenance = {key: value for key, value in response.items()
+                          if key in {"backend", "bridge_platform", "worker_pid", "session_id"}}
+            return ToolResult(simulated=simulated, operation=method, status=status,
+                              data=output_model.model_validate(data), error=response.get("error"), **provenance)
+        except ValidationError:
+            raise MapGISError("ERR_BRIDGE_PROTOCOL", "Bridge result does not match the tool result contract") from None
     except MapGISError as exc:
         return ToolResult(
             simulated=True,
@@ -79,8 +86,11 @@ async def execute(
 
 
 @server.tool(annotations=READ_ONLY, description="Check MCP-to-bridge health and expose Worker, licence, dongle, session, and staging diagnostics.")
-async def mapgis_diagnose(check_dongle: bool = False) -> ToolResult[DiagnoseData]:
-    return await execute("mapgis.diagnose", {"check_dongle": check_dongle}, DiagnoseData)
+async def mapgis_diagnose(ctx: Context, check_dongle: bool = False) -> ToolResult[DiagnoseData]:
+    result = await execute("mapgis.diagnose", {"check_dongle": check_dongle}, DiagnoseData)
+    # The bridge cannot know what this MCP session negotiated; report the SDK's value.
+    result.data.mcp_version = ctx.protocol_version
+    return result
 
 
 @server.tool(annotations=READ_ONLY, description="Inspect a MapGIS vector layer and return its type, counts, fields, bbox, and CRS summary.")

@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Iterable
 
 
@@ -57,9 +57,40 @@ def iter_files(root: Path) -> Iterable[Path]:
 
 def read_text(path: Path) -> str | None:
     try:
-        return path.read_text(encoding="utf-8", errors="replace")
+        with path.open("r", encoding="utf-8-sig", errors="replace", newline="") as source:
+            return source.read()
     except OSError:
         return None
+
+
+def _mask_non_code(source: str) -> str:
+    """Blank comments and preprocessor directive lines while preserving line positions."""
+    masked = list(source)
+    i = 0
+    line_start = True
+    while i < len(source):
+        if source.startswith("//", i):
+            end = source.find("\n", i)
+            end = len(source) if end < 0 else end
+        elif source.startswith("/*", i):
+            close = source.find("*/", i + 2)
+            end = len(source) if close < 0 else close + 2
+        elif line_start and source[i] in " \t":
+            i += 1
+            continue
+        elif line_start and source[i] == "#":
+            end = source.find("\n", i)
+            end = len(source) if end < 0 else end
+        else:
+            line_start = source[i] in "\r\n"
+            i += 1
+            continue
+        for index in range(i, end):
+            if source[index] not in "\r\n":
+                masked[index] = " "
+        line_start = end > i and source[end - 1] in "\r\n"
+        i = end
+    return "".join(masked)
 
 
 def extract_declarations(path: Path, relative_path: str, sdk_version: str) -> list[dict[str, Any]]:
@@ -67,11 +98,13 @@ def extract_declarations(path: Path, relative_path: str, sdk_version: str) -> li
     if text is None:
         return []
     records = []
-    for match in DECLARATION.finditer(text):
-        declaration = match.group(0)
+    code = _mask_non_code(text)
+    for match in DECLARATION.finditer(code):
+        declaration = code[match.start():match.end()].strip()
         if "(" not in declaration or ")" not in declaration:
             continue
-        line_number = text.count("\n", 0, match.start()) + 1
+        declaration_start = match.start() + len(code[match.start():match.end()]) - len(code[match.start():match.end()].lstrip())
+        line_number = text.count("\n", 0, declaration_start) + 1
         records.append({
             "kind": "header_declaration",
             "source": relative_path,
@@ -249,6 +282,38 @@ def scan(include: Path, library: Path, docs: Path, sdk_version: str, dumpbin: st
 def self_test() -> None:
     with tempfile.TemporaryDirectory(prefix="mapgis-sdk-scan-test-") as temporary:
         base = Path(temporary)
+        fixtures = base / "fixtures"
+        fixtures.mkdir()
+        fixture_bytes = (
+            b"#define FIXTURE 1\r\n"
+            b"// line comment\r\n"
+            b"/* block\r\ncomment */\r\n"
+            b"int\tFixtureCall(\r\n"
+            b"    int value /* inline comment */,\r\n"
+            b"    int other // trailing comment\r\n"
+            b");\r\n"
+        )
+        fixture = fixtures / "crlf.h"
+        fixture.write_bytes(b"\xef\xbb\xbf" + fixture_bytes)
+        fixture_text = read_text(fixture)
+        assert fixture_text is not None and "\r\n" in fixture_text
+        assert fixture.read_bytes().count(b"\r\n") == 8
+        assert fixture_text.startswith("#define")  # UTF-8 BOM was consumed
+        masked = _mask_non_code(fixture_text)
+        assert len(masked) == len(fixture_text)
+        assert masked.count("\n") == fixture_text.count("\n")
+        assert masked.splitlines()[0].strip() == ""
+        assert masked.splitlines()[1].strip() == ""
+        assert masked.splitlines()[2].strip() == ""
+        assert masked.splitlines()[3].strip() == ""
+        exact_fixture_literal_lines = [1, 2, 3, 4, 5, 6, 7, 8]
+        assert [n for n, line in enumerate(fixture_text.splitlines(), 1) if line.strip()] == exact_fixture_literal_lines
+        fixture_records = extract_declarations(fixture, "fixtures/crlf.h", "synthetic-test-only")
+        assert len(fixture_records) == 1
+        assert fixture_records[0]["line"] == 5
+        assert fixture_records[0]["declaration"] == (
+            "int\tFixtureCall(\r\n    int value                     ,\r\n    int other                    \r\n);"
+        )
         include = base / "Include"
         library = base / "Lib"
         docs = base / "Doc"
@@ -280,7 +345,56 @@ def self_test() -> None:
             for row in result["records"]
         )
         assert any(row.get("symbol") == "WorkspaceOpen" for row in result["records"])
+
+        def has_valid_record_metadata(row: dict[str, Any]) -> bool:
+            source = row.get("source")
+            status = row.get("verification_status")
+            return (
+                isinstance(source, str)
+                and bool(source.strip())
+                and not PurePosixPath(source).is_absolute()
+                and not PurePosixPath(source).root
+                and ".." not in PurePosixPath(source).parts
+                and not PureWindowsPath(source).is_absolute()
+                and not PureWindowsPath(source).root
+                and not PureWindowsPath(source).drive
+                and ".." not in PureWindowsPath(source).parts
+                and type(row.get("line")) is int
+                and row["line"] >= 1
+                and isinstance(row.get("source_sha256"), str)
+                and re.fullmatch(r"[0-9a-f]{64}", row["source_sha256"]) is not None
+                and isinstance(status, str)
+                and bool(status.strip())
+                and "verified" not in status.replace("not_verified", "")
+            )
+
+        assert all(has_valid_record_metadata(row) for row in result["records"]), (
+            "synthetic records need safe source metadata and non-empty unverified status"
+        )
+        sample_record = result["records"][0]
+        for field, invalid_value in (("source", ""), ("source", None), ("source", "   "),
+                                     ("verification_status", None), ("verification_status", ""),
+                                     ("verification_status", "   "), ("verification_status", 7)):
+            malformed = dict(sample_record, **{field: invalid_value})
+            assert not has_valid_record_metadata(malformed), f"accepted invalid {field}: {invalid_value!r}"
+        for field in ("source", "verification_status"):
+            malformed = dict(sample_record)
+            del malformed[field]
+            assert not has_valid_record_metadata(malformed), f"accepted missing {field}"
+
+        assert all(
+            row.get("verification_status") == "not_verified"
+            for row in result["records"] if row.get("kind") == "header_declaration"
+        ), "synthetic declarations must remain unverified"
+        definition_symbols = [
+            row for row in result["records"] if row.get("kind") == "definition_file_symbol"
+        ]
+        assert definition_symbols and all(
+            row.get("verification_status") == "declared_in_def_file_only"
+            for row in definition_symbols
+        ), ".def evidence does not prove a signature or ABI"
         assert result["abi_status"].startswith("not_verified")
+        assert result["layout_status"].startswith("not_verified")
         assert all("synthetic-test-only" == row.get("sdk_version") for row in result["records"])
     print("synthetic scanner test passed (temporary inputs only; no SDK scanned)")
 

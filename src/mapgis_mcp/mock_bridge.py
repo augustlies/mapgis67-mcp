@@ -74,7 +74,7 @@ class MockBridge:
         }:
             raise MapGISError("ERR_INVALID_ARGUMENT", f"Unknown bridge method {method}", "Use one of the mapgis.* methods in protocol/rpc_schema.json.")
         if method == "mapgis.diagnose":
-            data = {"mcp_version": "2026-07-28", "bridge_rtt_ms": None, "worker_pid": None, "worker_memory_bytes": None, "session_id": None, "worker_session_valid": None, "licence_service": "unverified", "dongle_available": None, "staging_free_bytes": None}
+            data = {"bridge_rtt_ms": None, "worker_pid": None, "worker_memory_bytes": None, "session_id": None, "worker_session_valid": None, "licence_service": "unverified", "dongle_available": None, "staging_free_bytes": None}
         elif method == "mapgis.inspect_layer":
             data = {"file_type": params.get("path", "").rsplit(".", 1)[-1].lower(), "logical_feature_count": 0, "physical_slot_count": 0, "soft_deleted_count": 0, "bbox": None, "fields": [], "crs": None, "backend": params.get("backend", "auto")}
         elif method == "mapgis.query_features":
