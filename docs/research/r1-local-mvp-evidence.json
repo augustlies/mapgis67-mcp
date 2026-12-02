@@ -1,0 +1,122 @@
+{
+  "verified_at": "2026-12-02T06:57:10.773085+00:00",
+  "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv\\Scripts\\python.exe",
+  "mcp_protocol_version": "2025-11-25",
+  "tool_count": 12,
+  "wp_source_kind": "D_GIS_sample",
+  "originals_unchanged": true,
+  "diagnose": {
+    "simulated": false,
+    "operation": "mapgis.diagnose",
+    "status": "succeeded",
+    "data": {
+      "mcp_version": "2025-11-25",
+      "bridge_rtt_ms": 0.0,
+      "worker_pid": 131044,
+      "worker_memory_bytes": null,
+      "session_id": 3,
+      "worker_session_valid": true,
+      "licence_service": "not_required_for_local_readonly",
+      "dongle_available": null,
+      "staging_free_bytes": 177113595904
+    },
+    "error": null,
+    "backend": "pymapgis",
+    "worker_pid": 131044,
+    "session_id": 3
+  },
+  "layers": [
+    {
+      "file": "01_图列.WT",
+      "source_path": "D:\\AI Playground\\mapgis67-mcp\\sdk\\samples\\01_图列.WT",
+      "sha256": "1ce4f6557a59ef6769c29ce92aa3ef21305f2c8944e6aed7733a72edc1f24a70",
+      "file_type": "point",
+      "logical_feature_count": 113,
+      "fields": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "byte_length": 8
+        }
+      ],
+      "bbox": [
+        73.47406189348646,
+        113.429620589902,
+        636.1028742719417,
+        695.6355948771194
+      ],
+      "crs": null,
+      "queried_sample_count": 5,
+      "gpkg_export_reopened_count": 113,
+      "gpkg_export_bytes": 114688
+    },
+    {
+      "file": "00_图列.WL",
+      "source_path": "D:\\AI Playground\\mapgis67-mcp\\sdk\\samples\\00_图列.WL",
+      "sha256": "59d652184c75d207008a94b18c5027e6348cea29ddce83939886982ed413099e",
+      "file_type": "line",
+      "logical_feature_count": 92,
+      "fields": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "byte_length": 8
+        },
+        {
+          "name": "长度",
+          "type": "double",
+          "byte_length": 15
+        }
+      ],
+      "bbox": [
+        551.245731102292,
+        111.86168573263436,
+        651.3752306950678,
+        668.49005677879
+      ],
+      "crs": null,
+      "queried_sample_count": 5,
+      "gpkg_export_reopened_count": 92,
+      "gpkg_export_bytes": 118784
+    },
+    {
+      "file": "FRAM 1000.WP",
+      "source_path": "D:\\GIS\\mapgis67\\sample\\FRAM 1000.WP",
+      "sha256": "7548b7c54f9c1220c8da6d2317a21761820f682da8d8910628fbbc69d7ee634c",
+      "file_type": "polygon",
+      "logical_feature_count": 1,
+      "fields": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "byte_length": 8
+        },
+        {
+          "name": "面积",
+          "type": "double",
+          "byte_length": 15
+        },
+        {
+          "name": "周长",
+          "type": "double",
+          "byte_length": 15
+        }
+      ],
+      "bbox": [
+        37569898.0,
+        3104898.0,
+        37595102.0,
+        3136102.0
+      ],
+      "crs": {
+        "summary": "+proj=longlat +a=6378140 +b=6356755.288157528 +no_defs +type=crs",
+        "epsg": null,
+        "wkt": "GEOGCRS[\"unknown\",DATUM[\"Unknown based on IAU 1976 ellipsoid\",ELLIPSOID[\"IAU 1976\",6378140,298.256999999996,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433,ID[\"EPSG\",9122]]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433,ID[\"EPSG\",9122]]]]"
+      },
+      "queried_sample_count": 1,
+      "gpkg_export_reopened_count": 1,
+      "gpkg_export_bytes": 98304
+    }
+  ]
+}

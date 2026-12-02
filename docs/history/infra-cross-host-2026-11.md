@@ -1,3 +1,5 @@
+> [历史归档 / 非现行] 跨系统架构阶段的基础设施与 Titan/云主机调研记录，与当前单机方案无关。本机有效环境事实已摘录至 [docs/environment.md](../environment.md)。
+
 # Infra Phase 0 状态
 
 更新于 2026-12-01 UTC。Compose 配置与 Titan 宿主预检已完成。已通过 SSH 在主人现有 Windows 电脑上完成最小 x86 编译、PE 架构检查和 WER 崩溃转储探针。Titan 的回环 2222 隧道恢复并可登录；Windows 有活动的 Console Session 6。现有 64 位 Python 3.14 可导入标准库 socket，但本次只读任务未在桌面 Session 启动监听器。当前 Titan 的专用 SSH 公钥只允许 reverse-forward（`-R`）监听 `127.0.0.1:2222`，不能建立到 `127.0.0.1:18765` 的 `-R` 监听。该限制只针对 `-R`，不与 HANDOFF 所记历史 `-L` 记录混为一谈。真实 Bridge 路径未验收。Compose 未启动任何容器。主人明确不付费，不采购任何 Windows 云桌面、不启用付费试用。

@@ -1,0 +1,2440 @@
+{
+ "D_GIS": {
+  "root": "D:\\GIS\\mapgis67\\program",
+  "total": 168,
+  "entries": [
+   {
+    "name": "3DMathProc.dll",
+    "size": 77824,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "_GridCtrl.dll",
+    "size": 167936,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "addcoding.dll",
+    "size": 262144,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "ANN.dll",
+    "size": 114688,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Atl.dll",
+    "size": 73785,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     7220
+    ]
+   },
+   {
+    "name": "ATT.exe",
+    "size": 974848,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Att_Sta.dll",
+    "size": 184320,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "AttCom.dll",
+    "size": 110592,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     33304
+    ]
+   },
+   {
+    "name": "AttStruEdit.ocx",
+    "size": 126976,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     3268
+    ]
+   },
+   {
+    "name": "bas60.dll",
+    "size": 888832,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "BaseExt.dll",
+    "size": 225280,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "basfile.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "basroot.dll",
+    "size": 94208,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "C3DView.dll",
+    "size": 249856,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "CatchLinPnt.dll",
+    "size": 430135,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "cbdll.dll",
+    "size": 36864,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "CD3DDraw.dll",
+    "size": 397312,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "changenv.exe",
+    "size": 40960,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "CMsiDB.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "COglDraw.dll",
+    "size": 122880,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Comdlg32.ocx",
+    "size": 140096,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     25388
+    ]
+   },
+   {
+    "name": "CommonClass.dll",
+    "size": 28672,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "ConvertEXF.dll",
+    "size": 65536,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "corcvt60.dll",
+    "size": 106496,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "CreateMSD.exe",
+    "size": 24576,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "custom32.dll",
+    "size": 90112,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "D60_View.dll",
+    "size": 294912,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "db60_Dbs.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "db60_Oracle.dll",
+    "size": 425984,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "db60_SQL.dll",
+    "size": 430080,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "dbDataSource.dll",
+    "size": 110592,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Dem3DDlg.dll",
+    "size": 86016,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "DemArea.dll",
+    "size": 77824,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "DemDlg.dll",
+    "size": 94208,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "DemOper.dll",
+    "size": 217088,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "disDbCfg.exe",
+    "size": 532480,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "DoorEdit.dll",
+    "size": 61440,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Dtbl32.ocx",
+    "size": 498176,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     36037
+    ]
+   },
+   {
+    "name": "DTM3DFly.exe",
+    "size": 237568,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "EditView.ocx",
+    "size": 1011712,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     36920
+    ]
+   },
+   {
+    "name": "Endsetup.exe",
+    "size": 40960,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "ExcelGisMutualCvt.dll",
+    "size": 159744,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Face67.exe",
+    "size": 14401536,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "fram60.dll",
+    "size": 1454080,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "FuncPile.dll",
+    "size": 335872,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "GeoAnalytic.dll",
+    "size": 61440,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "GeoTiff60.dll",
+    "size": 405504,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "GisAttEdit.ocx",
+    "size": 172032,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     23980
+    ]
+   },
+   {
+    "name": "GisDllEx.dll",
+    "size": 499712,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "glu.dll",
+    "size": 315904,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "GpsCom60.dll",
+    "size": 28672,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "GrdToMsi.exe",
+    "size": 20480,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "HisData.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "HisReplayer.exe",
+    "size": 118784,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "HunChunData.dll",
+    "size": 122931,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "inputsuvpnt.dll",
+    "size": 32823,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "int_fa60.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "LeadAdj.dll",
+    "size": 90112,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Legend60.dll",
+    "size": 114688,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Legend6x.dll",
+    "size": 151552,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "M60Edit.dll",
+    "size": 69632,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapCOE.exe",
+    "size": 167936,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapCool6x.dll",
+    "size": 323584,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "mapdsp60.dll",
+    "size": 233472,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "maped60.dll",
+    "size": 536576,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "maped6x.dll",
+    "size": 978944,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapEnv.exe",
+    "size": 16384,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapFrmMdl.dll",
+    "size": 73781,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapGisBasCom1.dll",
+    "size": 663552,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     237132
+    ]
+   },
+   {
+    "name": "MapGisDspCom.dll",
+    "size": 98304,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     14012
+    ]
+   },
+   {
+    "name": "MapgisLayerCom.dll",
+    "size": 126976,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     12336
+    ]
+   },
+   {
+    "name": "MapGisMapCom.dll",
+    "size": 147456,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     16752
+    ]
+   },
+   {
+    "name": "mapleg60.dll",
+    "size": 65536,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapNakeFun.dll",
+    "size": 36864,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "mapout60.exe",
+    "size": 143360,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "mapprj60.dll",
+    "size": 94208,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapSee6x.exe",
+    "size": 65536,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapSuvL67.exe",
+    "size": 1867776,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapTree.ocx",
+    "size": 184320,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     2352
+    ]
+   },
+   {
+    "name": "mdiedit6x.exe",
+    "size": 327680,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MpEdtExt6x.dll",
+    "size": 167936,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MpegLib.dll",
+    "size": 143360,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Mscomctl.ocx",
+    "size": 1064456,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     144200
+    ]
+   },
+   {
+    "name": "Msflxgrd.ocx",
+    "size": 244416,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     47568
+    ]
+   },
+   {
+    "name": "msibase.dll",
+    "size": 364544,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MsiDb60.exe",
+    "size": 114688,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Msimorph.dll",
+    "size": 86016,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MsiMosaicFusion.dll",
+    "size": 217088,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MsiPreprocDlg.dll",
+    "size": 217088,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "msiProc60.exe",
+    "size": 569344,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MsiProcs.dll",
+    "size": 139264,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MsiToGrd.exe",
+    "size": 20480,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Msvbvm60.dll",
+    "size": 1385744,
+    "machine": "0x14c",
+    "typelib_count": 2,
+    "typelib_sizes": [
+     42164,
+     106712
+    ]
+   },
+   {
+    "name": "Msvcp60.dll",
+    "size": 401462,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "n60_edit.exe",
+    "size": 122880,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "n60_oper.dll",
+    "size": 671744,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "n60_view.exe",
+    "size": 176128,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Netanaly.exe",
+    "size": 258048,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "NetAnaTool.dll",
+    "size": 65536,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "NetClientCfg.exe",
+    "size": 24576,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "NetEditTool.dll",
+    "size": 159744,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "NetSolver.dll",
+    "size": 139264,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "NewTin3DFly.dll",
+    "size": 208896,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "opengl.dll",
+    "size": 1213440,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "OraBatUpload.dll",
+    "size": 221184,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "PrjVw60.dll",
+    "size": 405504,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "PrjVw6x.dll",
+    "size": 462848,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "prnout60.dll",
+    "size": 86016,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "proj60.dll",
+    "size": 172032,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     7880
+    ]
+   },
+   {
+    "name": "RasterDbs.dll",
+    "size": 45056,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "RdWt_5x.dll",
+    "size": 327680,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "read_4x.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "read_dos.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Sel3DEng.exe",
+    "size": 24576,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Sql_Init.dll",
+    "size": 192512,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Sql_Init.exe",
+    "size": 331776,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SSC.dll",
+    "size": 24576,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     2000
+    ]
+   },
+   {
+    "name": "SuvBase60.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SuvBlk60.dll",
+    "size": 176128,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "suvcode60.dll",
+    "size": 69632,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "suvcomm.dll",
+    "size": 49152,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SuvIOBlkCE60.dll",
+    "size": 49152,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SuvTrans60.dll",
+    "size": 327680,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SymbolCtrl60.dll",
+    "size": 155648,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SymConv.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SymEdit6x.dll",
+    "size": 147456,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "TexDbs.dll",
+    "size": 135168,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Tin3DBase.dll",
+    "size": 49152,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Tin3DTPL.dll",
+    "size": 77824,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Tin3DView.dll",
+    "size": 98304,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "TinBas60.dll",
+    "size": 245760,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "TnAux60.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Tool_opr6x.dll",
+    "size": 98304,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "ToolKit.dll",
+    "size": 147456,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Topo60.dll",
+    "size": 167936,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "UnMapCAD.exe",
+    "size": 20480,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "vbW60Anly.dll",
+    "size": 24576,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "vbW60Area.dll",
+    "size": 94208,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "VisualEditBar.dll",
+    "size": 135168,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W32_FIST.dll",
+    "size": 155648,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W32_JPEG.dll",
+    "size": 163840,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W32_ZLIB.dll",
+    "size": 94208,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_Anly.exe",
+    "size": 303104,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_Att.exe",
+    "size": 155648,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_bb.exe",
+    "size": 274432,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_chg.exe",
+    "size": 139264,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_clip.exe",
+    "size": 102400,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_clp0.exe",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_conv.dll",
+    "size": 520192,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_Conv.exe",
+    "size": 57344,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_cpnt.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     2348
+    ]
+   },
+   {
+    "name": "W60_cvt.exe",
+    "size": 40960,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_Dbs.exe",
+    "size": 110592,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_DemDb.exe",
+    "size": 380928,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_DTM.exe",
+    "size": 331776,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_DYNT.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_proj.exe",
+    "size": 671744,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_Tin.dll",
+    "size": 626688,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_VRTr.dll",
+    "size": 163840,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60anly.dll",
+    "size": 184320,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60area.dll",
+    "size": 368640,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60BTin.dll",
+    "size": 720896,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60LiuCm.dll",
+    "size": 86016,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60oper.dll",
+    "size": 77824,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60PROJ4.dll",
+    "size": 196608,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60TablT.dll",
+    "size": 90112,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "winout60.dll",
+    "size": 176128,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "xlstowb.exe",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   }
+  ]
+ },
+ "AI_PLAYGROUND": {
+  "root": "D:\\AI Playground\\GIS\\mapgis67\\program",
+  "total": 168,
+  "entries": [
+   {
+    "name": "3DMathProc.dll",
+    "size": 77824,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "_GridCtrl.dll",
+    "size": 167936,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "addcoding.dll",
+    "size": 262144,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "ANN.dll",
+    "size": 114688,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Atl.dll",
+    "size": 73785,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     7220
+    ]
+   },
+   {
+    "name": "ATT.exe",
+    "size": 974848,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Att_Sta.dll",
+    "size": 184320,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "AttCom.dll",
+    "size": 110592,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     33304
+    ]
+   },
+   {
+    "name": "AttStruEdit.ocx",
+    "size": 126976,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     3268
+    ]
+   },
+   {
+    "name": "bas60.dll",
+    "size": 888832,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "BaseExt.dll",
+    "size": 225280,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "basfile.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "basroot.dll",
+    "size": 94208,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "C3DView.dll",
+    "size": 249856,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "CatchLinPnt.dll",
+    "size": 430135,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "cbdll.dll",
+    "size": 36864,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "CD3DDraw.dll",
+    "size": 397312,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "changenv.exe",
+    "size": 40960,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "CMsiDB.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "COglDraw.dll",
+    "size": 122880,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Comdlg32.ocx",
+    "size": 140096,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     25388
+    ]
+   },
+   {
+    "name": "CommonClass.dll",
+    "size": 28672,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "ConvertEXF.dll",
+    "size": 65536,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "corcvt60.dll",
+    "size": 106496,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "CreateMSD.exe",
+    "size": 24576,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "custom32.dll",
+    "size": 90112,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "D60_View.dll",
+    "size": 294912,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "db60_Dbs.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "db60_Oracle.dll",
+    "size": 425984,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "db60_SQL.dll",
+    "size": 430080,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "dbDataSource.dll",
+    "size": 110592,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Dem3DDlg.dll",
+    "size": 86016,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "DemArea.dll",
+    "size": 77824,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "DemDlg.dll",
+    "size": 94208,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "DemOper.dll",
+    "size": 217088,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "disDbCfg.exe",
+    "size": 532480,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "DoorEdit.dll",
+    "size": 61440,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Dtbl32.ocx",
+    "size": 498176,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     36037
+    ]
+   },
+   {
+    "name": "DTM3DFly.exe",
+    "size": 237568,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "EditView.ocx",
+    "size": 1011712,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     36920
+    ]
+   },
+   {
+    "name": "Endsetup.exe",
+    "size": 40960,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "ExcelGisMutualCvt.dll",
+    "size": 159744,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Face67.exe",
+    "size": 14401536,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "fram60.dll",
+    "size": 1454080,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "FuncPile.dll",
+    "size": 335872,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "GeoAnalytic.dll",
+    "size": 61440,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "GeoTiff60.dll",
+    "size": 405504,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "GisAttEdit.ocx",
+    "size": 172032,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     23980
+    ]
+   },
+   {
+    "name": "GisDllEx.dll",
+    "size": 499712,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "glu.dll",
+    "size": 315904,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "GpsCom60.dll",
+    "size": 28672,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "GrdToMsi.exe",
+    "size": 20480,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "HisData.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "HisReplayer.exe",
+    "size": 118784,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "HunChunData.dll",
+    "size": 122931,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "inputsuvpnt.dll",
+    "size": 32823,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "int_fa60.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "LeadAdj.dll",
+    "size": 90112,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Legend60.dll",
+    "size": 114688,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Legend6x.dll",
+    "size": 151552,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "M60Edit.dll",
+    "size": 69632,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapCOE.exe",
+    "size": 167936,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapCool6x.dll",
+    "size": 323584,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "mapdsp60.dll",
+    "size": 233472,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "maped60.dll",
+    "size": 536576,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "maped6x.dll",
+    "size": 978944,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapEnv.exe",
+    "size": 16384,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapFrmMdl.dll",
+    "size": 73781,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapGisBasCom1.dll",
+    "size": 663552,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     237132
+    ]
+   },
+   {
+    "name": "MapGisDspCom.dll",
+    "size": 98304,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     14012
+    ]
+   },
+   {
+    "name": "MapgisLayerCom.dll",
+    "size": 126976,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     12336
+    ]
+   },
+   {
+    "name": "MapGisMapCom.dll",
+    "size": 147456,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     16752
+    ]
+   },
+   {
+    "name": "mapleg60.dll",
+    "size": 65536,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapNakeFun.dll",
+    "size": 36864,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "mapout60.exe",
+    "size": 143360,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "mapprj60.dll",
+    "size": 94208,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapSee6x.exe",
+    "size": 65536,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapSuvL67.exe",
+    "size": 1867776,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MapTree.ocx",
+    "size": 184320,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     2352
+    ]
+   },
+   {
+    "name": "mdiedit6x.exe",
+    "size": 327680,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MpEdtExt6x.dll",
+    "size": 167936,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MpegLib.dll",
+    "size": 143360,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Mscomctl.ocx",
+    "size": 1064456,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     144200
+    ]
+   },
+   {
+    "name": "Msflxgrd.ocx",
+    "size": 244416,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     47568
+    ]
+   },
+   {
+    "name": "msibase.dll",
+    "size": 364544,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MsiDb60.exe",
+    "size": 114688,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Msimorph.dll",
+    "size": 86016,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MsiMosaicFusion.dll",
+    "size": 217088,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MsiPreprocDlg.dll",
+    "size": 217088,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "msiProc60.exe",
+    "size": 569344,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MsiProcs.dll",
+    "size": 139264,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "MsiToGrd.exe",
+    "size": 20480,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Msvbvm60.dll",
+    "size": 1385744,
+    "machine": "0x14c",
+    "typelib_count": 2,
+    "typelib_sizes": [
+     42164,
+     106712
+    ]
+   },
+   {
+    "name": "Msvcp60.dll",
+    "size": 401462,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "n60_edit.exe",
+    "size": 122880,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "n60_oper.dll",
+    "size": 671744,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "n60_view.exe",
+    "size": 176128,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Netanaly.exe",
+    "size": 258048,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "NetAnaTool.dll",
+    "size": 65536,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "NetClientCfg.exe",
+    "size": 24576,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "NetEditTool.dll",
+    "size": 159744,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "NetSolver.dll",
+    "size": 139264,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "NewTin3DFly.dll",
+    "size": 208896,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "opengl.dll",
+    "size": 1213440,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "OraBatUpload.dll",
+    "size": 221184,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "PrjVw60.dll",
+    "size": 405504,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "PrjVw6x.dll",
+    "size": 462848,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "prnout60.dll",
+    "size": 86016,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "proj60.dll",
+    "size": 172032,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     7880
+    ]
+   },
+   {
+    "name": "RasterDbs.dll",
+    "size": 45056,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "RdWt_5x.dll",
+    "size": 327680,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "read_4x.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "read_dos.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Sel3DEng.exe",
+    "size": 24576,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Sql_Init.dll",
+    "size": 192512,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Sql_Init.exe",
+    "size": 331776,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SSC.dll",
+    "size": 24576,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     2000
+    ]
+   },
+   {
+    "name": "SuvBase60.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SuvBlk60.dll",
+    "size": 176128,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "suvcode60.dll",
+    "size": 69632,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "suvcomm.dll",
+    "size": 49152,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SuvIOBlkCE60.dll",
+    "size": 49152,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SuvTrans60.dll",
+    "size": 327680,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SymbolCtrl60.dll",
+    "size": 155648,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SymConv.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "SymEdit6x.dll",
+    "size": 147456,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "TexDbs.dll",
+    "size": 135168,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Tin3DBase.dll",
+    "size": 49152,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Tin3DTPL.dll",
+    "size": 77824,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Tin3DView.dll",
+    "size": 98304,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "TinBas60.dll",
+    "size": 245760,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "TnAux60.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Tool_opr6x.dll",
+    "size": 98304,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "ToolKit.dll",
+    "size": 147456,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "Topo60.dll",
+    "size": 167936,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "UnMapCAD.exe",
+    "size": 20480,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "vbW60Anly.dll",
+    "size": 24576,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "vbW60Area.dll",
+    "size": 94208,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "VisualEditBar.dll",
+    "size": 135168,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W32_FIST.dll",
+    "size": 155648,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W32_JPEG.dll",
+    "size": 163840,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W32_ZLIB.dll",
+    "size": 94208,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_Anly.exe",
+    "size": 303104,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_Att.exe",
+    "size": 155648,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_bb.exe",
+    "size": 274432,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_chg.exe",
+    "size": 139264,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_clip.exe",
+    "size": 102400,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_clp0.exe",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_conv.dll",
+    "size": 520192,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_Conv.exe",
+    "size": 57344,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_cpnt.dll",
+    "size": 53248,
+    "machine": "0x14c",
+    "typelib_count": 1,
+    "typelib_sizes": [
+     2348
+    ]
+   },
+   {
+    "name": "W60_cvt.exe",
+    "size": 40960,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_Dbs.exe",
+    "size": 110592,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_DemDb.exe",
+    "size": 380928,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_DTM.exe",
+    "size": 331776,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_DYNT.dll",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60_proj.exe",
+    "size": 671744,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_Tin.dll",
+    "size": 626688,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60_VRTr.dll",
+    "size": 163840,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60anly.dll",
+    "size": 184320,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60area.dll",
+    "size": 368640,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60BTin.dll",
+    "size": 720896,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60LiuCm.dll",
+    "size": 86016,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "w60oper.dll",
+    "size": 77824,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60PROJ4.dll",
+    "size": 196608,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "W60TablT.dll",
+    "size": 90112,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "winout60.dll",
+    "size": 176128,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   },
+   {
+    "name": "xlstowb.exe",
+    "size": 32768,
+    "machine": "0x14c",
+    "typelib_count": 0,
+    "typelib_sizes": []
+   }
+  ]
+ }
+}

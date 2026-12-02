@@ -1,0 +1,514 @@
+from __future__ import annotations
+
+import ast
+import asyncio
+import ctypes
+import datetime as dt
+import math
+import os
+import re
+import shutil
+import sys
+import uuid
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+from pymapgis import Reader
+from shapely import affinity
+from shapely.geometry import box, mapping
+
+from .errors import MapGISError
+
+
+_EXPORT_DRIVERS: dict[str, tuple[str, str]] = {
+    "gpkg": ("GPKG", ".gpkg"),
+    "geojson": ("GeoJSON", ".geojson"),
+    "shp": ("ESRI Shapefile", ".shp"),
+}
+
+_SUFFIX_TO_FORMAT: dict[str, str] = {
+    ".gpkg": "gpkg",
+    ".geojson": "geojson",
+    ".shp": "shp",
+}
+
+_UNSUPPORTED_LOCAL_WRITE_METHODS: frozenset[str] = frozenset({
+    "mapgis.update_attributes",
+    "mapgis.append_features",
+    "mapgis.delete_features",
+    "mapgis.topology_check",
+    "mapgis.topology_build_regions",
+    "mapgis.get_job_status",
+})
+
+
+def _process_session_id() -> int | None:
+    if sys.platform != "win32":
+        return None
+    try:
+        sid = ctypes.c_uint32(0)
+        ok = ctypes.windll.kernel32.ProcessIdToSessionId(os.getpid(), ctypes.byref(sid))
+        return int(sid.value) if ok else None
+    except (AttributeError, OSError):
+        return None
+
+
+def _normalize_value(value: Any) -> Any:
+    if value is None or value is pd.NA:
+        return None
+    if isinstance(value, (dt.date, dt.datetime, dt.time)):
+        return value.isoformat()
+    if hasattr(value, "item"):
+        value = value.item()
+    if isinstance(value, float) and math.isnan(value):
+        return None
+    if isinstance(value, dict):
+        return {str(key): _normalize_value(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_normalize_value(item) for item in value]
+    return value
+
+
+def _bounds_list(gdf: Any) -> list[float] | None:
+    if len(gdf) == 0:
+        return None
+    bounds = gdf.total_bounds
+    values = [float(v) for v in bounds]
+    if any(math.isnan(v) for v in values):
+        return None
+    return values
+
+
+def _crs_summary(crs: Any) -> dict[str, Any] | None:
+    if crs is None:
+        return None
+    epsg = None
+    try:
+        epsg = crs.to_epsg()
+    except Exception:
+        epsg = None
+    return {
+        "summary": str(crs),
+        "epsg": epsg,
+        "wkt": crs.to_wkt(),
+    }
+
+
+def _resolve_crs_param(spec: dict[str, Any], label: str) -> Any:
+    if not isinstance(spec, dict) or not spec:
+        raise MapGISError("ERR_INVALID_ARGUMENT", f"{label} must be a non-empty CRS parameter mapping")
+    if "epsg" in spec and spec["epsg"] is not None:
+        raw_epsg = spec["epsg"]
+        if isinstance(raw_epsg, int):
+            return f"EPSG:{raw_epsg}"
+        if isinstance(raw_epsg, str) and raw_epsg.strip():
+            text = raw_epsg.strip()
+            return text if text.upper().startswith("EPSG:") else f"EPSG:{text}"
+    for key in ("wkt", "proj4", "crs"):
+        val = spec.get(key)
+        if isinstance(val, str) and val.strip():
+            return val.strip()
+    raise MapGISError(
+        "ERR_INVALID_ARGUMENT",
+        f"{label} must specify one of 'epsg', 'wkt', 'proj4', or 'crs'",
+        "Provide e.g. {'epsg': 4326} or a WKT/PROJ4 string.",
+    )
+
+
+def _open_layer(path_str: str) -> tuple[str, list[tuple[str, str, int | None]], list[float] | None, Any]:
+    path = Path(path_str)
+    try:
+        with Reader(path) as reader:
+            gdf = reader.geodataframe.copy()
+            shape_type = str(reader.shapeType or "").lower()
+            fields = [
+                (str(item[0]), str(item[1]), int(item[2]) if len(item) > 2 and item[2] is not None else None)
+                for item in (reader.fields or ())
+            ]
+            bbox = [float(v) for v in reader.bbox] if reader.bbox is not None else _bounds_list(gdf)
+            if bbox is not None and any(math.isnan(v) for v in bbox):
+                bbox = None
+            return shape_type, fields, bbox, gdf
+    except MapGISError:
+        raise
+    except Exception as exc:
+        raise MapGISError(
+            "ERR_INVALID_ARGUMENT",
+            f"Failed to read MapGIS layer '{path.name}': {exc}",
+            "Verify the file is a readable MapGIS 6.x .wt, .wl, or .wp layer.",
+        ) from None
+
+
+def _safe_where_mask(df: pd.DataFrame, expr: str) -> pd.Series:
+    if not isinstance(expr, str) or not expr.strip():
+        raise MapGISError("ERR_INVALID_ARGUMENT", "where expression must be a non-empty string")
+    try:
+        tree = ast.parse(expr, mode="eval")
+    except SyntaxError as exc:
+        raise MapGISError("ERR_INVALID_ARGUMENT", f"Invalid where expression syntax: {exc.msg}") from None
+
+    columns = {str(col) for col in df.columns if col != df.geometry.name}
+
+    def _to_bool_series(val: Any) -> pd.Series:
+        if isinstance(val, pd.Series):
+            return val.fillna(False).astype(bool)
+        if isinstance(val, bool):
+            return pd.Series(val, index=df.index, dtype=bool)
+        raise MapGISError("ERR_INVALID_ARGUMENT", "where sub-expression must evaluate to a boolean condition")
+
+    def _eval_node(node: ast.AST) -> Any:
+        if isinstance(node, ast.Expression):
+            return _eval_node(node.body)
+        if isinstance(node, ast.Constant):
+            if isinstance(node.value, (str, int, float, bool)) or node.value is None:
+                return node.value
+            raise MapGISError("ERR_INVALID_ARGUMENT", f"Unsupported constant in where: {type(node.value).__name__}")
+        if isinstance(node, (ast.List, ast.Tuple)):
+            items = [_eval_node(elt) for elt in node.elts]
+            if any(isinstance(item, pd.Series) for item in items):
+                raise MapGISError("ERR_INVALID_ARGUMENT", "Sequence literals in where may only contain constants")
+            return tuple(items)
+        if isinstance(node, ast.Name):
+            if node.id not in columns:
+                raise MapGISError(
+                    "ERR_INVALID_ARGUMENT",
+                    f"Unknown field '{node.id}' in where expression",
+                    f"Available fields: {', '.join(sorted(columns)) or '(none)'}",
+                )
+            return df[node.id]
+        if isinstance(node, ast.UnaryOp):
+            operand = _eval_node(node.operand)
+            if isinstance(node.op, ast.Not):
+                return ~_to_bool_series(operand)
+            if isinstance(node.op, ast.USub) and isinstance(operand, (int, float)) and not isinstance(operand, bool):
+                return -operand
+            if isinstance(node.op, ast.UAdd) and isinstance(operand, (int, float)) and not isinstance(operand, bool):
+                return +operand
+            raise MapGISError("ERR_INVALID_ARGUMENT", f"Unsupported unary operator in where: {type(node.op).__name__}")
+        if isinstance(node, ast.BoolOp):
+            if not node.values:
+                raise MapGISError("ERR_INVALID_ARGUMENT", "Empty boolean expression in where")
+            acc = _to_bool_series(_eval_node(node.values[0]))
+            for sub in node.values[1:]:
+                rhs = _to_bool_series(_eval_node(sub))
+                if isinstance(node.op, ast.And):
+                    acc = acc & rhs
+                elif isinstance(node.op, ast.Or):
+                    acc = acc | rhs
+                else:
+                    raise MapGISError("ERR_INVALID_ARGUMENT", "Unsupported boolean operator in where")
+            return acc
+        if isinstance(node, ast.Compare):
+            left = _eval_node(node.left)
+            acc = pd.Series(True, index=df.index, dtype=bool)
+            cur = left
+            for op, comp in zip(node.ops, node.comparators):
+                right = _eval_node(comp)
+                if isinstance(op, ast.Eq):
+                    step = cur.isna() if right is None else (right.isna() if cur is None and isinstance(right, pd.Series) else cur == right)
+                elif isinstance(op, ast.NotEq):
+                    step = cur.notna() if right is None else (right.notna() if cur is None and isinstance(right, pd.Series) else cur != right)
+                elif isinstance(op, ast.Lt):
+                    step = cur < right
+                elif isinstance(op, ast.LtE):
+                    step = cur <= right
+                elif isinstance(op, ast.Gt):
+                    step = cur > right
+                elif isinstance(op, ast.GtE):
+                    step = cur >= right
+                elif isinstance(op, ast.In):
+                    if not isinstance(cur, pd.Series) or not isinstance(right, (tuple, list)):
+                        raise MapGISError("ERR_INVALID_ARGUMENT", "'in' requires a field on the left and a constant list/tuple on the right")
+                    step = cur.isin(right)
+                elif isinstance(op, ast.NotIn):
+                    if not isinstance(cur, pd.Series) or not isinstance(right, (tuple, list)):
+                        raise MapGISError("ERR_INVALID_ARGUMENT", "'not in' requires a field on the left and a constant list/tuple on the right")
+                    step = ~cur.isin(right)
+                else:
+                    raise MapGISError("ERR_INVALID_ARGUMENT", f"Unsupported comparison operator in where: {type(op).__name__}")
+                acc = acc & _to_bool_series(step)
+                cur = right
+            return acc
+        raise MapGISError(
+            "ERR_INVALID_ARGUMENT",
+            f"Disallowed expression construct in where: {type(node).__name__}",
+            "Use field names, constants, comparisons (==, !=, <, <=, >, >=, in), and boolean operators (and, or, not).",
+        )
+
+    return _to_bool_series(_eval_node(tree))
+
+
+def _safe_gpkg_layer_name(stem: str) -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9_]+", "_", stem).strip("_") or "layer"
+    if cleaned[0].isdigit():
+        cleaned = f"layer_{cleaned}"
+    return cleaned
+
+
+def _atomic_export_gdf(gdf: Any, output_path: Path, fmt: str) -> None:
+    if fmt not in _EXPORT_DRIVERS:
+        raise MapGISError("ERR_INVALID_ARGUMENT", f"Unsupported export format: {fmt}")
+    driver, default_ext = _EXPORT_DRIVERS[fmt]
+    if fmt == "shp":
+        tmp_dir = output_path.parent / f".{output_path.stem}.{uuid.uuid4().hex}.tmp_shp"
+        tmp_dir.mkdir(parents=True, exist_ok=False)
+        try:
+            tmp_shp = tmp_dir / f"{output_path.stem}.shp"
+            try:
+                gdf.to_file(tmp_shp, driver=driver, index=False, encoding="utf-8")
+            except MapGISError:
+                raise
+            except Exception as exc:
+                raise MapGISError("ERR_INTERNAL", f"{driver} export failed: {exc}") from None
+            if not tmp_shp.is_file() or tmp_shp.stat().st_size == 0:
+                raise MapGISError("ERR_INTERNAL", "Shapefile export produced an empty output")
+            for part in tmp_dir.iterdir():
+                if part.is_file():
+                    os.replace(part, output_path.parent / part.name)
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+        return
+
+    tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp{default_ext}"
+    try:
+        export_kwargs: dict[str, Any] = {"driver": driver, "index": False}
+        if fmt == "gpkg":
+            export_kwargs["layer"] = _safe_gpkg_layer_name(output_path.stem)
+        try:
+            gdf.to_file(tmp_file, **export_kwargs)
+        except MapGISError:
+            raise
+        except Exception as exc:
+            raise MapGISError("ERR_INTERNAL", f"{driver} export failed: {exc}") from None
+        if not tmp_file.is_file() or tmp_file.stat().st_size == 0:
+            raise MapGISError("ERR_INTERNAL", f"{driver} export produced an empty output")
+        os.replace(tmp_file, output_path)
+    finally:
+        if tmp_file.exists():
+            try:
+                tmp_file.unlink()
+            except OSError:
+                pass
+
+
+def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
+    if method in _UNSUPPORTED_LOCAL_WRITE_METHODS:
+        raise MapGISError(
+            "ERR_INVALID_ARGUMENT",
+            f"Operation '{method}' is not available in the local read-only pymapgis backend (pending R2 write-path decision).",
+            "Use read/query/export tools now, or set MAPGIS_BACKEND=bridge for contract testing.",
+        )
+
+    if method == "mapgis.diagnose":
+        sid = _process_session_id()
+        workspace_root = os.environ.get("MAPGIS_MCP_WORKSPACES", "").split(os.pathsep)[0].strip()
+        disk_target = workspace_root if workspace_root and Path(workspace_root).exists() else str(Path.cwd())
+        free_bytes = shutil.disk_usage(disk_target).free
+        return {
+            "simulated": False,
+            "status": "succeeded",
+            "backend": "pymapgis",
+            "worker_pid": os.getpid(),
+            "session_id": sid,
+            "data": {
+                "bridge_rtt_ms": 0.0,
+                "worker_pid": os.getpid(),
+                "session_id": sid,
+                "worker_session_valid": (sid > 0 if sid is not None else None),
+                "licence_service": "not_required_for_local_readonly",
+                "dongle_available": None,
+                "staging_free_bytes": free_bytes,
+            },
+        }
+
+    if method == "mapgis.inspect_layer":
+        requested_backend = str(params.get("backend", "auto"))
+        if requested_backend == "sdk":
+            raise MapGISError(
+                "ERR_INVALID_ARGUMENT",
+                "Native MapGIS SDK backend is not enabled in local read-only mode.",
+                "Use backend='auto' or 'python' for pymapgis read-only access.",
+            )
+        shape_type, fields, bbox, gdf = _open_layer(str(params["path"]))
+        count = len(gdf)
+        field_defs = [{"name": name, "type": ftype, "byte_length": blen} for name, ftype, blen in fields]
+        return {
+            "simulated": False,
+            "status": "succeeded",
+            "backend": "pymapgis",
+            "data": {
+                "file_type": shape_type,
+                "logical_feature_count": count,
+                "physical_slot_count": count,
+                "soft_deleted_count": 0,
+                "bbox": bbox,
+                "fields": field_defs,
+                "crs": _crs_summary(gdf.crs),
+                "backend": "pymapgis",
+            },
+        }
+
+    if method == "mapgis.query_features":
+        _, _, _, gdf = _open_layer(str(params["path"]))
+        filtered = gdf
+        bbox = params.get("bbox")
+        if bbox is not None:
+            if len(bbox) != 4:
+                raise MapGISError("ERR_INVALID_ARGUMENT", "bbox must contain exactly 4 numbers [minx, miny, maxx, maxy]")
+            bbox_geom = box(float(bbox[0]), float(bbox[1]), float(bbox[2]), float(bbox[3]))
+            filtered = filtered[filtered.geometry.notna() & filtered.geometry.intersects(bbox_geom)]
+        where = params.get("where")
+        if where is not None:
+            mask = _safe_where_mask(filtered, str(where))
+            filtered = filtered[mask]
+
+        total_matched = len(filtered)
+        offset = int(params.get("offset", 0))
+        limit = int(params.get("limit", 100))
+        include_geometry = bool(params.get("include_geometry", False))
+        page = filtered.iloc[offset : offset + limit]
+        has_more = (offset + len(page)) < total_matched
+
+        geom_col = filtered.geometry.name
+        attr_cols = [str(col) for col in filtered.columns if col != geom_col]
+        features: list[dict[str, Any]] = []
+        for idx, (row_label, row) in enumerate(page.iterrows(), start=offset + 1):
+            attrs = {col: _normalize_value(row[col]) for col in attr_cols}
+            raw_id = attrs.get("ID")
+            if isinstance(raw_id, int) and not isinstance(raw_id, bool) and raw_id >= 0:
+                ent_id = raw_id
+            elif isinstance(row_label, int) and row_label >= 0:
+                ent_id = row_label
+            else:
+                ent_id = idx
+            geom_payload: dict[str, Any] | None = None
+            if include_geometry:
+                geom = row[geom_col]
+                if geom is not None and not geom.is_empty:
+                    geom_payload = mapping(geom)
+            features.append({"ent_id": ent_id, "attributes": attrs, "geometry": geom_payload})
+
+        return {
+            "simulated": False,
+            "status": "succeeded",
+            "backend": "pymapgis",
+            "data": {
+                "features": features,
+                "total_matched": total_matched,
+                "has_more": has_more,
+                "offset": offset,
+                "limit": limit,
+            },
+        }
+
+    if method == "mapgis.get_crs":
+        _, _, _, gdf = _open_layer(str(params["path"]))
+        crs = gdf.crs
+        if crs is None:
+            return {
+                "simulated": False,
+                "status": "succeeded",
+                "backend": "pymapgis",
+                "data": {
+                    "projection": None,
+                    "epsg_hint": None,
+                    "parameters": {"note": "pymapgis returned null CRS for this layer"},
+                },
+            }
+        epsg = None
+        try:
+            epsg = crs.to_epsg()
+        except Exception:
+            epsg = None
+        proj4 = None
+        try:
+            proj4 = crs.to_proj4()
+        except Exception:
+            proj4 = None
+        return {
+            "simulated": False,
+            "status": "succeeded",
+            "backend": "pymapgis",
+            "data": {
+                "projection": str(crs),
+                "epsg_hint": epsg,
+                "parameters": {"wkt": crs.to_wkt(), "proj4": proj4},
+            },
+        }
+
+    if method == "mapgis.export_standard":
+        _, _, _, gdf = _open_layer(str(params["input_path"]))
+        fmt = str(params["format"]).lower()
+        out_path = Path(str(params["output_path"]))
+        scale_factor = params.get("scale_factor")
+        if scale_factor is not None:
+            sf = float(scale_factor)
+            if sf <= 0:
+                raise MapGISError("ERR_INVALID_ARGUMENT", "scale_factor must be positive")
+            if sf != 1.0:
+                gdf = gdf.copy()
+                gdf.geometry = gdf.geometry.apply(
+                    lambda g: affinity.scale(g, xfact=sf, yfact=sf, origin=(0.0, 0.0)) if g is not None else None
+                )
+        wkid = params.get("wkid")
+        if wkid is not None and gdf.crs is None:
+            gdf = gdf.set_crs(epsg=int(wkid))
+        _atomic_export_gdf(gdf, out_path, fmt)
+        return {
+            "simulated": False,
+            "status": "succeeded",
+            "backend": "pymapgis",
+            "data": {
+                "format": fmt,
+                "output_path": str(out_path),
+                "feature_count": len(gdf),
+            },
+        }
+
+    if method == "mapgis.reproject_layer":
+        out_path = Path(str(params["output_path"]))
+        suffix = out_path.suffix.lower()
+        if suffix not in _SUFFIX_TO_FORMAT:
+            raise MapGISError(
+                "ERR_INVALID_ARGUMENT",
+                "Local read-only backend cannot write native MapGIS formats (.wt/.wl/.wp); pending R2 write-path decision.",
+                "Use a .gpkg, .shp, or .geojson output_path, or wait for the R2/R3 32-bit write Worker.",
+            )
+        _, _, _, gdf = _open_layer(str(params["input_path"]))
+        before_bbox = _bounds_list(gdf)
+        source_override = params.get("source_crs_override")
+        if source_override is not None:
+            src_crs = _resolve_crs_param(source_override, "source_crs_override")
+            gdf = gdf.set_crs(src_crs, allow_override=True)
+        if gdf.crs is None:
+            raise MapGISError(
+                "ERR_INVALID_ARGUMENT",
+                "Source layer has no CRS metadata; provide source_crs_override to reproject.",
+                "Pass source_crs_override={'epsg': ...} or a layer with embedded CRS.",
+            )
+        target_crs = _resolve_crs_param(params.get("target_crs_params") or {}, "target_crs_params")
+        try:
+            reprojected = gdf.to_crs(target_crs)
+        except Exception as exc:
+            raise MapGISError("ERR_INVALID_ARGUMENT", f"Reprojection failed: {exc}") from None
+        after_bbox = _bounds_list(reprojected)
+        _atomic_export_gdf(reprojected, out_path, _SUFFIX_TO_FORMAT[suffix])
+        return {
+            "simulated": False,
+            "status": "succeeded",
+            "backend": "pymapgis",
+            "data": {
+                "before_bbox": before_bbox,
+                "after_bbox": after_bbox,
+                "control_points": [],
+                "output_path": str(out_path),
+            },
+        }
+
+    raise MapGISError("ERR_INVALID_ARGUMENT", f"Unknown method '{method}'")
+
+
+async def call_local(method: str, params: dict[str, Any], artifacts: list[Path] | None = None) -> dict[str, Any]:
+    del artifacts
+    return await asyncio.to_thread(_dispatch_sync, method, params)

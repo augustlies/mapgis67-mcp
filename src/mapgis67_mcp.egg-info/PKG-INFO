@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: mapgis67-mcp
+Version: 0.1.0
+Summary: MapGIS 6.7 standalone Windows MCP server with in-process pymapgis read backend
+Requires-Python: >=3.11
+Requires-Dist: mcp==2.3.0
+Requires-Dist: pydantic<3,>=2
+Requires-Dist: mapgis2shp<3,>=2.7.3
+Provides-Extra: test
+Requires-Dist: pytest<9,>=8; extra == "test"
+Requires-Dist: pytest-asyncio<2,>=0.24; extra == "test"

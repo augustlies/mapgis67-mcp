@@ -1,21 +1,33 @@
-# MapGIS 6.7 跨系统 MCP 共享契约
+# MapGIS 6.7 单机 MCP 共享契约
 
-本项目把 Linux 64 位 MCP 控制面接到 Windows 交互式桌面中的 MapGIS 6.7 x86 Worker。任何 Bot 开工前先读本文件和 [首批任务](docs/phase-0.md)。用户级 `/data/AGENTS.md` 同时适用。源方案可能含尚未验证的接口示例。
+唯一施工目录为 `D:\AI Playground\mapgis67-mcp`。本项目采用 **Windows 本机单机模式**：64 位 MCP 服务直接运行在用户本机，通过进程内 `pymapgis` 后端提供真实的 MapGIS 只读与导出能力；原生写回若经 `R2` 预研判定可行，再按需引入 32 位 Worker 子进程。
 
-## 六条红线
+- 本机环境事实统一见 [docs/environment.md](docs/environment.md)，其他文档不重复抄录。
+- 原跨系统（Linux → Windows / Titan / Docker）文档已归档至 [docs/history/](docs/history/)，不再作为现行约束。
+- 源方案可能含尚未验证的接口示例，仅作查找线索，不能替代实测证据。
 
-1. **SDK 证据。** 所有调用约定、函数签名、结构体布局和字段偏移，以授权安装的本地 SDK 扫描产物 `sdk_headers_index.json` 中可追溯的证据为准。每条记录带文件、行号、版本或文件哈希和验证状态。导出表只能证明导出符号存在。布局、偏移和对齐须经 x86 编译器探针验证。未验证的符号或参数不得进入真实 Worker。文档里的 `projdll.h`、`cordcvt.h`、`Gistopo.h` 及调用示例仅作查找线索。
-2. **交互式 Session。** 32 位 Worker 必须运行于自动登录的用户桌面 Session 1+，由用户态 Supervisor 管理，并配 Win32/UIA 弹窗看门狗。Worker 不得注册为 Session 0 服务，禁止调用 `_InputFileName` 等交互弹窗 API。OpenSSH 可用于构建与诊断。真实 Worker 的验收须记录自身 Session ID。
-3. **数据交换。** `.wt/.wl/.wp` 输入在共享交换区只读。所有处理都在 Windows 本地 NTFS 暂存。按本地 SDK 已核实的签名启用 `_SetPackFlag` 压缩保存，释放全部句柄后将结果复制到输出目录中的临时文件，校验哈希，再在同一目录原子重命名。读入和发布失败均须保全源文件与既有成果，禁止直接在共享目录编辑。
-4. **x86 纯 C 与 STA。** SDK 边界限 32 位纯 C ABI，禁止 MinGW 直接链接 C++ SDK，禁止跨 DLL/CRT 边界释放堆内存。每个 Worker 仅有一个 STA 串行队列。并发由独立进程提供。
-5. **转码与有效记录。** 外层全 UTF-8。SDK 边界按本地证据确认具体使用 GB18030 或 GBK，并双向显式转换。入参按编码后的字节长度检查定长字段和终止符。遍历跳过已确认的 `active_flag = 0` 软删除槽位，物理槽与有效记录计数分别校验。遇到未验证的字段布局或编码必须返回可诊断错误。
-6. **桥接协议。** Linux MCP 到 Windows 桥接器统一采用 Docker 私网 TCP JSON-RPC 2.0 和 Token 鉴权。令牌仅由运行时注入，测试用独立临时令牌。校验文件哈希，异步任务用 `job_id` 查询。禁止走 `virtio-vsock` 或 `VirtIO-FS`，禁止把端口发布到公网。
+## 七条单机红线
 
-## 并行协作与验收
+1. **证据分级与行为验收优先。** 接口签名按以下优先顺序取证，每条记录来源文件、SHA-256 与提取命令：①TypeLib 元数据；②C++ 修饰名还原；③VB 包装导出 + 本地帮助文档；④导出名（仅证明符号存在）。**任何原生写操作上线前，必须通过“副本写入 → `pymapgis` 独立读回一致 → MapGIS GUI 可打开且内容一致”的三重行为验收。** 行为验收优先于头文件证据。
+2. **交互式 Session 与弹窗防护。** 若启用 32 位 Worker，必须作为 MCP 进程的子进程运行于当前用户交互桌面 Session 1+，并配超时与弹窗看门狗。禁止注册为 Session 0 服务，禁止调用 `_nInputFileName`、`_MyInputFileName` 等交互弹窗 API。
+3. **数据安全与原子发布。** 用户工作区（`MAPGIS_MCP_WORKSPACES`）内的输入文件严格只读；任何写入或导出先写入同目录临时文件或本地暂存，校验完整性后在同一目录原子重命名；读入和发布失败均须保全源文件与既有成果。
+4. **32 位进程边界与 STA。** MapGIS 原生 DLL/COM 调用限定在 32 位 Worker 进程内（C 导出或 COM 以 `R2` 结论为准），禁止跨 DLL/CRT 边界释放堆内存，每个 Worker 仅使用单 STA 串行队列；并发通过多进程提供。纯 Python 读后端不调用 MapGIS 二进制，不受此限。
+5. **转码与有效记录。** 外层全 UTF-8；MapGIS 边界按实证使用 GB18030/GBK 双向显式转换；定长字段按编码后字节长度校验；遍历跳过软删除槽位。遇未验证编码或布局须返回可诊断错误。
+6. **本机隔离。** MCP 与客户端或本地 Worker 之间仅使用 `stdio` 或 `127.0.0.1` 回环通信；禁止建立任何隧道、外连或非回环监听；不引入 Docker、WSL 或远程主机。
+7. **阻塞上报。** 任一阶段连续两轮没有新的机器证据，或验收条件依赖本机不存在的资源，必须当轮上报并暂停，由项目所有者重估路线；禁止转去做“不阻塞的周边工作”填补时间。
 
-- Infra 拥有 `infra/`、`scripts/verify_phase0.sh`、`docs/status/infra.md`。
-- SDK 拥有 `docs/research/`、`scripts/scan_mapgis_sdk.py`、`scripts/verify_pymapgis.py`、`sdk/`、`docs/status/sdk.md`。SDK 索引中的授权头文件和二进制按授权范围留存。
-- MCP Architect 拥有 `protocol/`、`src/`、`tests/`、Python 项目配置和 `docs/status/mcp.md`。由 Architect 初始化本地 Git 元数据和维护协议文件。
-- 三条线各写各的文件。依赖由对应线提供结果，跨线修改先和文件负责人协调。共享契约由协调方维护。
-- Phase 0 的验收是 Linux 经 SSH 实际编译并运行 x86 程序、触发测试进程退出并验证 WER dump。没有实机证据时记录为未验收。真实 SDK 链接、读写及 ABI 验收还依赖授权安装源、样本、交互 Session 和只读原始输入。
-- Mock 可以独立开发和验收。工具结果必须明确标明模拟后端。缺少真实 SDK、桥接器或验证样本时，实机能力报告为未验收。报告给出执行命令、日期、结果和证据路径。
+## 协作与验收原则
+
+- **单一负责人**：由当前执行者对阶段结果负责，按需调用协作者完成明确子任务；取消多线互相复核。
+- **证据是文件，不是散文**：每个阶段的验收证据是仓库内可重跑的验证脚本及其生成的机器输出文件（JSON/日志），复核方式是重跑脚本，不人工复核或逐字誊写脚本数字。
+- **Mock 与真实分界**：`simulated: true` 仅用于明确标明模拟或桥接契约测试的场景；本地 `pymapgis` 后端返回 `simulated: false`、`backend: "pymapgis"`。未实测的能力报告为未验收。
+
+## 里程碑体系（单机 R0–R4）
+
+| 阶段 | 目标 | 可判定完成条件 | 当前状态 |
+|---|---|---|---|
+| **R0 需求收敛** | 明确真实使用场景与是否必须写回原生格式 | 所有者确认 3–5 个具体场景、对应样本文件及写回需求 | 待所有者确认 |
+| **R1 只读 MVP** | AI 客户端在本机真实读取、查询、导出 MapGIS 数据 | 默认 `local` 后端（`pymapgis`）通过全量 pytest + `scripts/verify_r1_local.py`（真实样本点/线/面 `simulated: false`、GPKG 导出读回一致、原件哈希不变），并在 AI 客户端实测一次 | 代码与自动化验收已通过（69 passed；证据见 [r1-local-mvp-evidence.json](docs/research/r1-local-mvp-evidence.json)），待用户在 AI 客户端实测确认 |
+| **R2 写入路线判定** | 限时 1 天判定“能否安全写回原生 `.wt/.wl/.wp`” | 产出 `docs/research/write-path-decision.md`（11 组件 TypeLib 清单、`bas60`/`vbW60Area` 写导出、HLP/CHM 检索、授权/加密狗影响、明确 Go/No-Go） | 未开始 |
+| **R3-A / R3-B 写入落地** | Go：32 位 Worker 完成 `update_attributes` 副本三重验收；No-Go：导出标准格式替代路径 | Go：副本写入 + 读回 + GUI 一致且记录 Worker Session ID；No-Go：规范化 GPKG/SHP 导出工作流 | 依赖 R2 |
+| **R4 收尾与扩展** | 按 R0 需求补齐其余高价值工具与回归测试 | 每个上线工具均有真实样本回归测试 | 依赖 R0/R3 |

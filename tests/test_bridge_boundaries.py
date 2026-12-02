@@ -59,6 +59,7 @@ async def test_server_maps_malformed_bridge_results_to_protocol_error(
     async def fake_call(method: str, params: dict, artifacts: list) -> dict:
         return response
 
+    monkeypatch.setenv("MAPGIS_BACKEND", "bridge")
     monkeypatch.setattr(server_module, "call_bridge", fake_call)
     ctx = SimpleNamespace(protocol_version="2025-11-25")
     result = await server_module.mapgis_diagnose(ctx, check_dongle=False)
@@ -84,6 +85,7 @@ async def test_server_preserves_valid_bridge_error(
     async def fake_call(method: str, params: dict, artifacts: list) -> dict:
         return response
 
+    monkeypatch.setenv("MAPGIS_BACKEND", "bridge")
     monkeypatch.setattr(server_module, "call_bridge", fake_call)
     ctx = SimpleNamespace(protocol_version="2025-11-25")
     result = await server_module.mapgis_diagnose(ctx, check_dongle=False)
@@ -108,6 +110,7 @@ async def test_server_accepts_valid_successful_bridge_result(
     async def fake_call(method: str, params: dict, artifacts: list) -> dict:
         return response
 
+    monkeypatch.setenv("MAPGIS_BACKEND", "bridge")
     monkeypatch.setattr(server_module, "call_bridge", fake_call)
     ctx = SimpleNamespace(protocol_version="2025-11-25")
     result = await server_module.mapgis_diagnose(ctx, check_dongle=False)

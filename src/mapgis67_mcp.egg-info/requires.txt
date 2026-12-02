@@ -1,0 +1,7 @@
+mcp==2.3.0
+pydantic<3,>=2
+mapgis2shp<3,>=2.7.3
+
+[test]
+pytest<9,>=8
+pytest-asyncio<2,>=0.24

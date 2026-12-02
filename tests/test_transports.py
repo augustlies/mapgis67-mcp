@@ -25,6 +25,7 @@ TOOL_NAMES = {
 
 def child_environment(workspace: Path) -> dict[str, str]:
     env = os.environ.copy()
+    env["MAPGIS_BACKEND"] = "bridge"
     env["MAPGIS_MCP_WORKSPACES"] = str(workspace)
     env["MAPGIS_BRIDGE_TOKEN"] = "test-only-token"
     # Isolate transport tests from a real bridge that may be reachable through a

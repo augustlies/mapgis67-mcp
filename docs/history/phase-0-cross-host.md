@@ -1,3 +1,5 @@
+> [历史归档 / 非现行] 原 Linux→Windows 跨系统架构阶段任务书，已被单机模式取代，仅作历史背景保留。
+
 # 首批任务
 
 共享源码根目录为 `/data/OpenBot/Shared/mapgis67-mcp`。原始方案位于 `/data/OpenBot/Shared/Transfers/2bc668c2-1ed0-4207-b521-da5ea5a59062/MapGIS 6.7 跨系统 MCP 方案.md`。重点阅读第 1.2–1.5、2.2–2.5、3.1–3.3 节。先读上级 [AGENTS.md](../AGENTS.md)。

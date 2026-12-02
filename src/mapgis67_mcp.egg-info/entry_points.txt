@@ -1,0 +1,3 @@
+[console_scripts]
+mapgis-mcp = mapgis_mcp.server:main
+mapgis-mock-bridge = mapgis_mcp.mock_bridge:main

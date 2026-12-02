@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import os
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +13,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from .bridge_client import call_bridge
 from .errors import ERRORS, MapGISError
+from .local_backend import call_local
 from .models import (
     AppendData, AttributeUpdate, Backend, CRSData, DiagnoseData, DeleteData, ExportData,
     ExportFormat, Feature, JobStatusData, LayerInfoData, QueryData, RegionBuildData,
@@ -23,12 +25,27 @@ from .path_policy import validate_workspace_path
 server = MCPServer(
     name="mapgis67-mcp",
     version="0.1.0",
-    instructions="MapGIS 6.7 control plane. Tool results identify the backend as simulated until a verified Windows Worker bridge is connected.",
+    instructions=(
+        "MapGIS 6.7 standalone Windows MCP server. Defaults to the in-process pymapgis "
+        "read/export backend (simulated=false); native write-back awaits the R2 decision. "
+        "Set MAPGIS_BACKEND=bridge only for bridge contract testing."
+    ),
 )
 
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 WRITE = ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=False)
 OUTPUT = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False)
+
+
+def _backend_mode() -> str:
+    mode = os.environ.get("MAPGIS_BACKEND", "local").strip().lower() or "local"
+    if mode not in {"local", "bridge", "mock"}:
+        raise MapGISError(
+            "ERR_INVALID_ARGUMENT",
+            f"Unsupported MAPGIS_BACKEND '{mode}'",
+            "Set MAPGIS_BACKEND to 'local' (default), 'bridge', or 'mock'.",
+        )
+    return mode
 
 
 async def execute(
@@ -40,7 +57,9 @@ async def execute(
     outputs: tuple[str, ...] = (),
     must_differ: tuple[str, str] | None = None,
 ) -> ToolResult:
+    mode = "local"
     try:
+        mode = _backend_mode()
         checked = dict(params)
         artifacts = []
         for field in inputs:
@@ -50,7 +69,10 @@ async def execute(
             checked[field] = str(validate_workspace_path(checked[field], output=True))
         if must_differ and checked[must_differ[0]] == checked[must_differ[1]]:
             raise MapGISError("ERR_INVALID_ARGUMENT", "Input and output paths must be different", "Choose a new output path and preserve the original source layer.")
-        response = await call_bridge(method, checked, artifacts)
+        if mode == "local":
+            response = await call_local(method, checked, artifacts)
+        else:
+            response = await call_bridge(method, checked, artifacts)
         try:
             data = response.get("data", {})
             status = response.get("status", "succeeded")
@@ -58,8 +80,8 @@ async def execute(
             if (status == "failed") != (error is not None):
                 raise MapGISError("ERR_BRIDGE_PROTOCOL", "Bridge result status and error do not match")
             simulated = bool(response.get("simulated", True))
-            # Preserve transport/provenance metadata from the bridge. A real Worker
-            # that reports session/pid evidence must not be relabelled as simulated.
+            # Preserve transport/provenance metadata from the backend/bridge. A real backend
+            # that reports real data or session/pid evidence must not be relabelled as simulated.
             provenance = {key: value for key, value in response.items()
                           if key in {"backend", "bridge_platform", "worker_pid", "session_id"}}
             return ToolResult(simulated=simulated, operation=method, status=status,
@@ -68,7 +90,7 @@ async def execute(
             raise MapGISError("ERR_BRIDGE_PROTOCOL", "Bridge result does not match the tool result contract") from None
     except MapGISError as exc:
         return ToolResult(
-            simulated=True,
+            simulated=(mode != "local"),
             operation=method,
             status="failed",
             data=output_model(),
@@ -77,7 +99,7 @@ async def execute(
     except (KeyError, TypeError, ValueError) as exc:
         payload = ERRORS["ERR_INVALID_ARGUMENT"]
         return ToolResult(
-            simulated=True,
+            simulated=(mode != "local"),
             operation=method,
             status="failed",
             data=output_model(),

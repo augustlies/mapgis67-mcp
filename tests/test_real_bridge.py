@@ -113,6 +113,7 @@ async def test_server_preserves_bridge_provenance(monkeypatch: pytest.MonkeyPatc
                 "session_id": 1, "worker_pid": 4242,
                 "data": {"mcp_version": "2026-07-28", "licence_service": "ok"}}
 
+    monkeypatch.setenv("MAPGIS_BACKEND", "bridge")
     monkeypatch.setattr(server_module, "call_bridge", fake_call)
     ctx = SimpleNamespace(protocol_version="2025-11-25")
     result = await server_module.mapgis_diagnose(ctx, check_dongle=False)

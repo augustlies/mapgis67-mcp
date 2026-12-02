@@ -1,5 +1,14 @@
 # MCP Architect Status
 
+## 2026-12-02 单机模式重置与 R1 本地真实后端验收
+
+- **默认后端已切换为进程内 `pymapgis`**：新增 [src/mapgis_mcp/local_backend.py](../../src/mapgis_mcp/local_backend.py)，更新 [src/mapgis_mcp/server.py](../../src/mapgis_mcp/server.py) 默认 `MAPGIS_BACKEND=local`（`bridge`/`mock` 仅用于协议回归测试）。
+- 已支持真实（`simulated: false`、`backend: "pymapgis"`）执行：`mapgis_diagnose`、`mapgis_inspect_layer`、`mapgis_query_features`（AST 白名单 `where`、bbox、分页、GeoJSON 几何）、`mapgis_get_crs`、`mapgis_export_standard`（GPKG/GeoJSON/SHP 原子写入）及 `mapgis_reproject_layer`（输出到标准格式）。原生写入与拓扑工具在 `R2` 决策前诚实返回 `ERR_INVALID_ARGUMENT`（`simulated: false`）。
+- **全量 pytest**：`C:\Users\ASUS\AppData\Local\mapgis67-mcp\venv\Scripts\python.exe -m pytest -q -p no:cacheprovider` → **`69 passed in 12.35s`**（0 skipped；含原有 68 项契约测试及新增 [tests/test_local_backend.py](../../tests/test_local_backend.py) 真实 `stdio` 端到端测试）。
+- **R1 自动化实测**：`C:\Users\ASUS\AppData\Local\mapgis67-mcp\venv\Scripts\python.exe scripts/verify_r1_local.py` → 通过，输出证据 [r1-local-mvp-evidence.json](../research/r1-local-mvp-evidence.json)：真实 MCP `stdio` 客户端连接本机 `session_id=3`、`simulated=false`、`backend="pymapgis"`，完成点（`01_图列.WT`，113 要素）、线（`00_图列.WL`，92 要素）、面（`D:\GIS\mapgis67\sample\FRAM 1000.WP`，1 要素含 CRS）读取、查询、GPKG 导出并由 `geopandas` 独立读回校验，原件 SHA-256 全部未变。
+
+---
+
 Updated 2026-12-01. The Linux MCP control plane is implemented. A Windows-side TCP bridge connection was recorded historically through an SSH tunnel, but this does not establish current reachability or acceptance. Bridge data responses were explicitly marked `simulated: true`; simulated results do not verify the real MapGIS SDK, GIS operations, or a currently usable Bridge. Signatures, layouts and an interactive Session 1+ Worker remain unverified.
 
 ## 2026-12-01 historical bridge connection (not current verification)

@@ -1,0 +1,5226 @@
+{
+ "dir_a": "D:\\GIS\\mapgis67",
+ "dir_b": "D:\\AI Playground\\GIS\\mapgis67",
+ "count_a": 757,
+ "count_b": 468,
+ "common": 466,
+ "identical": 454,
+ "differing": 12,
+ "only_in_a": 291,
+ "only_in_b": 2,
+ "differing_files": [
+  "INSTALL.LOG",
+  "SuvSlib/Fillgrph.lib",
+  "SuvSlib/Linesty.lib",
+  "SuvSlib/Subgraph.lib",
+  "SuvSlib/Suvcode.cfg",
+  "SuvSlib/Suvlayer.cfg",
+  "program/Defaut.cps",
+  "program/Engine.cfg",
+  "program/Face67.exe",
+  "program/MCONFIG.GIS",
+  "program/bas60.dll",
+  "program/ellip.dat"
+ ],
+ "only_in_a_files": [
+  "MAPGIS67 主菜单.lnk",
+  "program/Fly.cfg",
+  "program/NETCFG.GIS",
+  "sample/FRAM 1000.WL",
+  "sample/FRAM 1000.WL~",
+  "sample/FRAM 1000.WP",
+  "sample/FRAM 1000.WP~",
+  "sample/FRAM 1000.WT",
+  "sample/FRAM 1000.WT~",
+  "sample/FRAM_1.WL",
+  "sample/FRAM_1.WT",
+  "sample/NEWLIN.WL",
+  "sample/NEWLIN.WL~",
+  "sample/exa3/区.WP",
+  "sample/exa3/点.WT",
+  "sample/exa3/点.WT~",
+  "sample/exa3/点文.WT",
+  "sample/exa3/线.WL",
+  "sample/nononono.CLN",
+  "sample/nononono.CLN~",
+  "sample/sec.msi",
+  "sample/什么.CLN",
+  "sample/什么.CLN~",
+  "sample/实验3.1.MPJ",
+  "sample/实验4/111.WP",
+  "sample/实验4/111.WP~",
+  "sample/实验4/20244210188 董勤恩 拓扑建区工程裁剪.zip",
+  "sample/实验4/20244210188 董勤恩 拓扑建区工程裁剪/拓扑.WP",
+  "sample/实验4/20244210188 董勤恩 拓扑建区工程裁剪/等高线.WL",
+  "sample/实验4/20244210188 董勤恩 拓扑建区工程裁剪/董勤恩 2024210188.JPG",
+  "sample/实验4/20244210188 董勤恩 拓扑建区工程裁剪/走向.WL",
+  "sample/实验4/222.WP",
+  "sample/实验4/222.WP~",
+  "sample/实验4/JCK.WP",
+  "sample/实验4/JCK.WP~",
+  "sample/实验4/凌河.msi",
+  "sample/实验4/垃圾/111.WP",
+  "sample/实验4/垃圾/111.WP~",
+  "sample/实验4/垃圾/333.WP",
+  "sample/实验4/垃圾/333.WP~",
+  "sample/实验4/垃圾/CJJJC.WP",
+  "sample/实验4/垃圾/CJK.WP",
+  "sample/实验4/垃圾/CJK.WP~",
+  "sample/实验4/垃圾/NON.MPJ",
+  "sample/实验4/垃圾/NONAME.MPJ",
+  "sample/实验4/垃圾/NONAME2.WP",
+  "sample/实验4/垃圾/NONAME999.MPJ",
+  "sample/实验4/垃圾/凌河.MPJ",
+  "sample/实验4/垃圾/凌河2.MPJ",
+  "sample/实验4/垃圾/区.WP",
+  "sample/实验4/垃圾/区111.MPJ",
+  "sample/实验4/垃圾/区111.WP",
+  "sample/实验4/垃圾/区111.WP~",
+  "sample/实验4/垃圾/拓扑区.WP",
+  "sample/实验4/垃圾/拓扑区.WP~",
+  "sample/实验4/垃圾/拓扑区22.WP",
+  "sample/实验4/垃圾/蛆.WP",
+  "sample/实验4/垃圾/蛆.WP~",
+  "sample/实验4/垃圾/裁剪.WP",
+  "sample/实验4/垃圾/裁剪.WP~",
+  "sample/实验4/垃圾/走势.WL",
+  "sample/实验4/垃圾/走势.WL~",
+  "sample/实验4/实际.WT",
+  "sample/实验4/实际.WT~",
+  "sample/实验4/拓扑.WP",
+  "sample/实验4/拓扑.WP~",
+  "sample/实验4/方里网.WT",
+  "sample/实验4/点.WT",
+  "sample/实验4/理论.WT",
+  "sample/实验4/理论.WT~",
+  "sample/实验4/等高线.WL",
+  "sample/实验4/等高线.WL~",
+  "sample/实验4/董勤恩 2024210188.JPG",
+  "sample/实验4/走向.WL",
+  "sample/实验4/走向.WL~",
+  "sample/实验8/1.WL",
+  "sample/实验8/1.WP",
+  "sample/实验8/1.WT",
+  "sample/实验8/2024210188 董勤恩 实验8.zip",
+  "sample/实验8/2024210188 董勤恩.WL",
+  "sample/实验8/2024210188 董勤恩.WP",
+  "sample/实验8/2024210188 董勤恩.WT",
+  "sample/实验8/NONAME0.WL",
+  "sample/实验8/NONAME0.WL~",
+  "sample/实验8/NONAME0.WT",
+  "sample/实验8/NONAME0.WT~",
+  "sample/实验8/NONAME1.WL",
+  "sample/实验8/NONAME1.WT",
+  "sample/实验8/NONAME3.WL",
+  "sample/实验8/NONAME3.WT",
+  "sample/实验8/NONAME4.WT",
+  "sample/实验8/NONAME5.WP",
+  "sample/实验8/TmpGrid.GRD",
+  "sample/实验8/先新鲜.GRD",
+  "sample/实验8/先新鲜221.TIN",
+  "sample/实验8/咸咸咸.WL",
+  "sample/实验8/咸咸咸.WL~",
+  "sample/实验8/咸咸咸322.TIN",
+  "sample/实验8/素材/7、空间分析/2.WP",
+  "sample/实验8/素材/7、空间分析/3.WP",
+  "sample/实验8/素材/7、空间分析/4.WP",
+  "sample/实验8/素材/7、空间分析/CU.WP",
+  "sample/实验8/素材/7、空间分析/FE.WP",
+  "sample/实验8/素材/7、空间分析/NONAME1.WP",
+  "sample/实验8/素材/7、空间分析/公路缓冲区分析.WL",
+  "sample/实验8/素材/7、空间分析/线缓冲.WP",
+  "sample/实验8/素材/8、DTM分析/KU6_3.WL",
+  "sample/实验8/素材/第8讲 空间分析、缓冲区分析、DTM分析.pptx",
+  "sample/实验9/2、接边处理(1).zip",
+  "sample/实验9/2、接边处理(1)/2、接边处理/KU10.DB@",
+  "sample/实验9/2、接边处理(1)/2、接边处理/KU10.DBS",
+  "sample/实验9/2、接边处理(1)/2、接边处理/Ku6_1.wl",
+  "sample/实验9/2、接边处理(1)/2、接边处理/Ku6_2.wl",
+  "sample/实验9/2、接边处理(1)/2、接边处理/Ku6_3.wl",
+  "sample/实验9/DbsAutoCreatDb.txt",
+  "sample/实验9/FRAM_5.WL",
+  "sample/实验9/FRAM_5.WL~",
+  "sample/实验9/FRAM_5.WP",
+  "sample/实验9/FRAM_5.WP~",
+  "sample/实验9/FRAM_5.WT",
+  "sample/实验9/FRAM_5.WT~",
+  "sample/实验9/KU10.DB@",
+  "sample/实验9/KU10.DBS",
+  "sample/实验9/Ku6_1.wl",
+  "sample/实验9/Ku6_2.wl",
+  "sample/实验9/Ku6_3.wl",
+  "sample/实验9/NEWLIN.WL",
+  "sample/实验9/NEWLIN.WL~",
+  "sample/实验9/河流.WL",
+  "sample/实验9/河流属性.WB",
+  "sample/综合作业/0.WL",
+  "sample/综合作业/0.WP",
+  "sample/综合作业/1.WT",
+  "sample/综合作业/1.WT~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅.zip",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/0.WL",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/0.WP",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/1.WT",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/1.WT~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/22.jpg",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/22！.msi",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/3.JPG",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/3.MPJ",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/公路.WL",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/公路.WL~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/其它.WL",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/其它.WL~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/区3.WP~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/图例.WP",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/图例.WP~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/图例.WT",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/图例.WT~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/图例.png",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/地名.WT",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/地名.WT~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/地层名.WT",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/地层名.WT~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/地质界限.WP",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/学生信息.WT",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/学生信息.WT~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/工程图例.CLN",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/工程图例.CLN~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/断层.WL",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/断层.WL~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/早期韧性.WL",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/早期韧性.WL~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/晚期韧性.WL",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/晚期韧性.WL~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/河区.WP",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/河区.WP~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/溪水.WL",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/溪水.WL~",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/等高线.WL",
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/等高线.WL~",
+  "sample/综合作业/22.jpg",
+  "sample/综合作业/22！.msi",
+  "sample/综合作业/3.JPG",
+  "sample/综合作业/3.MPJ",
+  "sample/综合作业/otherr/0.WT",
+  "sample/综合作业/otherr/22.msi",
+  "sample/综合作业/otherr/作业一.MPJ",
+  "sample/综合作业/otherr/作业一.NV1",
+  "sample/综合作业/otherr/作业一.NV2",
+  "sample/综合作业/otherr/作业一.NV3",
+  "sample/综合作业/otherr/作业一.NV4",
+  "sample/综合作业/otherr/地质区2.WP",
+  "sample/综合作业/otherr/地质区2.WP~",
+  "sample/综合作业/otherr/地质界线.WL",
+  "sample/综合作业/otherr/地质界线.WL~",
+  "sample/综合作业/otherr/地质界线（区）.WP",
+  "sample/综合作业/otherr/地质界线（区）.WP~",
+  "sample/综合作业/otherr/河.WL",
+  "sample/综合作业/otherr/河.WL~",
+  "sample/综合作业/otherr/等高线（区）.WP",
+  "sample/综合作业/otherr/等高线（区）.WP~",
+  "sample/综合作业/作业一.JPG",
+  "sample/综合作业/公路.WL",
+  "sample/综合作业/公路.WL~",
+  "sample/综合作业/其它.WL",
+  "sample/综合作业/其它.WL~",
+  "sample/综合作业/区3.WP~",
+  "sample/综合作业/图例.WP",
+  "sample/综合作业/图例.WP~",
+  "sample/综合作业/图例.WT",
+  "sample/综合作业/图例.WT~",
+  "sample/综合作业/图例.png",
+  "sample/综合作业/地名.WT",
+  "sample/综合作业/地名.WT~",
+  "sample/综合作业/地层名.WT",
+  "sample/综合作业/地层名.WT~",
+  "sample/综合作业/地质界限.WP",
+  "sample/综合作业/学生信息.WT",
+  "sample/综合作业/学生信息.WT~",
+  "sample/综合作业/工程图例.CLN",
+  "sample/综合作业/工程图例.CLN~",
+  "sample/综合作业/报告模板.docx",
+  "sample/综合作业/断层.WL",
+  "sample/综合作业/断层.WL~",
+  "sample/综合作业/早期韧性.WL",
+  "sample/综合作业/早期韧性.WL~",
+  "sample/综合作业/晚期韧性.WL",
+  "sample/综合作业/晚期韧性.WL~",
+  "sample/综合作业/河区.WP",
+  "sample/综合作业/河区.WP~",
+  "sample/综合作业/溪水.WL",
+  "sample/综合作业/溪水.WL~",
+  "sample/综合作业/等高线.WL",
+  "sample/综合作业/等高线.WL~",
+  "sample/综合作业/综合作业/01.jpg",
+  "sample/综合作业/综合作业/02.jpg",
+  "sample/综合作业/综合作业/03.jpg",
+  "sample/综合作业/综合作业/04.jpg",
+  "sample/综合作业/综合作业/05.jpg",
+  "sample/综合作业/综合作业/06.jpg",
+  "sample/综合作业/综合作业/07.jpg",
+  "sample/综合作业/综合作业/08.jpg",
+  "sample/综合作业/综合作业/09.jpg",
+  "sample/综合作业/综合作业/12.jpg",
+  "sample/综合作业/综合作业/13.jpg",
+  "sample/综合作业/综合作业/14.jpg",
+  "sample/综合作业/综合作业/15.jpg",
+  "sample/综合作业/综合作业/16.jpg",
+  "sample/综合作业/综合作业/17.jpg",
+  "sample/综合作业/综合作业/18.jpg",
+  "sample/综合作业/综合作业/20.jpg",
+  "sample/综合作业/综合作业/21.jpg",
+  "sample/综合作业/综合作业/23.jpg",
+  "sample/综合作业/综合作业/24.jpg",
+  "sample/综合作业/综合作业/25.jpg",
+  "sample/综合作业/综合作业/26.jpg",
+  "sample/综合作业/综合作业/27.jpg",
+  "sample/综合作业/综合作业/28.jpg",
+  "sample/综合作业/综合作业/29.jpg",
+  "sample/综合作业/综合作业/30.jpg",
+  "sample/综合作业/综合作业/31.jpg",
+  "sample/综合作业/综合作业/32.jpg",
+  "sample/综合作业/综合作业/33.jpg",
+  "sample/综合作业/综合作业/34.jpg",
+  "sample/综合作业/综合作业/35.jpg",
+  "sample/误差校正/2024210188 董勤恩 误差校正.WL",
+  "sample/误差校正/中国地图.jpg",
+  "sample/误差校正/中国地图（校正）.msi",
+  "sample/误差校正/中国行政区（待校正）.WL",
+  "sample/误差校正/中国行政区（待校正）.WL~",
+  "sample/误差校正/中国（图框）.WL",
+  "sample/误差校正/中国（图框）.WP",
+  "sample/误差校正/中国（图框）.WT",
+  "sample/误差校正/实际.WT",
+  "sample/误差校正/实际.WT~",
+  "sample/误差校正/实际1.WT",
+  "sample/误差校正/实际1.WT~",
+  "sample/误差校正/实际3.WT",
+  "sample/误差校正/实际3.WT~",
+  "sample/误差校正/理论.WT",
+  "sample/误差校正/理论.WT~",
+  "sample/误差校正/理论1.WT",
+  "sample/误差校正/理论1.WT~",
+  "sample/误差校正/理论3.WT",
+  "sample/误差校正/理论3.WT~",
+  "sample/误差校正/误差校正.pptx",
+  "temp/undo148205921.edt",
+  "temp/undo148303656.edt",
+  "temp/undo148303671.edt",
+  "temp/undo86197265.edt",
+  "temp/undo87061046.edt",
+  "temp/undo87061062.edt",
+  "temp/~DBS566ea641.0",
+  "temp/~DBS566ea641.1",
+  "temp/~DBS566ea641.2",
+  "temp/~DBS566ea641.3",
+  "temp/~DBS566ea641.4"
+ ],
+ "only_in_b_files": [
+  "program/SvrReg.bat",
+  "program/SvrUnReg.bat"
+ ],
+ "hashes_a": {
+  "DogServer67.exe": {
+   "size": 45056,
+   "sha256": "3fed2f9c3ccffcde3ec5912312036586eed3e851642ac7c46dd448be586d68da"
+  },
+  "INSTALL.LOG": {
+   "size": 55309,
+   "sha256": "b42a1d15548c2888901f24e6bffa46b0cca29a09c9766302a66765e81685fb36"
+  },
+  "MAPGIS67 主菜单.lnk": {
+   "size": 853,
+   "sha256": "aa21f3a6c4514d713df2c0d0f741469234b6a310d67cdf2124942331b9c44286"
+  },
+  "UNWISE.EXE": {
+   "size": 164872,
+   "sha256": "7aaca1cf6ee739d1e7a63129ae9eeed89932b05a3b930c95ca7f2f7157586381"
+  },
+  "CLIB/Mapfhh.vct": {
+   "size": 118620,
+   "sha256": "bca8f9d31df64bf5160c0942b04fee428ed5b5a0109261b862c25d73a163454e"
+  },
+  "CLIB/Mapfsh.vct": {
+   "size": 1865830,
+   "sha256": "772cc24a747bdbf422f7d1761317c6120d37895b491fcc94f086874a51b07c62"
+  },
+  "CLIB/Maphth.vct": {
+   "size": 1915153,
+   "sha256": "0c2a76d64327feabde9251eec63742a009901ba5ffa6da423fd409eccc828d72"
+  },
+  "CLIB/Mapkth.vct": {
+   "size": 2447665,
+   "sha256": "f6fdcb0f4390669b4085f273e3c0bf59815fa99b7d208a88a64e6f37b5c2078b"
+  },
+  "CLIB/Mapssh.vct": {
+   "size": 2297676,
+   "sha256": "d9a68ef7a088c8897e8c3d6b434f9558f80ff5f98479cb7d1a94dd755924c5be"
+  },
+  "CLIB/Pltclib.lib": {
+   "size": 230326,
+   "sha256": "2e031b06e6270629d1abf313bc993b75841b1e789bab0ab57dabec9a06b520cb"
+  },
+  "program/3DMathProc.dll": {
+   "size": 77824,
+   "sha256": "6a7ee49db4219043d17aee8b607e0c50146e7158568d3c043f02387b6c10432c"
+  },
+  "program/addcoding.dll": {
+   "size": 262144,
+   "sha256": "3b4696bd6ed27e202a4b92502634a6ecbf64d526e0d2c184c1f832f5a4912889"
+  },
+  "program/Allone.hlp": {
+   "size": 52645,
+   "sha256": "44f8f63a7f24f52d93a603628208e824889fbee3adda135a70ade12e2e10e0fc"
+  },
+  "program/ANN.dll": {
+   "size": 114688,
+   "sha256": "4a91aa4d1ead37968e0f4a960d2e457ef2abfc5566af90ec4f731aa0f92e4201"
+  },
+  "program/Atl.dll": {
+   "size": 73785,
+   "sha256": "e911ff1063d16348f353ee9001fbd43e04a3c8514028d964967d32dd87d83cca"
+  },
+  "program/ATT.exe": {
+   "size": 974848,
+   "sha256": "fe14d99fa960a886be7a3186e8948edcd5ab357cc6340675a6cbfd13c1ff4f59"
+  },
+  "program/AttCom.dll": {
+   "size": 110592,
+   "sha256": "28238214d883764c4958b23a6553cf47a51b8891db0b27ae790a326346e04629"
+  },
+  "program/AttStruEdit.ocx": {
+   "size": 126976,
+   "sha256": "c42e9beaf8e124df77860d70133068b11f3fce618c392ce75d92b3fd6973159b"
+  },
+  "program/Att_Sta.dll": {
+   "size": 184320,
+   "sha256": "84b9f299568c023660f8e77328b9b46d1ead109c0aed22d89d8e5a8f3b7cf1c0"
+  },
+  "program/bas60.dll": {
+   "size": 888832,
+   "sha256": "440fc0d0c1ace6fc222cbdebfab600ed4b1f9eb56e8e98db4928f4f3690bba2b"
+  },
+  "program/BaseExt.dll": {
+   "size": 225280,
+   "sha256": "e2392f42612b5d78bbaeda9ee408cbe65d016848e394bf0b590da2925f1bbcc9"
+  },
+  "program/basfile.dll": {
+   "size": 32768,
+   "sha256": "e3f84da0c5e4a4bbac3bb38b3c04eeb1532fc6f574c37afffe348c88c8428742"
+  },
+  "program/basroot.dll": {
+   "size": 94208,
+   "sha256": "d1109d09d3708911a68a490fc86d64e8fbf30b3f53a7ffce8de2241ec5cc36ba"
+  },
+  "program/bk1.jpg": {
+   "size": 62216,
+   "sha256": "416bc8140fde435677bf1f882f32f293070aed4fa9249c734fce88a41e9db7f6"
+  },
+  "program/bk2.jpg": {
+   "size": 54198,
+   "sha256": "4d9ba8c48851512e153cfad9b455ba78968ae44f15ac55e4bf388d27135e4a4b"
+  },
+  "program/bk3.jpg": {
+   "size": 67771,
+   "sha256": "11a0c6e33ab6fda8deab2e7ad8b21f434ef6c4f399f6b84898838cd1f46e393b"
+  },
+  "program/bk4.jpg": {
+   "size": 88712,
+   "sha256": "76a3ad78f344fc571d155421b69dee49b7d07e4bf453ad31a459b2dc31cfec38"
+  },
+  "program/C3DView.dll": {
+   "size": 249856,
+   "sha256": "2e5cb1425d23d9517317458cc2fd66e1572f07fe4ab8b54f102696f156f4eca4"
+  },
+  "program/CASSCode.txt": {
+   "size": 8574,
+   "sha256": "2f0c51ea10e3b7d31cbcb2b5b0d6fcd51a6feb8880ebd2099b222e6f276811ea"
+  },
+  "program/CatchLinPnt.dll": {
+   "size": 430135,
+   "sha256": "de6622607707b8e425902d63e4edfb6d544f9c6b0b74470920db74220d6e496b"
+  },
+  "program/cbdll.dll": {
+   "size": 36864,
+   "sha256": "f536f49cd85a9a8668fb728b5aa8cfb4d9513a7d0bddc50c0e50834cd35f804d"
+  },
+  "program/CD3DDraw.dll": {
+   "size": 397312,
+   "sha256": "d671a173f812ce149deb8115ee52a08577728a23d25bd07f093261e4d0c59250"
+  },
+  "program/changenv.exe": {
+   "size": 40960,
+   "sha256": "40d8fd9cd4a746265e7e7ee43446582912368e0b10a3a40c791d5d1af3d87a00"
+  },
+  "program/CISBToMapgis.cod": {
+   "size": 1633,
+   "sha256": "ca87e4c77ae252c8fba3be656246acba4cb42cff42c6dd4f207b3a3ab12e2661"
+  },
+  "program/CMsiDB.dll": {
+   "size": 53248,
+   "sha256": "e3696fdd50b37ab853f4c6701df1c46468e13e09230adadc82d2096e22d98235"
+  },
+  "program/COglDraw.dll": {
+   "size": 122880,
+   "sha256": "74ae1996c7852c079ecb18c7884de1c0835e5c45551de0cfe8eabd6d61b88403"
+  },
+  "program/Comdlg32.ocx": {
+   "size": 140096,
+   "sha256": "f9ecca1f6718f7ab711e3f675dce438930079ca8649f101fb41a93d85977149d"
+  },
+  "program/CommonClass.dll": {
+   "size": 28672,
+   "sha256": "e7101a4acaeb3e228ad04c8df741ce4e97a5814ae431e4fafe6f84bb20e04d6e"
+  },
+  "program/ConvertEXF.dll": {
+   "size": 65536,
+   "sha256": "721334e27b5d36214bfd6074e75ddfa44ec543486bc88a27a3e7743ba2f2cecf"
+  },
+  "program/corcvt60.dll": {
+   "size": 106496,
+   "sha256": "d8c84419a947f918dcc43456bab39dc96267fd3474e170eef9668e9fd9c2829a"
+  },
+  "program/CReadToMapgis.cod": {
+   "size": 18440,
+   "sha256": "a70b98e4641e24d544877aa1935957e15437e8b36380f0497c8c38c4e9c4aabe"
+  },
+  "program/CReadToMapgis.lay": {
+   "size": 300,
+   "sha256": "e52b60c72dacdaa4f407489baf2e980100b80d5a3d474a621eee8d8cd0791e95"
+  },
+  "program/CreateMSD.exe": {
+   "size": 24576,
+   "sha256": "d9919d72b31a4156466820ed94a154b1ea6f448d35bd9dd809f553c18b81cb18"
+  },
+  "program/CStomapToMapgis.cod": {
+   "size": 17777,
+   "sha256": "ab9ac285feb4652b1edc7d479e245ffca1c72a65992f56761aa2368f0ebc20c4"
+  },
+  "program/custom32.dll": {
+   "size": 90112,
+   "sha256": "853bb66548a12bce45b3943dcde91f3227e8daf98151fc7aad1bff779927ab51"
+  },
+  "program/D60_View.dll": {
+   "size": 294912,
+   "sha256": "c6ab531ec87537faa716ed297fa7cb6e7f312d85eca4f0a8087c7192a76ae6c7"
+  },
+  "program/db60_Dbs.dll": {
+   "size": 53248,
+   "sha256": "7fc55811647b69d859d84478154b29943b74b5e1601a6a5ae8b1448bf5c2b077"
+  },
+  "program/db60_Oracle.dll": {
+   "size": 425984,
+   "sha256": "411902b0c70b26c865b50bf830bc6cb183cfeee2c6f67ee948314f90d17ca261"
+  },
+  "program/db60_SQL.dll": {
+   "size": 430080,
+   "sha256": "4defe9cfd67131be0226313122ee45c97169951e6eb223b05ea12032a195f4a4"
+  },
+  "program/dbDataSource.dll": {
+   "size": 110592,
+   "sha256": "330d307e41f4a43180ed2a29618c0866ebe0da54fecfc0ea3659ff4aca914368"
+  },
+  "program/Defaut.cps": {
+   "size": 396,
+   "sha256": "f5d138445e693579511e26a507c5f2eb619d69d7ec3879973a5b4713cb7326ac"
+  },
+  "program/Dem3DDlg.dll": {
+   "size": 86016,
+   "sha256": "9fd2f6cccb3c44623edf4c86d00bdbe53a4f7fca41c7cecd31ee8442761a29f4"
+  },
+  "program/DemArea.dll": {
+   "size": 77824,
+   "sha256": "384332e2db3690dff959e4b38e5f42fc4b8d683531c1f44570a913da6e6803c2"
+  },
+  "program/DEMDBS.chm": {
+   "size": 1508016,
+   "sha256": "eaceb44ab9cf5fea9544ab4729d4d9e906d91c48afdefb9d9a84f2a8680cf5f2"
+  },
+  "program/DemDlg.dll": {
+   "size": 94208,
+   "sha256": "07c7038e6f6f0cfe416a9b44ca99c14bc46ea2d67646d89a15e2e7ab27eaa0c1"
+  },
+  "program/DemOper.dll": {
+   "size": 217088,
+   "sha256": "740124f039e4b9f3f5c33aedbcf44d7183faa94e591a660ecb2c52b6637cd3f1"
+  },
+  "program/Digiting.dev": {
+   "size": 9366,
+   "sha256": "b819ed3b56fab99b19495ac1810f3829aedff4dd554d65b84eff215467ccfd23"
+  },
+  "program/disDbCfg.exe": {
+   "size": 532480,
+   "sha256": "e5a70ade2d4cd4d25446fc1c8e8692caca39ed05448b8c11aae115a62e6c1d39"
+  },
+  "program/DoorEdit.dll": {
+   "size": 61440,
+   "sha256": "5700d34a1e9ffb7efed5fd2247ad6c33fa2645b519d90714e4c048a65d7e5450"
+  },
+  "program/Dtbl32.ocx": {
+   "size": 498176,
+   "sha256": "5aef9ed257de0a5ecbd5c1397f3c34e42627ea82ddd0ef571185e5fa43a35f35"
+  },
+  "program/DTM.chm": {
+   "size": 1253664,
+   "sha256": "9d443f6dec5328b0174a113ae3fdf5211b4379dd9e91e8641760c806b6bc2f85"
+  },
+  "program/DTM3DFly.exe": {
+   "size": 237568,
+   "sha256": "2a1011c9afd79b66f64819fb5301291f9cf11e8a2cdf59cfb4d5c4c8df6dedff"
+  },
+  "program/EditView.ocx": {
+   "size": 1011712,
+   "sha256": "55e1d4cdb4d0f164527a602eb2ae93ab6e46011aa48d6f3f3adcb717ed6bd29a"
+  },
+  "program/ellip.dat": {
+   "size": 4463,
+   "sha256": "d981e6858dac8275c539ba68432e89d742335a048be29d025292d19df7131fb0"
+  },
+  "program/Endsetup.exe": {
+   "size": 40960,
+   "sha256": "95fdd886aec92976a88c5f00e6d4b145b2e8fa1e5851cb2ab9ba49f209ecae7c"
+  },
+  "program/Engine.cfg": {
+   "size": 129,
+   "sha256": "9f9f91f2b55bb82a85da0fffecf605f08da0cb3069fc45a42977683f0cec81eb"
+  },
+  "program/epson.cps": {
+   "size": 391,
+   "sha256": "dbad8977c9ccba57ee1efa4ae0a26133a335a1af34823ecb9db49d7e669b8382"
+  },
+  "program/EPSWconvert.txt": {
+   "size": 43444,
+   "sha256": "00f6ca88260f2f58306c81e8d9123844132027e534947762d7a3ecfabec8035f"
+  },
+  "program/EPSWlayer.txt": {
+   "size": 846,
+   "sha256": "31c4df3a1e3c947be17e1e7e21f55f990c10d7af68d76cfaf945ffefa3c07d33"
+  },
+  "program/ExcelGisMutualCvt.dll": {
+   "size": 159744,
+   "sha256": "bb34ce92e15ff6cd5581346cfd4d06e2535f1ac89114853849af317beaca0324"
+  },
+  "program/Face67.exe": {
+   "size": 14401536,
+   "sha256": "51cfb2a102cd9bdedc80816604ec7304da6d1e0dfdba26f6b1b7679b292b2eda"
+  },
+  "program/Fly.cfg": {
+   "size": 261,
+   "sha256": "2091501cde52f2dd75b74ad947075b6381c5f503af97a66b592b7caebe9e36cf"
+  },
+  "program/FLY.chm": {
+   "size": 382142,
+   "sha256": "d6226a9a540491ad3285d0e0e88cf377f2d30e606801d00d8771e2fa0547b071"
+  },
+  "program/fram60.dll": {
+   "size": 1454080,
+   "sha256": "243f47a2213b8d3b18f9fec323561500ceec5803715822c4a1e3b3d9694d6dd4"
+  },
+  "program/FuncPile.dll": {
+   "size": 335872,
+   "sha256": "58ff4d71af7244c1e5a46bc30f103bbf833ce40e45342de7788fc7189e754765"
+  },
+  "program/GeoAnalytic.dll": {
+   "size": 61440,
+   "sha256": "e2cc01c9101fd2bf881756e45f4de586e5f4afb86331c708728fb14652df1e3f"
+  },
+  "program/GeoTiff60.dll": {
+   "size": 405504,
+   "sha256": "6d87431ffff45d56b3ea5d010fd212b313e07b0b9129d0304c03cdee95694c1d"
+  },
+  "program/GisAttEdit.ocx": {
+   "size": 172032,
+   "sha256": "1c3b0d59e90001b9cf3d025650b27df124d74fd6b89496a9349c4bdb9eefd738"
+  },
+  "program/Gisbb.hlp": {
+   "size": 128330,
+   "sha256": "81d9b00979a8e29f2690dc075f204a9533317d015dd7c8f387ada1127c9ee951"
+  },
+  "program/GisDllEx.dll": {
+   "size": 499712,
+   "sha256": "541d98b31ea8c3cb64da9088bf933c6b8d3974208cf9e147a3badb8cc3fdb1d7"
+  },
+  "program/gisport.sys": {
+   "size": 6104,
+   "sha256": "7cd02267f1fd1bcd3486de435bbf1389b9fa1d823eb6ec22c0fc5f1a71c7a207"
+  },
+  "program/gis_att.cnt": {
+   "size": 514,
+   "sha256": "3dd562940239e41ad9233ea08ae2b20c9deaa3bf9898678cbe385825bc0d29ab"
+  },
+  "program/Gis_att.hlp": {
+   "size": 216820,
+   "sha256": "9b0c0c6e7924dd7b73cf1c81525caddbded8c18e5f75b9f133798da38565ee5a"
+  },
+  "program/Gis_clip.hlp": {
+   "size": 71208,
+   "sha256": "8e25a55f7a8c31956206822459c192b23fad7d39951a4ffdce7f0f996e9238c0"
+  },
+  "program/Gis_Net.cnt": {
+   "size": 766,
+   "sha256": "683dc2c34e1e9bc1c5dd6aa37813a4514ff40007c7dd466d3025125ce0a4a521"
+  },
+  "program/Gis_net.hlp": {
+   "size": 545275,
+   "sha256": "ebaa573a1fb0dd8d87a3cb7bda3ce8289b9edd19df332e85497902e7a3baee56"
+  },
+  "program/glu.dll": {
+   "size": 315904,
+   "sha256": "0ffd6aa3c15922c60b1ed96d1dc84a495d38c3439126db365b73df4cc198d3ba"
+  },
+  "program/GpsCom60.dll": {
+   "size": 28672,
+   "sha256": "75922929e22ca693b8e074b3744f7df7d4a0b5a6c43b716a381787f9c2c6ea4a"
+  },
+  "program/GrdToMsi.exe": {
+   "size": 20480,
+   "sha256": "8aa02f623ad14b9532925255ba6de876f60eef2f7c7504840782dc554ca7901c"
+  },
+  "program/HisData.dll": {
+   "size": 53248,
+   "sha256": "7770c79e3fed200fd25b32a46aac7acb4180bcf1198c931a9e21c8ed24368413"
+  },
+  "program/HisReplayer.exe": {
+   "size": 118784,
+   "sha256": "f1dcc64e940b5531ab9179da79a7547362a3ec54bc2a083ad4dc09881cba2d80"
+  },
+  "program/Hp250.cps": {
+   "size": 134,
+   "sha256": "9f7d04dd4abe96daa234f0bee467abf4d3f07a747bef63a9f8df7ea479b57943"
+  },
+  "program/Hp525.cps": {
+   "size": 122,
+   "sha256": "5239affb5093efe4fdd50d17a7282419729dc24a161058b055f3b5c64f3fc1c6"
+  },
+  "program/Hp5251.cps": {
+   "size": 122,
+   "sha256": "e8d580d8da453fc8bd2c9f70a1a8402bcd746e7170dd3c294e09fa110300238a"
+  },
+  "program/Hp5252.cps": {
+   "size": 122,
+   "sha256": "e08a668b89ac2858dbfc6bbe36334a2a99f104c3b6b053f0311bb214ddcd22bc"
+  },
+  "program/huicuncode.txt": {
+   "size": 130,
+   "sha256": "59e9d1cce00e0c258b040cd780cd75f28ab1ae9281e481b57440e0ac67d2a679"
+  },
+  "program/HunChunData.dll": {
+   "size": 122931,
+   "sha256": "4e44251ad13559e90d848ee9267227e3f1f44d48eb1b1968c79b4f4e8e02a28c"
+  },
+  "program/inputsuvpnt.dll": {
+   "size": 32823,
+   "sha256": "a00b8050d7b1e53a31a9dd40ad0b50e8594f11fe2c90175001310f26d02757b7"
+  },
+  "program/int_fa60.dll": {
+   "size": 32768,
+   "sha256": "c7db7b668bed04a5678a47f4456ade79dbd3daa1e6af26c9bc6b7e081a1b7a55"
+  },
+  "program/LeadAdj.dll": {
+   "size": 90112,
+   "sha256": "399dd41cf6bed67009e0651a8be055e2835cd29c289c13158ba880dea574542b"
+  },
+  "program/Legend60.dll": {
+   "size": 114688,
+   "sha256": "ab38d1b3135e193d15adadda660c65ce32a0187af39a99a55471c51d85e5127c"
+  },
+  "program/Legend6x.dll": {
+   "size": 151552,
+   "sha256": "fa8afcf7de941ebd4f7278bec0aab9ade7a6280482e3573f3a12688aa90ce8cb"
+  },
+  "program/M60Edit.dll": {
+   "size": 69632,
+   "sha256": "0f837a51e1fb6bd0eac4e9de9f7b01ef49c3319efbb1e9e204ee0bb56412caea"
+  },
+  "program/MapCOE.exe": {
+   "size": 167936,
+   "sha256": "ab9a5f653e481fda14d800500f7e1f991e65d4433aa451054c52ad2804d653b5"
+  },
+  "program/MapCool6x.dll": {
+   "size": 323584,
+   "sha256": "9564c431fece944214e7546d97988dec22e422769174b3b175ac1878e8807a4b"
+  },
+  "program/mapdsp60.dll": {
+   "size": 233472,
+   "sha256": "e1995ea477c7d87bd6ed75d7327376b9a5f9ed8d2564b0a42dbada9197b671cb"
+  },
+  "program/maped60.dll": {
+   "size": 536576,
+   "sha256": "1cc555fe0e6de0bc10782d4a68259969cfe41fd64a5351c87d92675bfeed09eb"
+  },
+  "program/maped6x.dll": {
+   "size": 978944,
+   "sha256": "bd627edec5ac0c1940854596f769bffc98601fd22f2f2f728b0766a6e48b2478"
+  },
+  "program/MapEnv.exe": {
+   "size": 16384,
+   "sha256": "0f319a0d77f811e47fc2e9375bce6b13ce6003950ba313f6c9e96944dd94709a"
+  },
+  "program/MapFrmMdl.dll": {
+   "size": 73781,
+   "sha256": "8f58427e80624b1360310998ebf50d25ed8078b40a6b3e3e6666ed50ce81d320"
+  },
+  "program/MapGisBasCom1.dll": {
+   "size": 663552,
+   "sha256": "dbad827ed7e1586d358a8d56ec8873be3f3a7ab005797c3c57460636747077d2"
+  },
+  "program/MapGisDspCom.dll": {
+   "size": 98304,
+   "sha256": "af330ddf5320fa6bf1f0a4c915a188664e2e21c345c861aaa3c16205035f09aa"
+  },
+  "program/MapgisLayerCom.dll": {
+   "size": 126976,
+   "sha256": "b9daa169cddaed2b26e7f20944a56088fb3fbebdf51b9c7c396f143483d90a2c"
+  },
+  "program/MapGisMapCom.dll": {
+   "size": 147456,
+   "sha256": "f01519451e70e2a1ae4c419d7e4f42cfe447a85afcb8cda5a8d1449c248562df"
+  },
+  "program/mapleg60.dll": {
+   "size": 65536,
+   "sha256": "97ef83a6646cbeb041a3cad65696e29c0da9b6eb7053d8b9a6387be766a7c5c8"
+  },
+  "program/MapNakeFun.dll": {
+   "size": 36864,
+   "sha256": "702d48b0952b6f03e7ef7ccb3b4b720682ce68a704c3ad6ed9da8bc1b54476b7"
+  },
+  "program/mapout60.cnt": {
+   "size": 552,
+   "sha256": "3fb97ea9bb845ef5bf6c2b7b28fd71abf4a2776a25f79d753223e48474f23bba"
+  },
+  "program/mapout60.exe": {
+   "size": 143360,
+   "sha256": "f8044436e4ae43a9fa0d0762aeca9c93ca486efc53788f89509c2757eafa4e4f"
+  },
+  "program/Mapout60.hlp": {
+   "size": 276945,
+   "sha256": "47b1d0e799f0c4dc204690cf3d53622a4f4c9c464be58fc5f4705244931292f6"
+  },
+  "program/mapprj60.dll": {
+   "size": 94208,
+   "sha256": "faeeddbe9d4190f6b3645bfb0610a60bd68a6724f03d1e638932939f083f3291"
+  },
+  "program/MapSee6x.exe": {
+   "size": 65536,
+   "sha256": "006d669ea163c9ce0b171dafef2b9bf716ce43ddef204dee62b2d7a87319b5fc"
+  },
+  "program/MapSuvL67.exe": {
+   "size": 1867776,
+   "sha256": "b5e0e920045d483e755b6afc9d7366f7155e92bfcae1b0a92dc57222ecfde483"
+  },
+  "program/MapTree.ocx": {
+   "size": 184320,
+   "sha256": "a35b402cfa69a92c45528e5c3fd3d6b76ebb0192dd3969f4d51b7adb258f2061"
+  },
+  "program/MCONFIG.GIS": {
+   "size": 648,
+   "sha256": "a4f78e0fba003b62cb653026959239564cc17275158f46566e690ff1240db8db"
+  },
+  "program/mdiedit6x.dsk": {
+   "size": 2620460,
+   "sha256": "0bbb1fda5c2015868379735d33e056082805f410c84a36754c47d1f9595d7a06"
+  },
+  "program/mdiedit6x.exe": {
+   "size": 327680,
+   "sha256": "34e34d198cce7a10bfa16ddf11e74dbd6afb85d68ac0a8e7f8561a136d052504"
+  },
+  "program/Mpedit60.cnt": {
+   "size": 1784,
+   "sha256": "e20f3c88a77b75ab83c05916e00c4660e1e43f5f7f39fb06aeac4042c3b17de5"
+  },
+  "program/Mpedit60.hlp": {
+   "size": 1181243,
+   "sha256": "5012049c04a99196b8c0df7c4728f1c781c9de50a1d4fff0933aa0e5a9d13415"
+  },
+  "program/MpEdtExt6x.dll": {
+   "size": 167936,
+   "sha256": "96ecd28777c08727edda9d0450cf9ac0171ea06a290feb018d641c848eb1c279"
+  },
+  "program/MpegLib.dll": {
+   "size": 143360,
+   "sha256": "eb871660ca70780fbe03ab1e44d2843a66d1b169c3a188819f720c751190a00d"
+  },
+  "program/Mscomctl.ocx": {
+   "size": 1064456,
+   "sha256": "3b6ccdb560d7cd4748e992bd82c799acd1bbcfc922a13830ca381d976ffcccaf"
+  },
+  "program/MsdHlp.chm": {
+   "size": 954884,
+   "sha256": "14f94ede5a8173047eac3f8b204e04c82a4ceeddb153fb7b0e800b5c446dc233"
+  },
+  "program/Msflxgrd.ocx": {
+   "size": 244416,
+   "sha256": "f2a67eb2888d8889c45576c037197c310fbbb00bb79089760508fdb132c690d2"
+  },
+  "program/msibase.dll": {
+   "size": 364544,
+   "sha256": "1a2098e4f0086d4f7fec7de2c6b1f7c3705b31ab2bf216ced9bb9a21647e7245"
+  },
+  "program/MsiDb60.exe": {
+   "size": 114688,
+   "sha256": "a2cd4fed9f7a5f2b0ccc6d5e2efebf0ddac5d27333c75ef61ebf457439b0530d"
+  },
+  "program/Msifly.hlp": {
+   "size": 264700,
+   "sha256": "be452c47c40110c94d9dc14e6187f49f642401a0316e95166124e9860eea15bd"
+  },
+  "program/msimgdb.cnt": {
+   "size": 605,
+   "sha256": "3304d5866fe3e939ad06275089f92b5339c5c8bd84af7197b303450d245bb82c"
+  },
+  "program/Msimgdb.hlp": {
+   "size": 150821,
+   "sha256": "6989af4036ea3c6316c5d9da03f7fa43b73072c7bf8fdcd05234f14c13080769"
+  },
+  "program/Msimorph.dll": {
+   "size": 86016,
+   "sha256": "6abd34dcec31dec6e98716d7ed12974835fc2fc3872616416a3357cf0ca65a2f"
+  },
+  "program/MsiMosaicFusion.dll": {
+   "size": 217088,
+   "sha256": "4999713cdf89a1201c985db5cbc3c57136a0591277da1cab2fe99316e011a767"
+  },
+  "program/MsiPreprocDlg.dll": {
+   "size": 217088,
+   "sha256": "c15937d8599f20dfe185a3f6a70561051d2c7928c8bbd093c130027559911042"
+  },
+  "program/MsiProc.chm": {
+   "size": 883622,
+   "sha256": "aec6f84a2aedff554eb9834dab7c0dba2e0467ee8754c381dba7f5f3e2e03a5b"
+  },
+  "program/msiProc60.exe": {
+   "size": 569344,
+   "sha256": "4269cc9abe7f8a7f08fecc22b9f15113697bf81fbe3689c1eca8ce225a62ba0b"
+  },
+  "program/MsiProcs.dll": {
+   "size": 139264,
+   "sha256": "138c177a2579f4349c21090c89faf4fe04fd066b38c55b3acb9d1222822a8164"
+  },
+  "program/MsiToGrd.exe": {
+   "size": 20480,
+   "sha256": "9ccc9e2b4ff69eac75e7dc281229f9b39a2e50ce2a2f3894006bbcc0f1ce867b"
+  },
+  "program/Msvbvm60.dll": {
+   "size": 1385744,
+   "sha256": "e0c103a61a5db4e7c6833666a4d13771eea667a3237f497be23aaa3c981d192e"
+  },
+  "program/Msvcp60.dll": {
+   "size": 401462,
+   "sha256": "2b6b93c2d66969eb00258e2b5ad6172decebada096e3b1b077a3380c80e4a072"
+  },
+  "program/n60_edit.exe": {
+   "size": 122880,
+   "sha256": "6c291b75c390c13121177fb5ba829ff852c7ebae168fb2a703ccd54fabf8e2cf"
+  },
+  "program/n60_oper.dll": {
+   "size": 671744,
+   "sha256": "2ff1bb423deda66bd6fca9dab73b2350d23ea685feb84cc76f5d0c55fc1f2b15"
+  },
+  "program/n60_view.exe": {
+   "size": 176128,
+   "sha256": "cdbe313c2f800a1d16e129673e3b350131028462dd8a22a8579f851a1e246bc9"
+  },
+  "program/Netanaly.chm": {
+   "size": 1621631,
+   "sha256": "84b41cc792c37c87ab5bfde759ab7acf5b7cdf689049ec0e3d1f801212b46f5a"
+  },
+  "program/Netanaly.exe": {
+   "size": 258048,
+   "sha256": "d03d840dc1f145ad2a11bd767b3546a45c4521fb57fdbceed9fb4921046ac037"
+  },
+  "program/NetAnaTool.dll": {
+   "size": 65536,
+   "sha256": "7385fa39020b0ecb601f467c571dc70e40aa7973d65b111d804ab7df6f3293dc"
+  },
+  "program/NETCFG.GIS": {
+   "size": 17,
+   "sha256": "c1e2d612f6b841d5ff47531eb4d5b93ec3d4968598a5a40af97bb3748d934836"
+  },
+  "program/NetClientCfg.exe": {
+   "size": 24576,
+   "sha256": "a7f324297c8cd5f5d1d61ac304b03807535ab34b82a2533d9ce31c4f32e7e3a0"
+  },
+  "program/NetEditTool.dll": {
+   "size": 159744,
+   "sha256": "eb4b8a693064221c496ccf04817cbe6922c582b144dc28c0da85c5d40aeec7c7"
+  },
+  "program/NetSolver.dll": {
+   "size": 139264,
+   "sha256": "ea9fb3fe432b5915550abe9e540f4a5724c5f455e9187af432b6f64eec787a0f"
+  },
+  "program/NewTin3DFly.dll": {
+   "size": 208896,
+   "sha256": "c4c1c342e0d45a2008cb01fe3b274fdab5cf393d63455ab5226d9c69c73e9340"
+  },
+  "program/Nj3bgz.cps": {
+   "size": 134,
+   "sha256": "e6d1f1f6758b4e22d370263340b57133cb36c51809399fb1a6ee4bd53d3f89da"
+  },
+  "program/Nj3jd.cps": {
+   "size": 134,
+   "sha256": "834158417a870b33b7bb3fb81767ce1452dc16572c46708d06764d8d4dfc5387"
+  },
+  "program/Nj3pm.cps": {
+   "size": 134,
+   "sha256": "f6a57a43e88ee153d6d96b76696d9fa0d920b7f31bd73cee6dbe8db2956a6e85"
+  },
+  "program/Novajet.cps": {
+   "size": 122,
+   "sha256": "96a4aa95cda33ca4c03c37aa95ac3183318a5c9ed4d5ff95752020baad6eb64d"
+  },
+  "program/opengl.dll": {
+   "size": 1213440,
+   "sha256": "597aeeeacefbfb26f8119fc4bb52cabd3756df4834a1934362ab8fdb959c83c6"
+  },
+  "program/OraBatUpload.dll": {
+   "size": 221184,
+   "sha256": "7c6fe395d8440f50f455d4e5105584c8241273d7d2f25ca2049074a8eb5c4b62"
+  },
+  "program/PrjVw60.dll": {
+   "size": 405504,
+   "sha256": "734d5a95f5427bfd5b205f44a548d3c9f9d62d0279afb5231cf4cb6a6214da0f"
+  },
+  "program/PrjVw6x.dll": {
+   "size": 462848,
+   "sha256": "50308053b834de2c9725ba7c38fc7fa4201fa080387cd317cd5c061e4781a719"
+  },
+  "program/prnout60.dll": {
+   "size": 86016,
+   "sha256": "b2a57a1cb83e9c4b2700746e9649fd3325702a974c2b15b0ed5a292d96b3cae4"
+  },
+  "program/proj60.dll": {
+   "size": 172032,
+   "sha256": "9e85c489a16814352bfaaf7008942f4e90d335a622e6a2a3f2438c090dd8f2cb"
+  },
+  "program/RasterDbs.dll": {
+   "size": 45056,
+   "sha256": "ea7d2a3738320c18f21801b48b3cb77032e7a6aa8d427a5534eea4e578fa50f1"
+  },
+  "program/RdWt_5x.dll": {
+   "size": 327680,
+   "sha256": "17c2c4808e48a38da937c8abd486450fa0d8536e8bff0c3794b6f209ae955779"
+  },
+  "program/Readme.txt": {
+   "size": 5039,
+   "sha256": "d838ab126807b4af3634dcdc3db2c787513e8de1ca789c245a03eebac1fd00e7"
+  },
+  "program/read_4x.dll": {
+   "size": 53248,
+   "sha256": "cc6794165ed0316cc6820b07e21d03685bde680bacc67b3bdd612c7623fce3a9"
+  },
+  "program/read_dos.dll": {
+   "size": 32768,
+   "sha256": "cbe8e59e1888a96fedc7df41f607ed273cf9022bd8748acfbc4e97b2cb41982a"
+  },
+  "program/Sel3DEng.exe": {
+   "size": 24576,
+   "sha256": "8fa00cd377e408f4806f881d8f56aeb9b3e7c077d5f29419d95e9588fd557c57"
+  },
+  "program/Sokkia.cfg": {
+   "size": 7380,
+   "sha256": "0e5feb3a98ad90eaf9e1c2393b5cf93696e0a13feecd35f99fe29cb4f3119245"
+  },
+  "program/Sql_Init.cnt": {
+   "size": 432,
+   "sha256": "1d2f7b71f9d80970d0c78d755b338cba6d2b87d0b9a5c9b28b69a3b105b84852"
+  },
+  "program/Sql_Init.dat": {
+   "size": 119307,
+   "sha256": "6d38ac9a14ac869c60e36a346cba7a824d8785c6c1e88b75ef1a0679cdb31cc3"
+  },
+  "program/Sql_Init.dll": {
+   "size": 192512,
+   "sha256": "3c9ba44866fde50ccf2239339e9bd440b86f8347756f6c9f6f4b67931f9ca06f"
+  },
+  "program/Sql_Init.exe": {
+   "size": 331776,
+   "sha256": "5858ee9f9470a344f4d3ffc60e5e18feb484c84dece2fdf1ea0f5193d187aea7"
+  },
+  "program/Sql_init.hlp": {
+   "size": 1243443,
+   "sha256": "06a21f0e31218c60c64efd55f0bbd93db8506e1ec45c674bf431a264c0260155"
+  },
+  "program/SSC.dll": {
+   "size": 24576,
+   "sha256": "30dc1a31fe9442a5afd38cc77afc57750039138aa55efc6e1967323372ce1368"
+  },
+  "program/SuvBase60.dll": {
+   "size": 32768,
+   "sha256": "2998264d992e62ce047b3e179cf404fb4570e7b4a3ca4f3d61ef08a26016949f"
+  },
+  "program/SuvBlk60.dll": {
+   "size": 176128,
+   "sha256": "c42b2f71994ac1c27829a748e8c643551347b0c4b0225c33fe81b31c6ea4030d"
+  },
+  "program/suvcode60.dll": {
+   "size": 69632,
+   "sha256": "4ec3b7361957a7979c70a3d2de3527c4098ae77227cf14d807cf84918ab4aa06"
+  },
+  "program/suvcomm.dll": {
+   "size": 49152,
+   "sha256": "58787efae3984bd9fbb50ba7e5d468215a41f63697571d338559a8b5b7d25c86"
+  },
+  "program/SuvHelp.chm": {
+   "size": 2735788,
+   "sha256": "e2321d15c2595017bb69e2f52227c343f576ff79834fe3d7412ab3b0c3a79a26"
+  },
+  "program/SuvIOBlkCE60.dll": {
+   "size": 49152,
+   "sha256": "87340d800b00938e91ff64c47f0e0f6e3e8481c4574d0063e788631bc3c35fa4"
+  },
+  "program/SuvTrans60.dll": {
+   "size": 327680,
+   "sha256": "2b61a306f6726d83bf048b1ebd7335f5c50e99557761179573ed2b34e8207bae"
+  },
+  "program/Symbol.cfg": {
+   "size": 30079,
+   "sha256": "6dfb463cf07b6de80a4a163dc88572551d1a40f44e766b614c962c0945d3fbb5"
+  },
+  "program/SymbolCtrl60.dll": {
+   "size": 155648,
+   "sha256": "d8f2eabf6bcab7881fba06ca22a0e8f842ec97e0c1771ecc53f272915083650e"
+  },
+  "program/SymConv.dll": {
+   "size": 32768,
+   "sha256": "c47e915f51855ce3fe239537bcd185eb13e0fcda10d465d92b309018ef7aba26"
+  },
+  "program/SymEdit6x.dll": {
+   "size": 147456,
+   "sha256": "998552483b5b9150c4a8b67344bdde4df06fb31e3dddbc65f3e487b658d37e12"
+  },
+  "program/symsway.cfg": {
+   "size": 29616,
+   "sha256": "b22d0bf3b3f91bad231f9191bac18e23a70655cc2478e8da90c23a38595f63c4"
+  },
+  "program/TexDbs.dll": {
+   "size": 135168,
+   "sha256": "b6b6fa0d701c9ff939343eaf87a3b7e7e188ec4626f89205c25248cc5c363c08"
+  },
+  "program/Tin3DBase.dll": {
+   "size": 49152,
+   "sha256": "4d40a8467a889f7cc279b00fe27310fbb40b11f43954188cb22965b839dd8a35"
+  },
+  "program/Tin3DTPL.dll": {
+   "size": 77824,
+   "sha256": "afacc99d4d083ec8a53f2af69a037e6d0d415b4e8427b3ab4accf33ad441e904"
+  },
+  "program/Tin3DView.dll": {
+   "size": 98304,
+   "sha256": "05de544e830293a282b25adbcfeb8b0b4f67c2b5d49e6dedca6c2251a9351783"
+  },
+  "program/TinBas60.dll": {
+   "size": 245760,
+   "sha256": "ac02d4eb00fcf2dfa9b8f64703f08b28af4bfa171bf60d9cb15d93d341df8270"
+  },
+  "program/TnAux60.dll": {
+   "size": 53248,
+   "sha256": "7960d9ca6f11e96f14161dfa796592baf8999ffd750266c69204425216040874"
+  },
+  "program/ToolKit.dll": {
+   "size": 147456,
+   "sha256": "0d7028e140e84c80932dda5da94939747bb4166ca8e632645c7373b3b7eb571b"
+  },
+  "program/Tool_opr6x.dll": {
+   "size": 98304,
+   "sha256": "6bf7205e0e13a75ab19cfe74686e81c58a84822df1f53d8bd0bef7b58572ab24"
+  },
+  "program/Topo60.dll": {
+   "size": 167936,
+   "sha256": "55dae2f72b67d04dbf78791cfd3fe1c4ee65dc93455a325902979de104363ef1"
+  },
+  "program/TransLst.dat": {
+   "size": 190,
+   "sha256": "2a2e7d4aa61c16ed2bcc5109efa148be18f8f39c3961dfa92145a7e90c526903"
+  },
+  "program/unit.dat": {
+   "size": 320,
+   "sha256": "dd8c0ced52a240472d8966f1b57a42cb408e6733a230ecd72b83442de94719ee"
+  },
+  "program/UnMapCAD.exe": {
+   "size": 20480,
+   "sha256": "a2f98d3d7a82f7ea56cfe2bb811f3f9eeb1c0279c45f5b7ac7baf75ecbb8cbe2"
+  },
+  "program/vbW60Anly.dll": {
+   "size": 24576,
+   "sha256": "4b99a8694c6f87606227ad8bba0bd5f291d2fea6e05fa1f288ea5454479150a1"
+  },
+  "program/vbW60Area.dll": {
+   "size": 94208,
+   "sha256": "ceaba0dd7f6ab5dddb2199ead1e288954ab8e46880021ca3eaea8c119a6db4fd"
+  },
+  "program/VisualEditBar.dll": {
+   "size": 135168,
+   "sha256": "a7fbc99f76699850795130bcb2494bcb24834d608ef994834729b636fc31a1b7"
+  },
+  "program/W32_FIST.dll": {
+   "size": 155648,
+   "sha256": "b3c35de5e622323b4669a3d63a0d6c27c28e2266b71f1223636fc5699a3dde70"
+  },
+  "program/W32_JPEG.dll": {
+   "size": 163840,
+   "sha256": "5b7f29735296a2ce6c48fe09d10be457a1a6259fdfeb590f905dfeb285f64c5b"
+  },
+  "program/W32_ZLIB.dll": {
+   "size": 94208,
+   "sha256": "a8052fd2720e3fae181fdf38ea32bed24e3f1e33d2256d0e383dfbbd9304e9be"
+  },
+  "program/w60anly.dll": {
+   "size": 184320,
+   "sha256": "366eb30cd8d2aee5316eb03d9e8e32edf1ff2d97bf153378430ec9d9f9974762"
+  },
+  "program/w60area.dll": {
+   "size": 368640,
+   "sha256": "e1f1660932fa0cbe9b0e803d012ba4220a082e06a519ee6f9e4d8e682638634e"
+  },
+  "program/W60BTin.dll": {
+   "size": 720896,
+   "sha256": "234ee96f1a7b573cf47739e9624693ca7f8cea6babc2408655cd4f4c480a1d2d"
+  },
+  "program/W60LiuCm.dll": {
+   "size": 86016,
+   "sha256": "722052ea598a765c735fad1ccefb319260569b166e0c04c8e9d18a25fd446cdd"
+  },
+  "program/w60oper.dll": {
+   "size": 77824,
+   "sha256": "74d9fd3576d134c29369048f6fcdfeaab3db3e15faaec170b933e39b38e26941"
+  },
+  "program/W60PROJ4.dll": {
+   "size": 196608,
+   "sha256": "159d46503796ab8e41a3f3e444b3d9ddddf415bef6bca92db286a203f1fa1ede"
+  },
+  "program/W60TablT.dll": {
+   "size": 90112,
+   "sha256": "00937fe1c6a3a11e450d527190449cb479e86c09d174f777221b5710081530e6"
+  },
+  "program/W60_Anly.cnt": {
+   "size": 271,
+   "sha256": "e6f62c95e369dcf627ba43d16e728b9afac58db4bbaacb5db570d61134945724"
+  },
+  "program/W60_Anly.exe": {
+   "size": 303104,
+   "sha256": "ec91e2b3d8fc0b48c2ff008f150dfc07344d672a0df9447ad500296f2bf60e61"
+  },
+  "program/W60_Anly.hlp": {
+   "size": 1485635,
+   "sha256": "dd3c5d2bc20730275560f3d01e59b1d7ec05707a9296c5106b851985ca5699ac"
+  },
+  "program/W60_Att.cnt": {
+   "size": 190,
+   "sha256": "815f27c1772ee1ccc2c745cab34bfe8dbd449e2827e35c2affcbe305686aceea"
+  },
+  "program/W60_Att.dsk": {
+   "size": 63,
+   "sha256": "db2a1b0fe9a6dbfdbf7b62a8f5a75eb719dde09f68c8022cc77e6f4f3fdfb732"
+  },
+  "program/W60_Att.exe": {
+   "size": 155648,
+   "sha256": "3e28d5252dbb29843add73bc3a53baa785234967a21e663faf07f9b28c6405ec"
+  },
+  "program/W60_att.hlp": {
+   "size": 1781870,
+   "sha256": "36242ccd347d63272624b8725b2582234ec73f034d3529ed183c15df7c6bfb4b"
+  },
+  "program/w60_bb.exe": {
+   "size": 274432,
+   "sha256": "d85397a5827237462f4e102be3920636696ebee1329700f1caeaf9bc67deddf2"
+  },
+  "program/w60_chg.cnt": {
+   "size": 364,
+   "sha256": "791345f4f0dd1c5cc66600c79f9e102051665df9db1879586e99cd6d4e96aa31"
+  },
+  "program/w60_chg.exe": {
+   "size": 139264,
+   "sha256": "7603d1e12117fce0705bf5d8aec1ae34a790f7f3209816c92023cd9223198c2f"
+  },
+  "program/W60_chg.hlp": {
+   "size": 41638,
+   "sha256": "87b03f881200649a2262478d2130396fcb13859186dcad9e916401fc707d5931"
+  },
+  "program/w60_clip.exe": {
+   "size": 102400,
+   "sha256": "c9dfad998085f9eefa73a4b829c870fe292ec749ce0834c61cac3ce0a805dc80"
+  },
+  "program/w60_clp0.exe": {
+   "size": 53248,
+   "sha256": "45a82912c2f511dd7793e99863b4846ef2c521c11d2b25c44ffd82f91e390ada"
+  },
+  "program/w60_conv.cnt": {
+   "size": 526,
+   "sha256": "a48c71a08075145a15f6410cb688d19830bd966185537bdef8b719042bdc2296"
+  },
+  "program/W60_conv.dll": {
+   "size": 520192,
+   "sha256": "ffdda9bf0a2f997009fed6574dde2ac5d1116efee88b0c23ba4dff3c9d2f92cf"
+  },
+  "program/W60_Conv.exe": {
+   "size": 57344,
+   "sha256": "293ed19e349989d03845c894522ba99c1b8f83a7b6ab34d1602824dc21f4f1c9"
+  },
+  "program/w60_conv.hlp": {
+   "size": 93804,
+   "sha256": "acf84e3179c34ced6790bf1c2bb60734f9a5b5446b4737abf15d2fe36e811f55"
+  },
+  "program/w60_cpnt.dll": {
+   "size": 53248,
+   "sha256": "cabb4fc22eb4749b09d60bde2ba1d3b69e5a18655a188857cab47f86d2b4b8df"
+  },
+  "program/W60_cvt.exe": {
+   "size": 40960,
+   "sha256": "ec633351ae0c48283f68e134e6517a396d658c56667e3e7e21817cbc1f82dc1e"
+  },
+  "program/w60_dbs.cnt": {
+   "size": 498,
+   "sha256": "f78326757c5d7ca6bd1023dc122451a93b7b3d84d317cf4260a458e434aee6d2"
+  },
+  "program/W60_Dbs.exe": {
+   "size": 110592,
+   "sha256": "fbd671d0a0272c04e6c90c968c79dd3589d7b76b652e91b789a96296d02c5238"
+  },
+  "program/W60_dbs.hlp": {
+   "size": 8677250,
+   "sha256": "6663118f3f0776f0193ba90d5c552889ec37d9ca4d3275603a0fd4d124b5f8dc"
+  },
+  "program/W60_DemDb.exe": {
+   "size": 380928,
+   "sha256": "69f4826f83bdfd565f8264c456c6a9c586d6da73a42a7529df880e4bf399c29b"
+  },
+  "program/w60_dtm.cnt": {
+   "size": 520,
+   "sha256": "0c30c92d72a17bf7a801542d41e35cb0db12c996eae5172ff03bc4d1dc5e6cc6"
+  },
+  "program/W60_DTM.exe": {
+   "size": 331776,
+   "sha256": "a270d68469b7514fc34edda2e1c33952276c73bbe88cbb5a586cc3c8197b6c2e"
+  },
+  "program/W60_dtm.hlp": {
+   "size": 1501365,
+   "sha256": "c5c3172e28313d1efec78883464627ab0e172a16c617549a08de1fbcb5c83307"
+  },
+  "program/W60_DYNT.dll": {
+   "size": 32768,
+   "sha256": "bf7c1bc31f8fb09d41bc8cbdef3844de9c5e1e2da3fd0fe8772f8aae79a0c08a"
+  },
+  "program/w60_proj.cnt": {
+   "size": 787,
+   "sha256": "40d6183c8b25dc34e6259251eec8be9b0930833d64d14b8c7e67904f25ef1e9a"
+  },
+  "program/w60_proj.exe": {
+   "size": 671744,
+   "sha256": "dd6c91864c1059cd098d3792b546ceb6097a9a412fb8eedc1f34797e4647ca13"
+  },
+  "program/W60_proj.hlp": {
+   "size": 291778,
+   "sha256": "b2907b2a3e50a0e0bc4d5b1ccf50480379a6e1ec1e7305ade33baae522b98d1a"
+  },
+  "program/W60_Tin.dll": {
+   "size": 626688,
+   "sha256": "94e25abdb102fb50d791aa689b114fddd48dfecf9eb24a2a82329ed4ddce0404"
+  },
+  "program/W60_VRTr.dll": {
+   "size": 163840,
+   "sha256": "952ffc081e76efea2d38e3000a689963d94273dfcd1f194f99dc3dfbde3a9f96"
+  },
+  "program/winout60.dll": {
+   "size": 176128,
+   "sha256": "faa4f793b73e9e9e54a90982028bcca9d4b93c1453ebada63766e17f92ebfd2f"
+  },
+  "program/xlstowb.exe": {
+   "size": 32768,
+   "sha256": "3d2795aa36e9ef1c247cf4250555b16171789b66fa2c0bd4f06dfc8706da6714"
+  },
+  "program/_GridCtrl.dll": {
+   "size": 167936,
+   "sha256": "973bdf72c33120ae817ace7e8041adabc8d2b441a5dcf5f808e5f0c070705f90"
+  },
+  "program/共用宗面积计算表.xlt": {
+   "size": 222208,
+   "sha256": "0f3ddcc9a5d5e4fd0a6de12c354e9a015a21c82519352a062dacbd5871b87e44"
+  },
+  "program/分层更新对照表.txt": {
+   "size": 16,
+   "sha256": "fad926f92f52eb3055231852354b41eb7c2543d331572d172ccdf3b0577c10b8"
+  },
+  "program/分层输出对照表.txt": {
+   "size": 577,
+   "sha256": "1c1de126d943854dc6f3cd6b3fe501daaf98ce8eefbc7cc0b6358b6a926a1e63"
+  },
+  "program/分层输出对照表default.txt": {
+   "size": 665,
+   "sha256": "6103342d9e8d04128fcc07fe3656ea2c52137706abdcb0ebb6156559525d6434"
+  },
+  "program/单连接角.bmp": {
+   "size": 80058,
+   "sha256": "a0827d1ac066aea6a4e777f2a6e709b2a3aad5a2f2377f4497f191e794355677"
+  },
+  "program/双连接角.bmp": {
+   "size": 80058,
+   "sha256": "6a3ac3e4790d1bcc6902b0a599eac35b8495bf9729b3d083414d0516e5b010e3"
+  },
+  "program/土地分类面积表.xlt": {
+   "size": 144896,
+   "sha256": "f354757c084f49f84659a4286a65b8148a6a86b08ea0a2e37d33a779da1972ef"
+  },
+  "program/地籍分类面积统计表.xlt": {
+   "size": 16896,
+   "sha256": "de275b4010565bf0e264679c22743554a9a91041e95e66cb2c068b05be18a3aa"
+  },
+  "program/地籍调查界址确认表.xlt": {
+   "size": 90112,
+   "sha256": "be078dc9bfedd703abd2dbc55f0f9a47310a3b99bb7409ff3c5e76957e797b2a"
+  },
+  "program/宗地面积汇总表.xlt": {
+   "size": 87040,
+   "sha256": "bdd9daa2bc682f9ffcc064bde9ceee9034a927c5a3a469337d5244fcf504d861"
+  },
+  "program/无定向.bmp": {
+   "size": 80060,
+   "sha256": "87d3113fdccc592da5ff6d567af1136d48596471cab7022e47c416ec7086911b"
+  },
+  "program/界址点成果表.xlt": {
+   "size": 2579968,
+   "sha256": "fd74dc9c38924f524e6cbefaf52bb477c57fb5994bf3fd1941867973136e071e"
+  },
+  "program/闭合.bmp": {
+   "size": 80058,
+   "sha256": "6564e2c6a6d309f863ee5857eee5866a7dc50d56be08c0600e23b26570385109"
+  },
+  "program/HeightLut/Ampphase.lut": {
+   "size": 1932,
+   "sha256": "59542e64408278f1c99dae972c9841b6ee840b206fbdee4d11182c99a3722ac8"
+  },
+  "program/HeightLut/Azimuth.lut": {
+   "size": 1932,
+   "sha256": "0e9fb791132340b1be1c978808c742d05ed9509bfdd23c3a544850444a0b152d"
+  },
+  "program/HeightLut/Blue.lut": {
+   "size": 1932,
+   "sha256": "b391fb734660d59a370e652e459a1970176ce683e3fc88c7c3408a34255ba9ad"
+  },
+  "program/HeightLut/brown_green.lut": {
+   "size": 1932,
+   "sha256": "4d51de5a292a9171bed0b17ae96ecf298e79ef2c137cd8e03bbfdb24c9f01be8"
+  },
+  "program/HeightLut/Cloud.rgb": {
+   "size": 3080,
+   "sha256": "d82631a69af07109fa4d67d992e1c3aa788e95a592e3a88e9d2913d16580ca0c"
+  },
+  "program/HeightLut/Contour.lut": {
+   "size": 1932,
+   "sha256": "e1e91fc63d0fa78527ab059ffb5c63eab0d21f937463f7e93861016f42f0c635"
+  },
+  "program/HeightLut/elevation.lut": {
+   "size": 1932,
+   "sha256": "7edc54af157bff7e86abb0599a3ebd1e9fd181c078b7373fc32df4bd5224b76a"
+  },
+  "program/HeightLut/Green.lut": {
+   "size": 1932,
+   "sha256": "2263bd1380b79779502f7aae6fa722d07ebe13f9c09b4b22182acc1ccfadaca7"
+  },
+  "program/HeightLut/greyscale.lut": {
+   "size": 1932,
+   "sha256": "87533b97e17d6ef4770f9613b6dddf9cff2fba619898d9067110f3b51c61ea01"
+  },
+  "program/HeightLut/hue-sat-value 1.lut": {
+   "size": 1932,
+   "sha256": "ad3420c7d59eba7e7a509df040358e1bdd66c0b914b644e583455602edae512b"
+  },
+  "program/HeightLut/hue-sat-value 2.lut": {
+   "size": 1932,
+   "sha256": "2c166a9e633787a57bb27e0fd702dae1aa8b49ba116b905826728463c427ab7a"
+  },
+  "program/HeightLut/Hue.lut": {
+   "size": 1932,
+   "sha256": "a53beabf743798f23e92d15071457846f2eb4d9f0c3adc43e263a5326434b2a3"
+  },
+  "program/HeightLut/Lutramp.lut": {
+   "size": 1932,
+   "sha256": "f21334fe3f351e40ac942ae8423d9797bfad4bc472af5a67a6b74a59c53e02f8"
+  },
+  "program/HeightLut/map_1.Lut": {
+   "size": 1932,
+   "sha256": "9e50c67864f6d64703d59a5acede83294d7be548c9563ba34e99582902a6c9ca"
+  },
+  "program/HeightLut/map_2.Lut": {
+   "size": 1932,
+   "sha256": "f95275edf7d16c3600dee57d0d682a59074a76cafa9beff35338fc911ca85f1a"
+  },
+  "program/HeightLut/map_3.Lut": {
+   "size": 1932,
+   "sha256": "7d9db2d06039a150ce1f0e37d23680c2ed5cfd16f990ce91bb08a63fece90346"
+  },
+  "program/HeightLut/map_4.Lut": {
+   "size": 1932,
+   "sha256": "c1f809d83f27840cdf696f553e6126bfcf9eec06f118abc718afd9be028f39f3"
+  },
+  "program/HeightLut/map_5.Lut": {
+   "size": 1932,
+   "sha256": "51e084f93d88d458733dacc4f9306001b5cdba614d8fd699e74f03cfd7b30a11"
+  },
+  "program/HeightLut/map_6.Lut": {
+   "size": 1932,
+   "sha256": "dfef5cd1bf0f4bfe46218c32bf58d9d0c3da20879f16cfb6a0ae635a7b617d59"
+  },
+  "program/HeightLut/map_7.Lut": {
+   "size": 1932,
+   "sha256": "0915fb343ae7c59c9451aa16ca55028cbc55d712e885bbfeec17af12aea70318"
+  },
+  "program/HeightLut/Newgrey.lut": {
+   "size": 1932,
+   "sha256": "d9aaa2bba0e59d1f97f080cd9017a4edd7d72ee7530b10dcc049e0a546885fa8"
+  },
+  "program/HeightLut/Ocean.lut": {
+   "size": 1932,
+   "sha256": "80019475c2a7e4cdfd0cac21e7820ae158a2300d1b777500b9081be860d96c58"
+  },
+  "program/HeightLut/pseudocolor.lut": {
+   "size": 1932,
+   "sha256": "5c82d9996953a7001dd94ccff67a67c63ec808aefcf366d31652ec5cb216520a"
+  },
+  "program/HeightLut/Rainbow.lut": {
+   "size": 1932,
+   "sha256": "091a8c2219cc3d6a05f61f858a11195fa65615e7257294d3931b2ef4b6d7fb11"
+  },
+  "program/HeightLut/Rainbow1.lut": {
+   "size": 1932,
+   "sha256": "470e74de1daf7386fc60a6d59514bf31eb851bfe68cbbacbb9e6a324b68d9a2f"
+  },
+  "program/HeightLut/Rainbow2.lut": {
+   "size": 1932,
+   "sha256": "b78c94f8e56bfd67a455013ae9207f9143f0956981a5bc7b32eeffb92a3b0b62"
+  },
+  "program/HeightLut/rainbow_reversed.lut": {
+   "size": 1932,
+   "sha256": "2afc5953f835a96b15b13ef95019051b229f91f7201bc812b2e7714f6de592db"
+  },
+  "program/HeightLut/Red.lut": {
+   "size": 1932,
+   "sha256": "6a83f7a249647bad3c310bc408cdbb44b4b0614303148e277fe13e8f7b868afc"
+  },
+  "program/HeightLut/Red_blue.lut": {
+   "size": 1932,
+   "sha256": "eca12e0a207c55b5b1df6c24f4c1d2d2ed0db1bd6b0ac37b2676715fd96c30ec"
+  },
+  "program/HeightLut/red_yellow_SAR.lut": {
+   "size": 1932,
+   "sha256": "cdb9e088874463fed999cc3b018cbc52395e4c7e86d7f23c9bf32eb082df2908"
+  },
+  "program/HeightLut/Rgb.lut": {
+   "size": 1932,
+   "sha256": "fab5fb84ab93871ae2e00f7467116f2d144de56aa583da54b255c92fe3b702a4"
+  },
+  "program/HeightLut/rgb_reduce.lut": {
+   "size": 1932,
+   "sha256": "56f60da3c3cb908bbb049d2da81274447c1d98949430e3ceb78650c1b2259162"
+  },
+  "program/HeightLut/Road.rgb": {
+   "size": 98312,
+   "sha256": "70a530a2eb2444d1feb826c09b6afc1cfec3c9ca446db416c7c0dc331809a37b"
+  },
+  "program/HeightLut/Rtshade.lut": {
+   "size": 1932,
+   "sha256": "586ee11d2c3ae563fa4c6b278320a3200b1fa69a3bdf2b118f059a43f87cde23"
+  },
+  "program/HeightLut/Saw.lut": {
+   "size": 1932,
+   "sha256": "d2094e626856e84b47a8a194755a872691b993f332e5d7487dca6f7f6c181ec7"
+  },
+  "program/HeightLut/Spectrum.lut": {
+   "size": 1932,
+   "sha256": "2b31a368360ebb2897280fa80e60914cbeb153c1f98626910ad8c87320a9953b"
+  },
+  "program/HeightLut/Step.lut": {
+   "size": 1932,
+   "sha256": "322423e7748c29c275a40e71b2cf4ea8f1a4a3dc7a176ad4e6e1d6797c64bd08"
+  },
+  "program/HeightLut/Terrain.lut": {
+   "size": 1932,
+   "sha256": "0d323414e67d9c3acd42d1b1c55268ad917119e5e860fc6f62442acc8414abd5"
+  },
+  "program/HeightLut/Unique.lut": {
+   "size": 1932,
+   "sha256": "22200bcaaf4c7bb42178b61f721a73a38bc3f18f8db934d05192d5922bc8da8c"
+  },
+  "program/HeightLut/waterlevel.lut": {
+   "size": 1932,
+   "sha256": "b396244ba18224913c07971a00708201b4ac86b02ddeb7b50fa39b19e7524595"
+  },
+  "program/HeightLut/yellow_blue.lut": {
+   "size": 1932,
+   "sha256": "6347ba48fffc96b5f2fc606af1676aa5a3ca6975bdf2988ca122135093da49a5"
+  },
+  "program/lut/Ampphase.lut": {
+   "size": 1165,
+   "sha256": "9517a1efdebfdbb6d440e9d50b2795534518e75ec896fcf2dfcff1a3d10f72c2"
+  },
+  "program/lut/Azimuth.lut": {
+   "size": 1165,
+   "sha256": "73eb5ac569d4d0f33a349e3d7bcfcf0956ef30c42e31a0c44e7d1a7ec165b51d"
+  },
+  "program/lut/Blue.lut": {
+   "size": 1165,
+   "sha256": "0cfafa9fcc5ae06e52ad0f3e5f52314286cdf792421b42e04213fd573e9e735c"
+  },
+  "program/lut/Browngrn.lut": {
+   "size": 1165,
+   "sha256": "5216ef21b5002909ea0b57fe4179f1f6ab3576d76604e67313087c44712a5eae"
+  },
+  "program/lut/Contour.lut": {
+   "size": 1165,
+   "sha256": "5f63663ba897f6ff17fee35ab7c7b601d34afa49326c17826e181131ce1a29ac"
+  },
+  "program/lut/Elevat.lut": {
+   "size": 1165,
+   "sha256": "3b8267a06876b49def12dc4ef1a09e0f930115a490949226547a88f3be048f7c"
+  },
+  "program/lut/Green.lut": {
+   "size": 1165,
+   "sha256": "098de07e59caff5ec6302817ff4cf62e4c9c4fcdb51c056d7d0c41661af9baaa"
+  },
+  "program/lut/Greyscal.lut": {
+   "size": 1165,
+   "sha256": "4ee5ca54c8e85995e0704e6a0b64efad189dc10c74e9a1267f34e48f8ef809a7"
+  },
+  "program/lut/Hue.lut": {
+   "size": 1165,
+   "sha256": "6d142eed031371302b583acdfee00072b93c797ecaadf071a951f4a6ee4391ea"
+  },
+  "program/lut/Lutramp.lut": {
+   "size": 1165,
+   "sha256": "30e9bed238ec51ce4bdfab31dbeebf1042e0f3d199c9bc480f4b4c5705911eab"
+  },
+  "program/lut/Newgrey.lut": {
+   "size": 1165,
+   "sha256": "60ccad2fc3c52eb73660a0dfcffbce3cee769b132f8f3dc2105c7aa19d2a298b"
+  },
+  "program/lut/Pseudclr.lut": {
+   "size": 1165,
+   "sha256": "311c3e8a5d6a56c0f92b7f2a6ae2e9b47282c1183419a0eb139a247a534450ef"
+  },
+  "program/lut/Rainbow.lut": {
+   "size": 1165,
+   "sha256": "77b1f8802aea4477ac770d0ec6fa050f007fd10eb3b49400c0727c0626b29793"
+  },
+  "program/lut/Rainbow1.lut": {
+   "size": 1165,
+   "sha256": "56edfc9018e824b906301574915b441c8e0a1f204b5383f156725bb3cc174999"
+  },
+  "program/lut/Rainbow2.lut": {
+   "size": 1165,
+   "sha256": "04413d9f18b3d8825c2cf21a9300b82d236e33175312997e3be1132783e8577e"
+  },
+  "program/lut/Rainbowf.lut": {
+   "size": 1165,
+   "sha256": "a09a6f711e9070e64ff5226562f83c21323f6ba721f01b656dc30876d5b14043"
+  },
+  "program/lut/Red.lut": {
+   "size": 1165,
+   "sha256": "a525d4901408302b4689ef0e0eea86b13f99ba4332d25b9733381f5aad167d25"
+  },
+  "program/lut/Red_blue.lut": {
+   "size": 1165,
+   "sha256": "6ef78e8a182ea5ce6744ff298d3b044c2d44115d9c32ef65ec3c38f780b45cb2"
+  },
+  "program/lut/Red_yel.lut": {
+   "size": 1165,
+   "sha256": "b242941a99cc516cd7323240414d91c0779f67bace6ad0c49925e68607d9211e"
+  },
+  "program/lut/Rgb.lut": {
+   "size": 1165,
+   "sha256": "c5772ea7bcba71c6092b09bfdb67877ccb3c46fe1fcd0d84c2aa8495a81d77e1"
+  },
+  "program/lut/Rtshade.lut": {
+   "size": 1165,
+   "sha256": "673efec8d1f753a4ddea597bdcbba40b581837903b25db481975c45b7eb433be"
+  },
+  "program/lut/Saw.lut": {
+   "size": 1165,
+   "sha256": "8a30e7ffec52619cfdc110493aab521a115e7ee32c4de2dcee800012dcf90f02"
+  },
+  "program/lut/Spectrum.lut": {
+   "size": 1165,
+   "sha256": "1c31e90aef1040ae335ea25804c03bbb89b31b4205ed333e538e72e73c69ed3f"
+  },
+  "program/lut/Step.lut": {
+   "size": 1165,
+   "sha256": "c39af5bae62c8cab9e8d3c7579736826a5ed4464d04c4a4b6aedb80548a642a7"
+  },
+  "program/lut/Ttt.lut": {
+   "size": 1164,
+   "sha256": "6eac7b357cf4d6707d171c3b0dcd3e03fb14a689a2a7cab64dc32edd827612dc"
+  },
+  "program/lut/Unique.lut": {
+   "size": 1165,
+   "sha256": "051479498efc623e09575a57f305794b3b1d3e454d239209f32028a805c9e72a"
+  },
+  "program/lut/Waterlev.lut": {
+   "size": 1165,
+   "sha256": "8ca6d3c38074ee49f0711221f6d4d1706435445ad488a65bca3354f06ece29eb"
+  },
+  "program/lut/Yelblue.lut": {
+   "size": 1165,
+   "sha256": "f6a6ac222e9055e6d485a263e866af432d09d53b3f58c19df8db8f345b5d5f4e"
+  },
+  "sample/bird.wav": {
+   "size": 7790,
+   "sha256": "61bd8af3dc0f329768952128ab5b76a888926d895b3fb0a3cb235692719cacee"
+  },
+  "sample/Clients.dbf": {
+   "size": 18782,
+   "sha256": "5d5dc07c5aaf2471d8656c72f3f50447aeb7902df399176f1aafdc2aa3ba3ad5"
+  },
+  "sample/Demo.suv": {
+   "size": 132973,
+   "sha256": "269e0f475821de8c52033fccac82d70fb586ce3fcfdf07b21f48e9ea96fcf684"
+  },
+  "sample/Field.bmp": {
+   "size": 34526,
+   "sha256": "25a3d3f47717001f0c52cb376a3c5a1203d7e38dc905282f5e4607fe1b61a0cb"
+  },
+  "sample/Forest.bmp": {
+   "size": 36878,
+   "sha256": "11ab32b75ea5dd00efd710c604aadbc7add0c155f7f793ec2f779597f5a2e2ce"
+  },
+  "sample/FRAM 1000.WL": {
+   "size": 12788,
+   "sha256": "0de6408ab35af438e196bcf6ed8ef9624e3798f8fb32640694cf883938336cd5"
+  },
+  "sample/FRAM 1000.WL~": {
+   "size": 12788,
+   "sha256": "135095d456817ce92d1f5c3f27e07e6c03527a6cd8d4e2738bab8599b657b5a8"
+  },
+  "sample/FRAM 1000.WP": {
+   "size": 2913,
+   "sha256": "7548b7c54f9c1220c8da6d2317a21761820f682da8d8910628fbbc69d7ee634c"
+  },
+  "sample/FRAM 1000.WP~": {
+   "size": 2913,
+   "sha256": "66750e9fe15087d174c5781bd4486ffc47e85b0fa2f2f71564fe99191e7f2778"
+  },
+  "sample/FRAM 1000.WT": {
+   "size": 20246,
+   "sha256": "99f686b44e5f1cbd93bb4098a47fd77741964a941dd4c0c8dd37ca2c097af94e"
+  },
+  "sample/FRAM 1000.WT~": {
+   "size": 20246,
+   "sha256": "28332b7f7ab354873d6c00722d6547aa030bf1b3f43bbfa5982c4872d88723a2"
+  },
+  "sample/FRAM_1.WL": {
+   "size": 21170,
+   "sha256": "dc8201e1438b2a916e438cb5427c419331aa3a4b7dc373c5f96582455bf078a9"
+  },
+  "sample/FRAM_1.WT": {
+   "size": 17043,
+   "sha256": "a1fcaf16a32fe1f57161bf6c1486674d1b6a6a66d7da8d9babde3153c25cc761"
+  },
+  "sample/G0.tif": {
+   "size": 36245,
+   "sha256": "186b48ed4a46330f708092121a80bda9a1bacb97bba9480c9a188d6075e55ad0"
+  },
+  "sample/G1.tif": {
+   "size": 73529,
+   "sha256": "5c18328204d3293a846ce0887cfe0b960dbc93033fd6d196bbad0f0c68090922"
+  },
+  "sample/G2.tif": {
+   "size": 184600,
+   "sha256": "e6ab6369064f61b15cd70952d03087ee305d43993e2a04d7b5d544499ed1a047"
+  },
+  "sample/g3.tif": {
+   "size": 83328,
+   "sha256": "8285f8139908aa2a56f614fbec847a3e452f8130f523da5fc9abb4efd1b5e494"
+  },
+  "sample/G4.tif": {
+   "size": 1813500,
+   "sha256": "4c6ac4adbbd379e8996d4b7f2e8753d2662ccd61bd4c959753e5639a5df34d59"
+  },
+  "sample/Ku10.DBS": {
+   "size": 66623,
+   "sha256": "1722c0a2981235ff1613fa7f6e1bf10190472afb5790892c4a259723720dc90d"
+  },
+  "sample/Ku6_1.wl": {
+   "size": 524498,
+   "sha256": "3009c3eea1ba947d9f4a3cb38c4d511dc94d100a77b671fbbf90f7bde056b94f"
+  },
+  "sample/Ku6_2.wl": {
+   "size": 617371,
+   "sha256": "90d6da2ea67e5db6114291f1917aaba82c957288cd279d9c4fddc194fb10a770"
+  },
+  "sample/Ku6_3.wl": {
+   "size": 436492,
+   "sha256": "ae3a543f0aeb5bfc22b6f30927eff46734a79704d760cc67b0895e8111c36a0c"
+  },
+  "sample/Laser.wav": {
+   "size": 1837,
+   "sha256": "2acfab9a56e4f8516190ebf13a7b93c845e52f5824d0196f2e285502e621920c"
+  },
+  "sample/NEWLIN.WL": {
+   "size": 23450,
+   "sha256": "2f34d9eecd2306d6a3b77131b6c355d59f4a7c2e7cea1c25cba6770b2893e6f8"
+  },
+  "sample/NEWLIN.WL~": {
+   "size": 23450,
+   "sha256": "361af6c4c2011b523ac51fef56dc04f812a9d8e63b9790b5b0c5c67c267c4230"
+  },
+  "sample/nononono.CLN": {
+   "size": 2551,
+   "sha256": "db54b175c33dc6f342ab60109c6a1c243580792cc77fc29fea81c8aa4386d682"
+  },
+  "sample/nononono.CLN~": {
+   "size": 2551,
+   "sha256": "7423b079d0a57441b6ee774d96715a125683c17e0f57a179e00433b9712a3860"
+  },
+  "sample/N_lin60.wb": {
+   "size": 7954,
+   "sha256": "53d551352ffb38095663c427ebf93c8215778128f55d46571f32ec953ae32227"
+  },
+  "sample/N_samp60.wn": {
+   "size": 21737,
+   "sha256": "29f507610796b05d133bbd0a42236f9a46a6781893d575f326787cfbda9711a9"
+  },
+  "sample/N_xyz60.wb": {
+   "size": 1445,
+   "sha256": "141e44a7892f9ee00c811820db891434ca141e256a83f1fb6cd7b602bfa753f4"
+  },
+  "sample/O11.det": {
+   "size": 896,
+   "sha256": "dd10a85f22d5e8f182c6ae5dd49043c5c8a41305852f643f4aa2698657ac4ef2"
+  },
+  "sample/Orders.dbf": {
+   "size": 5634,
+   "sha256": "d70802db80025d44b80bfdaf6eb036cab368ada3ff97180a2780cf4ef3fd4cbd"
+  },
+  "sample/Prv60.wn": {
+   "size": 84860,
+   "sha256": "b97eda31cb8a6441a610d3864a357aae046bf86eb5f838599c9dae1c47d60e97"
+  },
+  "sample/search.avi": {
+   "size": 21020,
+   "sha256": "cbebc04e3930382870064d1bc84b9e025071996f8d1a2f41e8243bc69e912475"
+  },
+  "sample/sec.msi": {
+   "size": 188254557,
+   "sha256": "f5753f4aba1bc2ab9d08875c286e20c5b001cefa909c9da8825fc162032fc7a5"
+  },
+  "sample/yathei.mid": {
+   "size": 20942,
+   "sha256": "83b67dbb13821df567219c2c0610d57b35d52e2b80090303372cff94c0d85ac1"
+  },
+  "sample/什么.CLN": {
+   "size": 2719,
+   "sha256": "3e0b882c4ab826ec1c69cda3fba295f96863d9a20f476fd293ae7b7656160c25"
+  },
+  "sample/什么.CLN~": {
+   "size": 2719,
+   "sha256": "3e0b882c4ab826ec1c69cda3fba295f96863d9a20f476fd293ae7b7656160c25"
+  },
+  "sample/双连接角.txt": {
+   "size": 331,
+   "sha256": "c7082a8e3940316953c4811343a828eb323ad18622b091c49e946bd79e2f7e6a"
+  },
+  "sample/双连接角类型导线起算数据.txt": {
+   "size": 168,
+   "sha256": "550af2cd830b2d1dd52d1e2d6c1a44911521cfd5e7f8213e77a3800e1630f500"
+  },
+  "sample/实验3.1.MPJ": {
+   "size": 2777,
+   "sha256": "9c6ccae29450b60e78bb4678ff8c30216f01d46c9b832b25a3386b90b468f641"
+  },
+  "sample/analysis/C1.2dm": {
+   "size": 186918,
+   "sha256": "92dcef843bd9b43236f505e4fa02447d7aed1edc42f10e337631d0c0cf4e4db8"
+  },
+  "sample/analysis/C2.2dm": {
+   "size": 186918,
+   "sha256": "feec55e58ffddc2bb2f417d4d69a4a0dace38ed905c9c67d6962b1f23983ae81"
+  },
+  "sample/analysis/C3.2dm": {
+   "size": 186918,
+   "sha256": "62c73daf9182f903984595c7df5d8c8e83371b954342c9ae98d543aae2f060f9"
+  },
+  "sample/analysis/Cud_150.wp": {
+   "size": 51146,
+   "sha256": "1f29c598029cea0af5ca1afdd617316d752144452a90303d3ea0c147f3c7f2ee"
+  },
+  "sample/analysis/Cud_240.wp": {
+   "size": 36176,
+   "sha256": "c5a51e618df301572b3267ce26471d863e398352655e6cd808af1a19b8161689"
+  },
+  "sample/analysis/Cud_90.wp": {
+   "size": 68418,
+   "sha256": "afb25435e36867e3820db54024570ae6c3a3801b5cb38c1148d87d734a2cf36e"
+  },
+  "sample/analysis/Demo3d.dat": {
+   "size": 116684,
+   "sha256": "9c37c647fdf4396ea8a2c43d176285026caa20ce2b4d364873df24032d4e114b"
+  },
+  "sample/analysis/Dsg1.wl": {
+   "size": 64705,
+   "sha256": "23e9d6e6a29736baa36f1153c6c0ddbcfa762e5edc2636a551533a21843c04d5"
+  },
+  "sample/analysis/Dsg1.wp": {
+   "size": 76311,
+   "sha256": "0cbe33e00e085a3a25dc20c409fadb8e36deebfc0d9d2b21cdc161b0aa96483f"
+  },
+  "sample/analysis/Dsg1.wt": {
+   "size": 11046,
+   "sha256": "a567e4de60f6ad7e537816a32e154dd0c26f7a92a8ae9077a8982e9f8781ba15"
+  },
+  "sample/analysis/Dsmt1.wl": {
+   "size": 52137,
+   "sha256": "f04c2537c483c487fa8fabe3edea77b00989d267bc26ad8dd179d39b4a0e7aa8"
+  },
+  "sample/analysis/Dsmt1.wp": {
+   "size": 61624,
+   "sha256": "ca138701e875573e30364f5a89b9c1ce18d6b4614b245858b25bc797794e8a0c"
+  },
+  "sample/analysis/Dsmt1.wt": {
+   "size": 11414,
+   "sha256": "9fe159a6b12680b96733a501c1b8e5de3f14162e17ae776a8769a90ca9d543ca"
+  },
+  "sample/analysis/Dsse1.wl": {
+   "size": 66293,
+   "sha256": "eef24877ad8942dad7c221175bc904c9346f311cc96c677996fb52ba834c1d75"
+  },
+  "sample/analysis/Dsse1.wp": {
+   "size": 76679,
+   "sha256": "e89d8c83fe6900bb707ecd8843b2b67244c6536128295afa74bcec194d19ec24"
+  },
+  "sample/analysis/Dsse1.wt": {
+   "size": 11138,
+   "sha256": "e47c8a301f2b295aa1ed64dda68fb44063687c54484b60af074b6bcf48a26787"
+  },
+  "sample/analysis/Fault.wl": {
+   "size": 175273,
+   "sha256": "7e487f8a7e82b2ea88cf4797a6ecc753bc88222f712701746bec76e70a6cce9d"
+  },
+  "sample/analysis/Lar.wp": {
+   "size": 428178,
+   "sha256": "8dbec6411fa49cf5b04c38a296f4ded8d1c83a04f14d490954e16426f224e7f7"
+  },
+  "sample/analysis/Tong.wt": {
+   "size": 15574,
+   "sha256": "f6ead7aca0936103f6d4951f51dac10e85d41dbf410e51de1c65fe8212242339"
+  },
+  "sample/analysis/Tz_1000.3bn": {
+   "size": 30240,
+   "sha256": "fdfd51217ec0c974f63f6433344ca96423e92a1b960c07d9508294e6f9efd75d"
+  },
+  "sample/analysis/Tz_1000.3dm": {
+   "size": 557018,
+   "sha256": "7a9c3979371274e250432413945f1026e6e42d93ee215d65d64869067254c097"
+  },
+  "sample/analysis/Tz_log0.3dm": {
+   "size": 557018,
+   "sha256": "f2f9a939a635e23b64703ceeb73e5c37c5cfc188fb995745611fcce3cffa3e6b"
+  },
+  "sample/exa3/区.WP": {
+   "size": 2288,
+   "sha256": "276d5100bc8d53978ff4e108936be5e62a4b809c5a68ecaa8348cd57561d342e"
+  },
+  "sample/exa3/点.WT": {
+   "size": 3092,
+   "sha256": "a9b1288d5bb108f1383be46bb51ba89d8bb58d515597e24bdf2ca5dbc886fa30"
+  },
+  "sample/exa3/点.WT~": {
+   "size": 1304,
+   "sha256": "69b8432bdc24e33271a2b0fa0e2bc4a3afcb2db694887a2a4e5e93f6e57d8060"
+  },
+  "sample/exa3/点文.WT": {
+   "size": 1304,
+   "sha256": "5ff3ba3bac93810dab583aee7a3c0e91d5f932ff05b15d751dca4ce5c102f720"
+  },
+  "sample/exa3/线.WL": {
+   "size": 1762,
+   "sha256": "3f735f09dd36decf146f51a34dddac0483d77d857639a044021b6ffaba058f16"
+  },
+  "sample/地图库演示数据/地图库演示数据说明.doc": {
+   "size": 38400,
+   "sha256": "1f80799cbff78149fe39295eba0494c17512b03c7c9baba8689b5945c268e9d5"
+  },
+  "sample/地图库演示数据/地图库演示数据说明.txt": {
+   "size": 38,
+   "sha256": "1751166e2407e104405905f9eb4a149a6e4ed9b6f940fcc89d63a99a1a8018db"
+  },
+  "sample/地图库演示数据/地图库管理.dbs": {
+   "size": 13833,
+   "sha256": "f24639836ac3427967f93dff1d61014df9992c1d15433903f1835d947be107f5"
+  },
+  "sample/地图库演示数据/其他/3-4.wl": {
+   "size": 97840,
+   "sha256": "2c4e350b48e0d1ba880f7a97db9fe40627231f82c99af7d7619bfe6b509e8411"
+  },
+  "sample/地图库演示数据/其他/4-4.wl": {
+   "size": 161828,
+   "sha256": "981f70989a103db9a0fa2a6dd8613088941ec8b6d0e2b578459530437f0f175a"
+  },
+  "sample/地图库演示数据/居民地线/3-2.wl": {
+   "size": 319160,
+   "sha256": "421f863a4d21d87af6bb02448110b7a325eeb31289db1e3f30d5d29f181349b2"
+  },
+  "sample/地图库演示数据/居民地线/4-2.wl": {
+   "size": 450780,
+   "sha256": "a1ae9acecd20cf6bb1e48cbca9c44810e604c2dd93444656b416ce3183be61bf"
+  },
+  "sample/地图库演示数据/居民地面/3-2.wp": {
+   "size": 3264,
+   "sha256": "6c4774f1f7a2c3b724b90891d7c3d857063bee0d6c0d441ee7aabd5d1017805e"
+  },
+  "sample/地图库演示数据/居民地面/4-2.wp": {
+   "size": 3397,
+   "sha256": "3ed93fc7954ca9999cd265a082fc94138323643f7e2e397dcc110a33e99f00c8"
+  },
+  "sample/地图库演示数据/植被面/3-1.wp": {
+   "size": 5011,
+   "sha256": "925e36c77ff88b1195efc0f4bce1505a8d36175bd2b4039676b03aa33781a2c5"
+  },
+  "sample/地图库演示数据/植被面/4-1.wp": {
+   "size": 4035,
+   "sha256": "6896503b70b6717bd685a6f24c18434f708576b11d983e56861cb2c86b057238"
+  },
+  "sample/地图库演示数据/水系线/3-3.wl": {
+   "size": 3386,
+   "sha256": "17885a4aa0ad2fa6ea1ce99c58690056af076158fbac126f88e02cca55054067"
+  },
+  "sample/地图库演示数据/水系线/4-3.wl": {
+   "size": 2138,
+   "sha256": "5085d7314abc6bc69fb2798bc2cca64e0a564402f4b3e0787e68f588b6890551"
+  },
+  "sample/地图库演示数据/水系面/3-3.wp": {
+   "size": 3441,
+   "sha256": "a28a97fce720227dc6304f3330d181a3882e4242e2103ff985f62f952a11d4f4"
+  },
+  "sample/地图库演示数据/水系面/4-3.wp": {
+   "size": 2817,
+   "sha256": "2b15d768ceb60ab3827c8414ff43aad2650c51244c0a579c919ded5f6c1623f6"
+  },
+  "sample/地图库演示数据/道路/3-1.wl": {
+   "size": 262760,
+   "sha256": "218685df20e88918d7296ecb9e8342099783ce1fccd11ec5aec77ccc79aa6911"
+  },
+  "sample/地图库演示数据/道路/4-1.wl": {
+   "size": 55466,
+   "sha256": "e3cf295a9e5f4a6d4cbcda55d9e4f9f48b61d3789ea8c9b6820432ff0e3844f9"
+  },
+  "sample/实验4/111.WP": {
+   "size": 2683,
+   "sha256": "e3f1179b2fc98081878f77041953f9f0b57fd18efd32893141dc2d68ee078729"
+  },
+  "sample/实验4/111.WP~": {
+   "size": 2288,
+   "sha256": "226067da38531c86d8f4883d13a99f3cf1d02b64ff7998ba3c646e4dc493f5da"
+  },
+  "sample/实验4/20244210188 董勤恩 拓扑建区工程裁剪.zip": {
+   "size": 236998,
+   "sha256": "1cae3cd9b4999e2fcf55c73a56b8b70a8942c0c6bb650c747c1a27b9ab5ec6a2"
+  },
+  "sample/实验4/222.WP": {
+   "size": 2699,
+   "sha256": "8fa12f32f3e795f8bca08f48c367acad0a96fb749d4e6ce53c3f88cb76ef6da0"
+  },
+  "sample/实验4/222.WP~": {
+   "size": 2699,
+   "sha256": "b02493a995aaf1bba8729a633cd7c90ab9fc63b8f465ba5806968214c5b676d0"
+  },
+  "sample/实验4/JCK.WP": {
+   "size": 2699,
+   "sha256": "cbfd5c0ffdadd6ee4bd8c1cb222a24f786351f87dfa3303ad2f1bf6c52f35aea"
+  },
+  "sample/实验4/JCK.WP~": {
+   "size": 2699,
+   "sha256": "83a8336d83d01437bc278d2e7a5ea656c3f6765780e856a7e161cbb119b3c6cf"
+  },
+  "sample/实验4/凌河.msi": {
+   "size": 3262317,
+   "sha256": "a6d5594d336fcb42d39ae88b1444bda59c3329f445c821f66077058959bcbbb0"
+  },
+  "sample/实验4/实际.WT": {
+   "size": 3095,
+   "sha256": "19c2221f4973800180679d441fb3fd464948b0a5797b0c37e80fff1c1eb27f5b"
+  },
+  "sample/实验4/实际.WT~": {
+   "size": 1304,
+   "sha256": "3b9309ae84f8e79eefe2e81698eb8d3e38a87cea3fea7366604cd9ad358ccb86"
+  },
+  "sample/实验4/拓扑.WP": {
+   "size": 21411,
+   "sha256": "ab6bd4f6d7554862a4ec680b52cc22f914ad949929af11b96ecfa1ee1a995484"
+  },
+  "sample/实验4/拓扑.WP~": {
+   "size": 19008,
+   "sha256": "24582532ba6b9fd487025154f00ee1aa38e0704c2971500dfc198f5315a96a15"
+  },
+  "sample/实验4/方里网.WT": {
+   "size": 1304,
+   "sha256": "097848a09c471d8aab036b243865ef78cd1051a31077b3691ec853213def526e"
+  },
+  "sample/实验4/点.WT": {
+   "size": 1304,
+   "sha256": "cfc64564885f4da4cc9cdee821c30e441a1ea5c4ef2ac8a4a8e4dc70fe64bf3d"
+  },
+  "sample/实验4/理论.WT": {
+   "size": 2555,
+   "sha256": "b0e94d8c2cbbc1193751097f8a348e98bd6cd1d7a00e7c104354a20286dc197b"
+  },
+  "sample/实验4/理论.WT~": {
+   "size": 2420,
+   "sha256": "7586567f1249d732f47c0b6c463b0a3c98a0418fbbbdd29504d612de4bb711ab"
+  },
+  "sample/实验4/等高线.WL": {
+   "size": 23107,
+   "sha256": "d1c5d3135d6757c44a1e6e53f17e5d02b64b2651a9f7b87cf0076ce3047cb1f3"
+  },
+  "sample/实验4/等高线.WL~": {
+   "size": 23107,
+   "sha256": "9b59da3cccad900d65d11604816e2d55e1b44d82374adf4cedac15f2dd61a142"
+  },
+  "sample/实验4/董勤恩 2024210188.JPG": {
+   "size": 348889,
+   "sha256": "9a689e3b6559602b2994d8df260345abb292922b42ad66b0edb2a483b92a34dd"
+  },
+  "sample/实验4/走向.WL": {
+   "size": 18984,
+   "sha256": "364baebe760a362aeca48a993ac4d7cf8184228df79952aa4491ea9413f400b9"
+  },
+  "sample/实验4/走向.WL~": {
+   "size": 25684,
+   "sha256": "c333103eeb7dbe1cba6c511b82a55ccc0ca5eb2610731a78389ed90dff1c2c9c"
+  },
+  "sample/实验4/20244210188 董勤恩 拓扑建区工程裁剪/拓扑.WP": {
+   "size": 21411,
+   "sha256": "ab6bd4f6d7554862a4ec680b52cc22f914ad949929af11b96ecfa1ee1a995484"
+  },
+  "sample/实验4/20244210188 董勤恩 拓扑建区工程裁剪/等高线.WL": {
+   "size": 23107,
+   "sha256": "d1c5d3135d6757c44a1e6e53f17e5d02b64b2651a9f7b87cf0076ce3047cb1f3"
+  },
+  "sample/实验4/20244210188 董勤恩 拓扑建区工程裁剪/董勤恩 2024210188.JPG": {
+   "size": 348889,
+   "sha256": "9a689e3b6559602b2994d8df260345abb292922b42ad66b0edb2a483b92a34dd"
+  },
+  "sample/实验4/20244210188 董勤恩 拓扑建区工程裁剪/走向.WL": {
+   "size": 18984,
+   "sha256": "364baebe760a362aeca48a993ac4d7cf8184228df79952aa4491ea9413f400b9"
+  },
+  "sample/实验4/垃圾/111.WP": {
+   "size": 2360,
+   "sha256": "a2015c6508333595d71d6f0e9035be87574b6efa1a1b156c6deeceef560a39de"
+  },
+  "sample/实验4/垃圾/111.WP~": {
+   "size": 2288,
+   "sha256": "8f712c83c4a1c320e915784bf9c3a620d59faeea41ca404ce062404c6314991c"
+  },
+  "sample/实验4/垃圾/333.WP": {
+   "size": 2699,
+   "sha256": "55a861616432487d5313687d425eadd5c103b13e68afe7a2daf91b5ce95f4a83"
+  },
+  "sample/实验4/垃圾/333.WP~": {
+   "size": 2699,
+   "sha256": "e35de25425965efe48172647c2107938a6cba334d89aa66e5de48146a168d2bd"
+  },
+  "sample/实验4/垃圾/CJJJC.WP": {
+   "size": 2288,
+   "sha256": "6a2288dcc770416a4d3c96f77d6d0e0a7b8729e300cbd6fef14702335c260efc"
+  },
+  "sample/实验4/垃圾/CJK.WP": {
+   "size": 3119,
+   "sha256": "93cb16187ea49943751c8552d346b2644ab79d1bcdee28636b2bcf9a3b0237c4"
+  },
+  "sample/实验4/垃圾/CJK.WP~": {
+   "size": 2288,
+   "sha256": "3b870483bc7b9067de6e2881f47a601aa514682b7327defcc80580083ac781a1"
+  },
+  "sample/实验4/垃圾/NON.MPJ": {
+   "size": 4377,
+   "sha256": "fbc531ec37194de1ae11863eb5b59bc85e735ae7030d696075a8211508cc6707"
+  },
+  "sample/实验4/垃圾/NONAME.MPJ": {
+   "size": 3577,
+   "sha256": "64bde4dc8810b918ff467f91c88fc8dd4d0f38e44c85c564111eabaeedddf89d"
+  },
+  "sample/实验4/垃圾/NONAME2.WP": {
+   "size": 21411,
+   "sha256": "1629e0e25b2cbf16fe11a1249feeb3fc277a09a2e5298149d02193fb7c900fd5"
+  },
+  "sample/实验4/垃圾/NONAME999.MPJ": {
+   "size": 4377,
+   "sha256": "c8e827ade5e8dabb793a1b375691010c9e96ec3a70aab60f89522b514078b79d"
+  },
+  "sample/实验4/垃圾/凌河.MPJ": {
+   "size": 3577,
+   "sha256": "ebf1ecade7f37e8909d222dfd25ed3d2eb519a9a83ba5a4d9f853a5d8b300878"
+  },
+  "sample/实验4/垃圾/凌河2.MPJ": {
+   "size": 4777,
+   "sha256": "d9859fa31529359f4b7214d83cd5e68bb7e82caf008a3dc1fda4eaff68a16449"
+  },
+  "sample/实验4/垃圾/区.WP": {
+   "size": 2288,
+   "sha256": "a1c8da8258565f6f0782414117e640951df3b71d8c2c4d436f976fd7f5615696"
+  },
+  "sample/实验4/垃圾/区111.MPJ": {
+   "size": 3977,
+   "sha256": "722c5852bdacc0dda8428f673cacc6dae966ed015372fe489e0943208311affb"
+  },
+  "sample/实验4/垃圾/区111.WP": {
+   "size": 2699,
+   "sha256": "a3c2c8c247b01e82489bcf90e8beaa3d1e82675a99215375e39cfa723ea2da2a"
+  },
+  "sample/实验4/垃圾/区111.WP~": {
+   "size": 2288,
+   "sha256": "e1c481f2b8523bc72fede5d78ee7f1e1f836594332521e0e82d9add3d6238653"
+  },
+  "sample/实验4/垃圾/拓扑区.WP": {
+   "size": 17261,
+   "sha256": "13d92a969bc724cae1fccfa7cbf16ee3d23bcd7b88ceddb9ff31fc461efe1bab"
+  },
+  "sample/实验4/垃圾/拓扑区.WP~": {
+   "size": 17075,
+   "sha256": "1802a472bba6527da58db6ec8a62175c11251dda6d35c497c8d3677911e45faf"
+  },
+  "sample/实验4/垃圾/拓扑区22.WP": {
+   "size": 2288,
+   "sha256": "026bde94cb25f15fd02c19166f060022f479046b7c756b725fc46bc6d6d94d45"
+  },
+  "sample/实验4/垃圾/蛆.WP": {
+   "size": 2699,
+   "sha256": "3b0d80b31d0b9204473eb80e5c45cc8968d733831f9558dc8b4afc970d304277"
+  },
+  "sample/实验4/垃圾/蛆.WP~": {
+   "size": 2288,
+   "sha256": "7db0b97d4fd6742deed15f0eacd0d0bbbd39c13163ad4dd00de66cbd065691c8"
+  },
+  "sample/实验4/垃圾/裁剪.WP": {
+   "size": 2699,
+   "sha256": "70dee996bf8ff5752eb4b172c68062a9a1636d97ce50e48bba65f8de70f09ae2"
+  },
+  "sample/实验4/垃圾/裁剪.WP~": {
+   "size": 2288,
+   "sha256": "b45e60d1ec2d101e71caaedc5c837771c29106c08a3d3e49a54a2cdb18415f4b"
+  },
+  "sample/实验4/垃圾/走势.WL": {
+   "size": 20234,
+   "sha256": "d2acc6034c1d165d36fb23038f6526b78d271b0ef19fc9d669102a22a69daecf"
+  },
+  "sample/实验4/垃圾/走势.WL~": {
+   "size": 9502,
+   "sha256": "bf6a8976714e1c5e3a385d13046e068c97d97f560e1c26ef4b68707aa4dc46b8"
+  },
+  "sample/实验8/1.WL": {
+   "size": 274914,
+   "sha256": "a39e8ec2dd22b6628703cd35c4785e7135346dad2210d5a086d2957ad7e82e20"
+  },
+  "sample/实验8/1.WP": {
+   "size": 292583,
+   "sha256": "59dab62dd0336a317db84c84ea193364812b52b0c94b3a43500a3cf72c0e1ddb"
+  },
+  "sample/实验8/1.WT": {
+   "size": 13628,
+   "sha256": "a9b0ee8a3bb571171f30776feec536754df0be9da92ea5d0f562b152e5939f80"
+  },
+  "sample/实验8/2024210188 董勤恩 实验8.zip": {
+   "size": 191551,
+   "sha256": "cd9163d48baab949710d5d10dddf97322e36f2381c330e7bb5a23f1f86e9b9c9"
+  },
+  "sample/实验8/2024210188 董勤恩.WL": {
+   "size": 417152,
+   "sha256": "627ce698a782bd0e5bf2f2ea093093f7cb4e9676bba71e679e3583a258ef5d6e"
+  },
+  "sample/实验8/2024210188 董勤恩.WP": {
+   "size": 170652,
+   "sha256": "cbb29f9e40c29d919928f7ea48ebe15f5afd0fea45811de7b8c684fde6ec6f2c"
+  },
+  "sample/实验8/2024210188 董勤恩.WT": {
+   "size": 5517,
+   "sha256": "64547d80430380fab2431369eb1893f70856a5d4ca430d9a38db11e747803b82"
+  },
+  "sample/实验8/NONAME0.WL": {
+   "size": 325790,
+   "sha256": "7ec6a098569e7cb9898c088097a5075638c0a9f42722000dd82334e2e2120098"
+  },
+  "sample/实验8/NONAME0.WL~": {
+   "size": 306008,
+   "sha256": "d893c214b88483cae23766125ff699091a1b3397c031ffc4db0c625ff30ffd50"
+  },
+  "sample/实验8/NONAME0.WT": {
+   "size": 3995,
+   "sha256": "9fc715801de9843a9d746d1217dfa0822471a1a9ccbcc6cc4ad858680b805124"
+  },
+  "sample/实验8/NONAME0.WT~": {
+   "size": 4557,
+   "sha256": "6ebf60f2df399d2704b7b72f3d6b27470ed2c4d76027fb0ef925868e2fadddde"
+  },
+  "sample/实验8/NONAME1.WL": {
+   "size": 306008,
+   "sha256": "1d2f1a6da2779c982e3986ab5f174760a3fba02363d15af84bc7b35db11d1326"
+  },
+  "sample/实验8/NONAME1.WT": {
+   "size": 4557,
+   "sha256": "a0bcbd31fc4abf7308deba53ec99232aac673b34cfe90e43b8f48a59c119b0cc"
+  },
+  "sample/实验8/NONAME3.WL": {
+   "size": 470260,
+   "sha256": "c6000885c2b0602a27b4408575764928c0cf24c39e3d358f48898b40eef2bbbe"
+  },
+  "sample/实验8/NONAME3.WT": {
+   "size": 7843,
+   "sha256": "c633965d0e1f665c83a1589e3215fbd43fbc59f31024025cdf0ad5345256f7bb"
+  },
+  "sample/实验8/NONAME4.WT": {
+   "size": 30243,
+   "sha256": "ebac302cd4c0fa78d53aead82921d618414c53cbc65bac96a57aa77f42eb0611"
+  },
+  "sample/实验8/NONAME5.WP": {
+   "size": 313677,
+   "sha256": "54719fc95d4fb416baad591ebc9944798bdd4ebb38fc64f97c72807e14141d1c"
+  },
+  "sample/实验8/TmpGrid.GRD": {
+   "size": 33992,
+   "sha256": "fb421cf2564436acdc4fd586c4a13a22c42c07d876b44f0ca1a17bd6ead24136"
+  },
+  "sample/实验8/先新鲜.GRD": {
+   "size": 34800,
+   "sha256": "5597710b9489490d69b8b726e55eca65d899966971615a23236e3d7b03a0f940"
+  },
+  "sample/实验8/先新鲜221.TIN": {
+   "size": 71118,
+   "sha256": "efdebb7574b1e85766d2c47d9b4f69dc90db66b9ba414b0ba6c25c9d424b9526"
+  },
+  "sample/实验8/咸咸咸.WL": {
+   "size": 12869,
+   "sha256": "45dce446911560572c91dc189edccb54ee0b30fd01ac96f6c0b898475d916d60"
+  },
+  "sample/实验8/咸咸咸.WL~": {
+   "size": 12770,
+   "sha256": "c77d5287d23f9a3e2c3927eb209b5cb80c88d80382fd5286e8fa98c7c14ab56a"
+  },
+  "sample/实验8/咸咸咸322.TIN": {
+   "size": 14606,
+   "sha256": "04a01083af710c0af99fae31d7c06607de4cee139a6bf84da000d65c2b1d1b27"
+  },
+  "sample/实验8/素材/第8讲 空间分析、缓冲区分析、DTM分析.pptx": {
+   "size": 4500055,
+   "sha256": "dc32c5d48312989fa0a8a3da2ccad0100a59d5cdeb61dcfafca1f969eddb4977"
+  },
+  "sample/实验8/素材/7、空间分析/2.WP": {
+   "size": 7699,
+   "sha256": "d053f084acf74affc3537850decff0ee02bcabae4d0477319520a2523b749e4a"
+  },
+  "sample/实验8/素材/7、空间分析/3.WP": {
+   "size": 6895,
+   "sha256": "9e6539779ffd8dd021e83378cbbb81cd648145e0354a46d7bcbeef556d70f98d"
+  },
+  "sample/实验8/素材/7、空间分析/4.WP": {
+   "size": 7699,
+   "sha256": "ae647abe9793174d2829d4fbc3b3b4449076c3817ce89ab69a39859e07d62df2"
+  },
+  "sample/实验8/素材/7、空间分析/CU.WP": {
+   "size": 3193,
+   "sha256": "46ec1a475ec00ce5adf6605c0f844ea81493b5859491f7d0ce79369c9045a082"
+  },
+  "sample/实验8/素材/7、空间分析/FE.WP": {
+   "size": 3863,
+   "sha256": "12c0958a9bfbd0d552b45e13a7e868229b45834a4a141a76fb043f2da5e96515"
+  },
+  "sample/实验8/素材/7、空间分析/NONAME1.WP": {
+   "size": 7699,
+   "sha256": "373d40243e9f537ef861f5ae7c9db7a951bcd4d8b29efce4ca974040b5b878d9"
+  },
+  "sample/实验8/素材/7、空间分析/公路缓冲区分析.WL": {
+   "size": 3552,
+   "sha256": "ac8450acb6a8bcf9cc20e05007988bd02e368ce47de1098778e2401bb7398c58"
+  },
+  "sample/实验8/素材/7、空间分析/线缓冲.WP": {
+   "size": 10918,
+   "sha256": "5bc8eba78f5415698fbe16ff745313372c3281bc8768fb4519b8a4028d176312"
+  },
+  "sample/实验8/素材/8、DTM分析/KU6_3.WL": {
+   "size": 438123,
+   "sha256": "058d510ae9c13c00695ce12e508e79f03212a3da5e7934018fd50a83dedc8e3a"
+  },
+  "sample/实验9/2、接边处理(1).zip": {
+   "size": 746678,
+   "sha256": "86bbb16cdee92bc63806c891d3c37007df83e7d40f79f04c75d08e6043ff1ebe"
+  },
+  "sample/实验9/DbsAutoCreatDb.txt": {
+   "size": 324,
+   "sha256": "fe41f2942b008c2a313b1d7f3929958db14af3bb9628c8cea5d1486cebcbf993"
+  },
+  "sample/实验9/FRAM_5.WL": {
+   "size": 38854,
+   "sha256": "4df42075de696d0731606b70086b289d4ca3c25639bff042105f5467745e987d"
+  },
+  "sample/实验9/FRAM_5.WL~": {
+   "size": 38854,
+   "sha256": "499fde8c77564eb56c38a29bb5a48d1bf503f6cde42c5b1ff128825779a57268"
+  },
+  "sample/实验9/FRAM_5.WP": {
+   "size": 5276,
+   "sha256": "e9e1555d382fa352f9ae4f482d36dc06f1d14fa9df3c3bd9a5ced368816d26ee"
+  },
+  "sample/实验9/FRAM_5.WP~": {
+   "size": 5276,
+   "sha256": "087621be4ab9cb37436d60ea47568e952a90b1a57585021ea80213a3da63d9ec"
+  },
+  "sample/实验9/FRAM_5.WT": {
+   "size": 17611,
+   "sha256": "e0ab9930c2f84520b91ac02fe690bf2fd7979e0dd2114e740f00276a8026f780"
+  },
+  "sample/实验9/FRAM_5.WT~": {
+   "size": 17611,
+   "sha256": "04626dc82c2e04297e1007789bdaa5f8827fe4e4f5e12c41e19f867f0bb64372"
+  },
+  "sample/实验9/KU10.DB@": {
+   "size": 66623,
+   "sha256": "1722c0a2981235ff1613fa7f6e1bf10190472afb5790892c4a259723720dc90d"
+  },
+  "sample/实验9/KU10.DBS": {
+   "size": 66847,
+   "sha256": "6851a181293e3d7518aff5a523092804c2596ee8d184b6c7d67c399fa06312c3"
+  },
+  "sample/实验9/Ku6_1.wl": {
+   "size": 524762,
+   "sha256": "836254bf969f7e5e4b2d56bc5b6fae227fb8145370eccc7f089dbdc3a4b1b0fd"
+  },
+  "sample/实验9/Ku6_2.wl": {
+   "size": 617635,
+   "sha256": "b24ab1be264aa5e1bf5dd390618aeb1d16e7d10e6a87814b48b8a497323503d7"
+  },
+  "sample/实验9/Ku6_3.wl": {
+   "size": 436492,
+   "sha256": "ae3a543f0aeb5bfc22b6f30927eff46734a79704d760cc67b0895e8111c36a0c"
+  },
+  "sample/实验9/NEWLIN.WL": {
+   "size": 43102,
+   "sha256": "12a8a7278067edce05f4484ff6f6d9973552eeea823bc230812809d9ea29336c"
+  },
+  "sample/实验9/NEWLIN.WL~": {
+   "size": 43102,
+   "sha256": "321d90b6e40b069c1b4accdcba32367988a54f6e444fce300787c0ff7d7894d6"
+  },
+  "sample/实验9/河流.WL": {
+   "size": 3659,
+   "sha256": "a4b3f9b96690f94ad5fd8e2ee024e4748505d90cee52e6364f32e2a36fd71d14"
+  },
+  "sample/实验9/河流属性.WB": {
+   "size": 3968,
+   "sha256": "342d0fc735596b2e7bff96f19f6d7792b351299baa257ad9e648f4bd3c6f3e1e"
+  },
+  "sample/实验9/2、接边处理(1)/2、接边处理/KU10.DB@": {
+   "size": 66623,
+   "sha256": "1722c0a2981235ff1613fa7f6e1bf10190472afb5790892c4a259723720dc90d"
+  },
+  "sample/实验9/2、接边处理(1)/2、接边处理/KU10.DBS": {
+   "size": 66847,
+   "sha256": "6851a181293e3d7518aff5a523092804c2596ee8d184b6c7d67c399fa06312c3"
+  },
+  "sample/实验9/2、接边处理(1)/2、接边处理/Ku6_1.wl": {
+   "size": 524762,
+   "sha256": "836254bf969f7e5e4b2d56bc5b6fae227fb8145370eccc7f089dbdc3a4b1b0fd"
+  },
+  "sample/实验9/2、接边处理(1)/2、接边处理/Ku6_2.wl": {
+   "size": 617635,
+   "sha256": "b24ab1be264aa5e1bf5dd390618aeb1d16e7d10e6a87814b48b8a497323503d7"
+  },
+  "sample/实验9/2、接边处理(1)/2、接边处理/Ku6_3.wl": {
+   "size": 436492,
+   "sha256": "ae3a543f0aeb5bfc22b6f30927eff46734a79704d760cc67b0895e8111c36a0c"
+  },
+  "sample/校正演示数据/1.pnt": {
+   "size": 2279,
+   "sha256": "e870e7f56d79c43624006ca0b4409b58cb075b4f58d0a1aace0806a91e1a53dc"
+  },
+  "sample/校正演示数据/地貌.wl": {
+   "size": 1720,
+   "sha256": "480fe95557e0fa3ba0b8fb03b70b77ccc74dc8344ec5a41d2ea91862725fdbb1"
+  },
+  "sample/校正演示数据/居民地.wl": {
+   "size": 1768,
+   "sha256": "023c85d771f6eed205ccd88ee6fd62fdf4bf9fdd47dad2b87c58a2bfe644be3c"
+  },
+  "sample/校正演示数据/居民地.wp": {
+   "size": 2895,
+   "sha256": "f19b0d991f370d4f9e8b5b2bde66faa80ace3b2c7435b726120f4f0c1b1a2e22"
+  },
+  "sample/校正演示数据/居民地.wt": {
+   "size": 1218,
+   "sha256": "7bf5a46abe688d911588c135a73273cd7775939fd12db310ae50ca6747d999ab"
+  },
+  "sample/校正演示数据/方里网.wt": {
+   "size": 5936,
+   "sha256": "30257ab86076bfc0301a08f29b7d26152ecd3753a49ae1d912db3b6d45121349"
+  },
+  "sample/校正演示数据/标准.wl": {
+   "size": 11680,
+   "sha256": "61aeb418f854599e66d8128b2f32c50439468b1390500bb363364caaaa600fbe"
+  },
+  "sample/校正演示数据/校正演示数据.MPJ": {
+   "size": 7177,
+   "sha256": "d925ddf415701b372722f93ab94bf12236c3d0224e16794d6a8fcf6bcc23b8c2"
+  },
+  "sample/校正演示数据/校正演示数据说明.txt": {
+   "size": 28,
+   "sha256": "78a5857d7fdc4a9a13e18b1af809a64f638504b9aafabe3c5ac1d229e45a62b6"
+  },
+  "sample/校正演示数据/水系.wl": {
+   "size": 6096,
+   "sha256": "6a9bd520da7194f673aa3f1d47058e58d5b6272f5903bccca3300cc04b187bb0"
+  },
+  "sample/校正演示数据/水系.wt": {
+   "size": 1040,
+   "sha256": "08e2b6dbfef1d89e30b0e62a9c44ac4340c8186d2713b4ffa3534163eb0a1515"
+  },
+  "sample/校正演示数据/独立地物.wl": {
+   "size": 1498,
+   "sha256": "922f4944479d26504f3beef22a4954045a0d760c9827adaefee11c617e3d6eb1"
+  },
+  "sample/校正演示数据/独立地物.wt": {
+   "size": 1618,
+   "sha256": "2bd1e5843cf337943c00843cfe2e7c716cfdff12285a1833618052a15e703f60"
+  },
+  "sample/校正演示数据/等高线.wl": {
+   "size": 22708,
+   "sha256": "94153009e844d500ff0102a5cffb4fbddfb4fbe9b063990858eed95ffd7136f8"
+  },
+  "sample/校正演示数据/等高线.wt": {
+   "size": 1040,
+   "sha256": "08e2b6dbfef1d89e30b0e62a9c44ac4340c8186d2713b4ffa3534163eb0a1515"
+  },
+  "sample/校正演示数据/综合.wl": {
+   "size": 41178,
+   "sha256": "b6438c657657509d23dfb72fb48c06eed2a5c6b37db5b470e0e4e2695ee7ee2e"
+  },
+  "sample/校正演示数据/综合.wp": {
+   "size": 2895,
+   "sha256": "8dc7b39c67804bd1dd02ff5d3fe8fa1a0ce5463d6fec678274642720210ccad7"
+  },
+  "sample/校正演示数据/综合.wt": {
+   "size": 6897,
+   "sha256": "ee480d593469b548b0ddae2a30ca68ee52a6d21a192c24c75cc11452c40cca27"
+  },
+  "sample/校正演示数据/道路.wl": {
+   "size": 13576,
+   "sha256": "814577c8b9f68909af191c1daa303ba16833cf5064d98b09203fee4f46b616f4"
+  },
+  "sample/校正演示数据/道路.wt": {
+   "size": 1488,
+   "sha256": "195c65113d0570260b917b4890ff5682ad070cff6e62767df54f2afdc575d76b"
+  },
+  "sample/综合作业/0.WL": {
+   "size": 102934,
+   "sha256": "e0454efccc9eafba941e7c0ebfb443785585ff14d49295f4806803ee31a70500"
+  },
+  "sample/综合作业/0.WP": {
+   "size": 43941,
+   "sha256": "32d3ef857b23136f3de66228b545266c6ea6a9808c52a5bd7bb4737ca8af0e10"
+  },
+  "sample/综合作业/1.WT": {
+   "size": 8399,
+   "sha256": "1af285b4ca7f5577619844e8e07124cfbf7eb175326048a025f8525e7da4856b"
+  },
+  "sample/综合作业/1.WT~": {
+   "size": 7674,
+   "sha256": "7329e34b7b2dccb856cf6f94c82bea496a98a1f46611a003f0d100ec1f6ac4aa"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅.zip": {
+   "size": 16285138,
+   "sha256": "6dc4b1758175f8bd5f1212ec03ff560a0925606f2b4ee9589da9fe74a5240b85"
+  },
+  "sample/综合作业/22.jpg": {
+   "size": 1070393,
+   "sha256": "8a5c27505b0863f10aea9cc1c370f600f08af3ed7cd8f0509b6425fffe3b5b12"
+  },
+  "sample/综合作业/22！.msi": {
+   "size": 13584296,
+   "sha256": "8b231401bcffa3099e5bf8156208b97013dd77688746b7a46edb053ff79e93d4"
+  },
+  "sample/综合作业/3.JPG": {
+   "size": 832577,
+   "sha256": "ca73d2fc30008ca71709ec3fb1b0322ca4ab08fbcf5c3a3c4195f078d079b53f"
+  },
+  "sample/综合作业/3.MPJ": {
+   "size": 8777,
+   "sha256": "01fadaf5ca57f77b83222fdb8bad865335ebded10da19f15bb1d8d20dc6af423"
+  },
+  "sample/综合作业/作业一.JPG": {
+   "size": 749934,
+   "sha256": "29d8d44ae0ff7ccd97203855f31a75dc3778b4c78dbbaa2cae737c6581b8c79c"
+  },
+  "sample/综合作业/公路.WL": {
+   "size": 7050,
+   "sha256": "d32db12c6d20892aa91b867ca296495113c7cd54f4a06d98da8635286bdfe830"
+  },
+  "sample/综合作业/公路.WL~": {
+   "size": 7050,
+   "sha256": "3dce01808afe0ff2c6236bba9fdcb6950b4c326bb11c75f767a2db7f53dd299b"
+  },
+  "sample/综合作业/其它.WL": {
+   "size": 10150,
+   "sha256": "0efecf99f9824ba6ee96ffc0b728d015043587d42465e99d0f90bfa210b46bc3"
+  },
+  "sample/综合作业/其它.WL~": {
+   "size": 1762,
+   "sha256": "61d7230eb65ad386677439194191d59d0166093cb3680df9be5e31c25c762a09"
+  },
+  "sample/综合作业/区3.WP~": {
+   "size": 21421,
+   "sha256": "d9c47a3bfafe591cee46c65b4522ce558cb5b91137c44cc86e30090f9847b443"
+  },
+  "sample/综合作业/图例.png": {
+   "size": 660074,
+   "sha256": "e668be0137b28620d6f1545fb940d26813bbd9079177cce08b86195ad162bf08"
+  },
+  "sample/综合作业/图例.WP": {
+   "size": 6035,
+   "sha256": "a3d03ac63d88e74a8e46fcbd0ca6683094693ecafdf1dd265577c37a1c01835e"
+  },
+  "sample/综合作业/图例.WP~": {
+   "size": 4964,
+   "sha256": "a72d591ed67ac2b76530d3f069ca8bf0254fc364a3828a11b8791ad9320c3a4a"
+  },
+  "sample/综合作业/图例.WT": {
+   "size": 2312,
+   "sha256": "52e8872fc7ef2f82ed625d562deb30366ac937e5b45ee6884ab1fedc004b1726"
+  },
+  "sample/综合作业/图例.WT~": {
+   "size": 2165,
+   "sha256": "1ad2688e962c7cbb630f6adb68b1124d8137cb27d02d7abb09ead6a6fb05fb28"
+  },
+  "sample/综合作业/地名.WT": {
+   "size": 2886,
+   "sha256": "1554e9bc49bd821fe12d19e1fe59ad0cb6974341f9620bf0b3887bf53d0ae5c6"
+  },
+  "sample/综合作业/地名.WT~": {
+   "size": 1304,
+   "sha256": "3f2ac59e0ffa1e35b43cddc1eb10d9d390562485b5a8ed05b2d2c090fffc590d"
+  },
+  "sample/综合作业/地层名.WT": {
+   "size": 4469,
+   "sha256": "1a066ff291a7397a338ca1b969c26d466d729b99937c3446edd9a52ae50d1e1e"
+  },
+  "sample/综合作业/地层名.WT~": {
+   "size": 4331,
+   "sha256": "7047eee7240123c9ac976de1b586ffe52808f8dabb8012ec6a16ad60954ee119"
+  },
+  "sample/综合作业/地质界限.WP": {
+   "size": 21421,
+   "sha256": "0daf51e7f0f0333ea3960ac7cf347eaf398d4e8cb9f0d2e9c25ab4d9433d959f"
+  },
+  "sample/综合作业/学生信息.WT": {
+   "size": 2081,
+   "sha256": "38897f99d4ac36c37e0f668bc368e517fc18267d641b695b35c5d644530c941a"
+  },
+  "sample/综合作业/学生信息.WT~": {
+   "size": 2067,
+   "sha256": "7a2704bae1eb2a7f2a6efe0789519517b00c26c1d93299c98d6fb1dff057f859"
+  },
+  "sample/综合作业/工程图例.CLN": {
+   "size": 8437,
+   "sha256": "f7492ee9379548cf79c3c51f2d3c262e560d0822d3ca077bf4e212604dd3a719"
+  },
+  "sample/综合作业/工程图例.CLN~": {
+   "size": 8437,
+   "sha256": "f7492ee9379548cf79c3c51f2d3c262e560d0822d3ca077bf4e212604dd3a719"
+  },
+  "sample/综合作业/报告模板.docx": {
+   "size": 16757,
+   "sha256": "578c9383fad3207f97f3fbb257905b4594fe86c74f17cbe577304c8018ce94f3"
+  },
+  "sample/综合作业/断层.WL": {
+   "size": 3248,
+   "sha256": "04ed2ee3208650cb67b336e7ee91e513292f13699a3afd977f9caa9a452e4304"
+  },
+  "sample/综合作业/断层.WL~": {
+   "size": 2558,
+   "sha256": "6da739de07f016dc4978776c52286ddf3c43efbf873eab48067a0cc067ef3d8f"
+  },
+  "sample/综合作业/早期韧性.WL": {
+   "size": 9526,
+   "sha256": "f2d05c6f0217638eb2601f732d34f68dfb077e386712041df51d4ba32b5d53c1"
+  },
+  "sample/综合作业/早期韧性.WL~": {
+   "size": 1762,
+   "sha256": "9958d6e0cdd1517ffc8240ed1ef233ea5a63c31ebabbad6aedea2edd396a71f6"
+  },
+  "sample/综合作业/晚期韧性.WL": {
+   "size": 8560,
+   "sha256": "6992f360709627fc0e5f92714a1044e639b02c0d458dbc091f69d0dfa4c1f6ac"
+  },
+  "sample/综合作业/晚期韧性.WL~": {
+   "size": 8146,
+   "sha256": "8895c043a7502dd7445ce23ff6fc611d9c399aa4f766655e83203135ea7b880a"
+  },
+  "sample/综合作业/河区.WP": {
+   "size": 7083,
+   "sha256": "13fe39b415f53ef69f065510d9de4358893472121eed7738f29d27f71bfad69d"
+  },
+  "sample/综合作业/河区.WP~": {
+   "size": 7083,
+   "sha256": "202b5b9f9fc5b9054e8968dc6e9d60b5f646c98c02ceeb1ae63c7bcb614e9ff8"
+  },
+  "sample/综合作业/溪水.WL": {
+   "size": 4178,
+   "sha256": "e928df60ed768d566de246e3e0ff473440913eec990b67926c9b486695e0b9ff"
+  },
+  "sample/综合作业/溪水.WL~": {
+   "size": 1762,
+   "sha256": "6d3d13501f57ae56a9b16518ec6eeab5c51f3573ca3ccf9bb9da8c1d92629286"
+  },
+  "sample/综合作业/等高线.WL": {
+   "size": 41694,
+   "sha256": "a87aaf1cfb95431d400c86737448d06c302da6b156cce1ecb14dbd61f1d33265"
+  },
+  "sample/综合作业/等高线.WL~": {
+   "size": 41694,
+   "sha256": "fa2dd11dada730d6be0fe3503ea40bb2855927c2c5596a6ae7d3743bdcb29bb6"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/0.WL": {
+   "size": 102934,
+   "sha256": "e0454efccc9eafba941e7c0ebfb443785585ff14d49295f4806803ee31a70500"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/0.WP": {
+   "size": 43941,
+   "sha256": "32d3ef857b23136f3de66228b545266c6ea6a9808c52a5bd7bb4737ca8af0e10"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/1.WT": {
+   "size": 8399,
+   "sha256": "1af285b4ca7f5577619844e8e07124cfbf7eb175326048a025f8525e7da4856b"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/1.WT~": {
+   "size": 7674,
+   "sha256": "7329e34b7b2dccb856cf6f94c82bea496a98a1f46611a003f0d100ec1f6ac4aa"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/22.jpg": {
+   "size": 1070393,
+   "sha256": "8a5c27505b0863f10aea9cc1c370f600f08af3ed7cd8f0509b6425fffe3b5b12"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/22！.msi": {
+   "size": 13584296,
+   "sha256": "8b231401bcffa3099e5bf8156208b97013dd77688746b7a46edb053ff79e93d4"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/3.JPG": {
+   "size": 894446,
+   "sha256": "1ec0705b66b35304229e18b0f3ed7b8712d1e133d3cc21b32a65472faffed55d"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/3.MPJ": {
+   "size": 8777,
+   "sha256": "0c20ff26053b000142a18db3870ff4069be8a315685f54d2bef814d29ad0314b"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/公路.WL": {
+   "size": 7050,
+   "sha256": "d32db12c6d20892aa91b867ca296495113c7cd54f4a06d98da8635286bdfe830"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/公路.WL~": {
+   "size": 7050,
+   "sha256": "3dce01808afe0ff2c6236bba9fdcb6950b4c326bb11c75f767a2db7f53dd299b"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/其它.WL": {
+   "size": 10150,
+   "sha256": "c1671f6a36b4a2a71aebc895bab6261109f381c5c6e63487fec5b69becf781d6"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/其它.WL~": {
+   "size": 10150,
+   "sha256": "0efecf99f9824ba6ee96ffc0b728d015043587d42465e99d0f90bfa210b46bc3"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/区3.WP~": {
+   "size": 21421,
+   "sha256": "d9c47a3bfafe591cee46c65b4522ce558cb5b91137c44cc86e30090f9847b443"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/图例.png": {
+   "size": 660074,
+   "sha256": "e668be0137b28620d6f1545fb940d26813bbd9079177cce08b86195ad162bf08"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/图例.WP": {
+   "size": 6035,
+   "sha256": "a3d03ac63d88e74a8e46fcbd0ca6683094693ecafdf1dd265577c37a1c01835e"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/图例.WP~": {
+   "size": 4964,
+   "sha256": "a72d591ed67ac2b76530d3f069ca8bf0254fc364a3828a11b8791ad9320c3a4a"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/图例.WT": {
+   "size": 2312,
+   "sha256": "52e8872fc7ef2f82ed625d562deb30366ac937e5b45ee6884ab1fedc004b1726"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/图例.WT~": {
+   "size": 2165,
+   "sha256": "1ad2688e962c7cbb630f6adb68b1124d8137cb27d02d7abb09ead6a6fb05fb28"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/地名.WT": {
+   "size": 2886,
+   "sha256": "1554e9bc49bd821fe12d19e1fe59ad0cb6974341f9620bf0b3887bf53d0ae5c6"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/地名.WT~": {
+   "size": 1304,
+   "sha256": "3f2ac59e0ffa1e35b43cddc1eb10d9d390562485b5a8ed05b2d2c090fffc590d"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/地层名.WT": {
+   "size": 4469,
+   "sha256": "1a066ff291a7397a338ca1b969c26d466d729b99937c3446edd9a52ae50d1e1e"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/地层名.WT~": {
+   "size": 4331,
+   "sha256": "7047eee7240123c9ac976de1b586ffe52808f8dabb8012ec6a16ad60954ee119"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/地质界限.WP": {
+   "size": 21421,
+   "sha256": "0daf51e7f0f0333ea3960ac7cf347eaf398d4e8cb9f0d2e9c25ab4d9433d959f"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/学生信息.WT": {
+   "size": 2081,
+   "sha256": "38897f99d4ac36c37e0f668bc368e517fc18267d641b695b35c5d644530c941a"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/学生信息.WT~": {
+   "size": 2067,
+   "sha256": "7a2704bae1eb2a7f2a6efe0789519517b00c26c1d93299c98d6fb1dff057f859"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/工程图例.CLN": {
+   "size": 8437,
+   "sha256": "f7492ee9379548cf79c3c51f2d3c262e560d0822d3ca077bf4e212604dd3a719"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/工程图例.CLN~": {
+   "size": 8437,
+   "sha256": "f7492ee9379548cf79c3c51f2d3c262e560d0822d3ca077bf4e212604dd3a719"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/断层.WL": {
+   "size": 3248,
+   "sha256": "04ed2ee3208650cb67b336e7ee91e513292f13699a3afd977f9caa9a452e4304"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/断层.WL~": {
+   "size": 2558,
+   "sha256": "6da739de07f016dc4978776c52286ddf3c43efbf873eab48067a0cc067ef3d8f"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/早期韧性.WL": {
+   "size": 9526,
+   "sha256": "f2d05c6f0217638eb2601f732d34f68dfb077e386712041df51d4ba32b5d53c1"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/早期韧性.WL~": {
+   "size": 1762,
+   "sha256": "9958d6e0cdd1517ffc8240ed1ef233ea5a63c31ebabbad6aedea2edd396a71f6"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/晚期韧性.WL": {
+   "size": 8560,
+   "sha256": "6992f360709627fc0e5f92714a1044e639b02c0d458dbc091f69d0dfa4c1f6ac"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/晚期韧性.WL~": {
+   "size": 8146,
+   "sha256": "8895c043a7502dd7445ce23ff6fc611d9c399aa4f766655e83203135ea7b880a"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/河区.WP": {
+   "size": 7083,
+   "sha256": "13fe39b415f53ef69f065510d9de4358893472121eed7738f29d27f71bfad69d"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/河区.WP~": {
+   "size": 7083,
+   "sha256": "202b5b9f9fc5b9054e8968dc6e9d60b5f646c98c02ceeb1ae63c7bcb614e9ff8"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/溪水.WL": {
+   "size": 4178,
+   "sha256": "e928df60ed768d566de246e3e0ff473440913eec990b67926c9b486695e0b9ff"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/溪水.WL~": {
+   "size": 1762,
+   "sha256": "6d3d13501f57ae56a9b16518ec6eeab5c51f3573ca3ccf9bb9da8c1d92629286"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/等高线.WL": {
+   "size": 41694,
+   "sha256": "d55dc60cc98c717436558c2455cca697fc5e234bc8633c7db81ee0ac51dcf5fa"
+  },
+  "sample/综合作业/2024210188 董勤恩 综合实验图22幅/等高线.WL~": {
+   "size": 41694,
+   "sha256": "a87aaf1cfb95431d400c86737448d06c302da6b156cce1ecb14dbd61f1d33265"
+  },
+  "sample/综合作业/otherr/0.WT": {
+   "size": 7469,
+   "sha256": "2bf03f935df1313ec92b151e72fd5a54e46ceeff9507779850916541f7e06fb2"
+  },
+  "sample/综合作业/otherr/22.msi": {
+   "size": 3480804,
+   "sha256": "754f6ef3e94290eaba4fd77a8202dc0ad3bb7ab2a14c099907b5422b4411862c"
+  },
+  "sample/综合作业/otherr/作业一.MPJ": {
+   "size": 7177,
+   "sha256": "32a51197adc0872f4311c9790a166a7093b18abf53e8e12e6089fbffc65813ee"
+  },
+  "sample/综合作业/otherr/作业一.NV1": {
+   "size": 364178,
+   "sha256": "35ed43a601403a743f931157a040fce41e999b8b5d65dc1de28e062147b994b7"
+  },
+  "sample/综合作业/otherr/作业一.NV2": {
+   "size": 154562,
+   "sha256": "8b65ff2005039aa875e81d2b088e645b458760115bbce7341e10711edaeee89f"
+  },
+  "sample/综合作业/otherr/作业一.NV3": {
+   "size": 244424,
+   "sha256": "53033719564d2e4a624321f086375da93f9de15c1629547f3cbcbda81ab47979"
+  },
+  "sample/综合作业/otherr/作业一.NV4": {
+   "size": 483870,
+   "sha256": "00da175117f902abeae5537e7c73d9eede25f38cd7e1db6ba7105143a88d45f0"
+  },
+  "sample/综合作业/otherr/地质区2.WP": {
+   "size": 19451,
+   "sha256": "73be600ff26e608458da12fae5bfd9eac5194cecca3df658c992592dc15da217"
+  },
+  "sample/综合作业/otherr/地质区2.WP~": {
+   "size": 17362,
+   "sha256": "a815415670a2e5fdf333c80518267216f6e740e010e5624cbc55da5314b422a9"
+  },
+  "sample/综合作业/otherr/地质界线.WL": {
+   "size": 18560,
+   "sha256": "fbb6a8c534b464d23b4966200db44e3db297f512ed7ee64e2f2da8ce81cdd5d6"
+  },
+  "sample/综合作业/otherr/地质界线.WL~": {
+   "size": 16836,
+   "sha256": "5126de795077bf1e6d68e5c8b0c2a341a59cb79b8ad34d29cc8002705e779a6a"
+  },
+  "sample/综合作业/otherr/地质界线（区）.WP": {
+   "size": 18480,
+   "sha256": "a92d02158aa1a7a778b02641d78cf39e2081a88254018d69c66b3ca8d67d2851"
+  },
+  "sample/综合作业/otherr/地质界线（区）.WP~": {
+   "size": 18480,
+   "sha256": "fe14b916f8e5b08dc06858082354ea2ca900cc9639f0e43feeafaf8f8478f017"
+  },
+  "sample/综合作业/otherr/河.WL": {
+   "size": 5996,
+   "sha256": "72c6dfc36ab6bc58ce5a84f05eb5e28b0aea242eca05e341f658b268d78b220f"
+  },
+  "sample/综合作业/otherr/河.WL~": {
+   "size": 1762,
+   "sha256": "b5a54772a82440fade310a16eb0fb6d3770a4d89cbb14ecf1a1a0b2331c47ba0"
+  },
+  "sample/综合作业/otherr/等高线（区）.WP": {
+   "size": 45681,
+   "sha256": "17f7b89db615f1d456244df1b3da869826dad58c9bd58fec21fa0999e04dfd93"
+  },
+  "sample/综合作业/otherr/等高线（区）.WP~": {
+   "size": 41994,
+   "sha256": "b16b3fda8f58ddca38d9cd05076aab1d0ec952a5b1f5bcb43907cda5033a1d37"
+  },
+  "sample/综合作业/综合作业/01.jpg": {
+   "size": 1088281,
+   "sha256": "2809d8929cc45903b980985b4581a099577aeb1672144aea8782edcc2c4494dd"
+  },
+  "sample/综合作业/综合作业/02.jpg": {
+   "size": 990647,
+   "sha256": "46dacfdc21999be1dbe4fc4412424285e3658def055389ac850375001e9ac5e7"
+  },
+  "sample/综合作业/综合作业/03.jpg": {
+   "size": 997878,
+   "sha256": "04edf336bf52e37fb8798897cf951010996416313c5de3e4f57dbc15492d3ccc"
+  },
+  "sample/综合作业/综合作业/04.jpg": {
+   "size": 993563,
+   "sha256": "247fb74c4a0754b3b9b9569afbdb4874d3068886220500e7640c71d3a93f4006"
+  },
+  "sample/综合作业/综合作业/05.jpg": {
+   "size": 1059298,
+   "sha256": "61bb75d701695188fa7ad07d102fc1677966810605009b4c7177ea0623ec9919"
+  },
+  "sample/综合作业/综合作业/06.jpg": {
+   "size": 1076098,
+   "sha256": "d4f3897d9e2fbf19d9560cc0cf7d54f93d2efa0374328fe7e119cef3e1548aaa"
+  },
+  "sample/综合作业/综合作业/07.jpg": {
+   "size": 1000967,
+   "sha256": "c72b9f2cdee83b2db8bdf2ffbcbdb661eed093cd5dcd48c5e108359f4868de68"
+  },
+  "sample/综合作业/综合作业/08.jpg": {
+   "size": 1041019,
+   "sha256": "f8f1b8bf53ebea457a00fd171f288fc93774ce47cffb7e5d423de4982d205095"
+  },
+  "sample/综合作业/综合作业/09.jpg": {
+   "size": 1076614,
+   "sha256": "2db47f7bf915af052e64fc86ab99b162ac800f07898ad71a4577258737f2605e"
+  },
+  "sample/综合作业/综合作业/12.jpg": {
+   "size": 870507,
+   "sha256": "58421ebd877cb475f04d223e8ab1f29eb5b6b773eda27537b582bee4ad2c26b9"
+  },
+  "sample/综合作业/综合作业/13.jpg": {
+   "size": 909460,
+   "sha256": "5f24ad0b88359e9043744cc4085ab47c67c46c5762e4fc7eb87327be37ff86ff"
+  },
+  "sample/综合作业/综合作业/14.jpg": {
+   "size": 992135,
+   "sha256": "5e39c900e4f6dc1eedce220d7b6d2f325ab2bea615cc51713f3c7289187e787a"
+  },
+  "sample/综合作业/综合作业/15.jpg": {
+   "size": 1106600,
+   "sha256": "a1987a6df7b32f845e30d57b1168a02615d46301c4af55558c6f395c845dd0bb"
+  },
+  "sample/综合作业/综合作业/16.jpg": {
+   "size": 1022392,
+   "sha256": "d4ea2a6de4a06ff86d3d1982df62301db7716adfbbf0d09345ccb9fba8d273b5"
+  },
+  "sample/综合作业/综合作业/17.jpg": {
+   "size": 1024239,
+   "sha256": "f15105fcfa9970ba7fda14e358dc67babab1022897e66a35f62d210dfd1b1179"
+  },
+  "sample/综合作业/综合作业/18.jpg": {
+   "size": 931544,
+   "sha256": "dd977943a419c2bb0c3174218f3a3472193272856074c7949dd8ea5d80cf9d8d"
+  },
+  "sample/综合作业/综合作业/20.jpg": {
+   "size": 824986,
+   "sha256": "902f7921fa264593b71ce0affcce123508072316c3a1158c90f3e21faf89aaea"
+  },
+  "sample/综合作业/综合作业/21.jpg": {
+   "size": 930895,
+   "sha256": "620be3f60c342cf85ee58ad168a943cc2c4f71c1142222be502a0b0bd23add76"
+  },
+  "sample/综合作业/综合作业/23.jpg": {
+   "size": 1112914,
+   "sha256": "1bf80db9360d858c36768a52af3a4005aef536bef57a7ca8864b6e063bed790f"
+  },
+  "sample/综合作业/综合作业/24.jpg": {
+   "size": 1118645,
+   "sha256": "43a8135133610ff7d67f17c9dd16f06574b56b8e1ad311b0c4a50ecccadf7ab6"
+  },
+  "sample/综合作业/综合作业/25.jpg": {
+   "size": 1061202,
+   "sha256": "f58e5c5e4cf36bd7cc5126e3462d1e0e76912227866b5eddf965cd8f55da5e6f"
+  },
+  "sample/综合作业/综合作业/26.jpg": {
+   "size": 921097,
+   "sha256": "1a113ee748d7ad8dfad23f527aeedf75404e6faf1f4ed5db3e2b9e2a1b2404b2"
+  },
+  "sample/综合作业/综合作业/27.jpg": {
+   "size": 977965,
+   "sha256": "4704ef7b080798fa7bc43c6511e9c5f97fdf4834668199b5e35c84423226d20f"
+  },
+  "sample/综合作业/综合作业/28.jpg": {
+   "size": 1004431,
+   "sha256": "945d9b1965a70fd78c424d45643d7c3354c5e6d9533fa29a0c0ea35edd3c0fc1"
+  },
+  "sample/综合作业/综合作业/29.jpg": {
+   "size": 1034069,
+   "sha256": "a53bc7e5d7fde970dfda3545422640261f94036e9032111197667ac0d3b47531"
+  },
+  "sample/综合作业/综合作业/30.jpg": {
+   "size": 998411,
+   "sha256": "7b0a640d6ddd129357a56bc22e6c17b47f982afb5e8a4ebe5f87b0db2fc6b3f3"
+  },
+  "sample/综合作业/综合作业/31.jpg": {
+   "size": 972064,
+   "sha256": "29c9038ad9dea771efb146057d7d9297a9e265e99eaa7b85d2f41fbdcd9c9a35"
+  },
+  "sample/综合作业/综合作业/32.jpg": {
+   "size": 1066055,
+   "sha256": "6d2176907b269dec220e0b395db782a30f67a298722a4a4c861986b88f9af118"
+  },
+  "sample/综合作业/综合作业/33.jpg": {
+   "size": 1104342,
+   "sha256": "be946b8408c6ce16dcceaa73bfc3990e1b768b42e32caccfa4a56022fbd1a7bd"
+  },
+  "sample/综合作业/综合作业/34.jpg": {
+   "size": 1053537,
+   "sha256": "47e8862112159e46e4cd09945e8860f68d4bc99804c9d853b819e5d723544c5e"
+  },
+  "sample/综合作业/综合作业/35.jpg": {
+   "size": 990896,
+   "sha256": "ba5b4344ca9abf968873066db5fbf490930e4b3adfb0eea67852cee94dc4d1db"
+  },
+  "sample/误差校正/2024210188 董勤恩 误差校正.WL": {
+   "size": 62222,
+   "sha256": "658ba7625e1b256499ea6e19fa7b3def4d910debbe0050a9dee4adda031cc6a8"
+  },
+  "sample/误差校正/中国地图.jpg": {
+   "size": 1607272,
+   "sha256": "b8b51cc3336198199e9de92047614b98deac4d84c9922789cc1c36c9acbe62a1"
+  },
+  "sample/误差校正/中国地图（校正）.msi": {
+   "size": 17963033,
+   "sha256": "6ab88cb2e86f1c86392e1c6a08aab4985d826d9d54e708c8a8c83de1eb971413"
+  },
+  "sample/误差校正/中国行政区（待校正）.WL": {
+   "size": 62222,
+   "sha256": "05eee92b0fe44749a18156cce19b999aebc76218a2b86d7bfaa0248e69c5ef80"
+  },
+  "sample/误差校正/中国行政区（待校正）.WL~": {
+   "size": 62222,
+   "sha256": "28999c2e7fb97324bedf993d8539a261455c6d0797b177c1da00ba303f721db4"
+  },
+  "sample/误差校正/中国（图框）.WL": {
+   "size": 9021836,
+   "sha256": "1782959395d9e483d54d256d6730688670504e91fbf8fe1c5ce7f7ca1a939eef"
+  },
+  "sample/误差校正/中国（图框）.WP": {
+   "size": 2424741,
+   "sha256": "f7e3f9fa69385e0e92ab20d7ec1dfc2b41c585dd53ca820be29fc314320378c7"
+  },
+  "sample/误差校正/中国（图框）.WT": {
+   "size": 9635,
+   "sha256": "0269dbc221492e5eabeed98a88b9bf0574de71366dc6757080cfd1073c2c84cb"
+  },
+  "sample/误差校正/实际.WT": {
+   "size": 3095,
+   "sha256": "19c2221f4973800180679d441fb3fd464948b0a5797b0c37e80fff1c1eb27f5b"
+  },
+  "sample/误差校正/实际.WT~": {
+   "size": 1304,
+   "sha256": "3b9309ae84f8e79eefe2e81698eb8d3e38a87cea3fea7366604cd9ad358ccb86"
+  },
+  "sample/误差校正/实际1.WT": {
+   "size": 1880,
+   "sha256": "e8b1a03d858fca14365f77e31e9749471b1c4c17f66bcdbb0e58c24ede506848"
+  },
+  "sample/误差校正/实际1.WT~": {
+   "size": 1304,
+   "sha256": "e5ecae006476b5f8ac3b41168285a25df04d62a0e47f07881dba56cfc932dacf"
+  },
+  "sample/误差校正/实际3.WT": {
+   "size": 1880,
+   "sha256": "f7d178ee405a32aae54e063f2d218cfa99b0766990700f1cd426884c834617eb"
+  },
+  "sample/误差校正/实际3.WT~": {
+   "size": 1304,
+   "sha256": "dd0c3a122da0af6776a7f41f5392d540c46a50a4e6d78c2cc7a76b1cf4709af5"
+  },
+  "sample/误差校正/理论.WT": {
+   "size": 2420,
+   "sha256": "7586567f1249d732f47c0b6c463b0a3c98a0418fbbbdd29504d612de4bb711ab"
+  },
+  "sample/误差校正/理论.WT~": {
+   "size": 1304,
+   "sha256": "442ad803d2045c7a1bc7e265453026e1cf42b275ac8fb5b6cf469d3256562600"
+  },
+  "sample/误差校正/理论1.WT": {
+   "size": 2015,
+   "sha256": "7ac82b5b60285d29fb7aadd13bfef10fcf7ec75afb10bdeed882cf2ced6b2ef6"
+  },
+  "sample/误差校正/理论1.WT~": {
+   "size": 1880,
+   "sha256": "fc8ef6ecb9bae736979761229edc0414ad3198428dda4057ad6c441ad05b1e7c"
+  },
+  "sample/误差校正/理论3.WT": {
+   "size": 2015,
+   "sha256": "bb46e36cdc54f218fb9f8e2afa3e2c49edb125e4797a775ab0f71044c955e39e"
+  },
+  "sample/误差校正/理论3.WT~": {
+   "size": 1880,
+   "sha256": "4b6ecd0614d16d8db05acd166f5fd6436eda50e5ae284428e733286a4512af03"
+  },
+  "sample/误差校正/误差校正.pptx": {
+   "size": 3120328,
+   "sha256": "16a898e4357e40b038dd8e579c62b38afeefea944d0c022e18e7233a0c2a4473"
+  },
+  "Slib/aihead.eps": {
+   "size": 66006,
+   "sha256": "ce90ea7b9ced027faa5ee56e267012c0167212976acc08954abac1ff20ade326"
+  },
+  "Slib/Aihead.ps": {
+   "size": 26839,
+   "sha256": "3be6501dce7fc1b39d5d6c96034e5f87ac3d336e8a287668cbd7240e6bc445e1"
+  },
+  "Slib/arc_map.lin": {
+   "size": 54,
+   "sha256": "f1c187078ea00a528c57b5e52d794321825438d7c57280ae097e707515937738"
+  },
+  "Slib/arc_map.lin_cass": {
+   "size": 2256,
+   "sha256": "f543014e282a59fa38326a77370fcc9c48255ce91365a0582dbf53abe6e6396d"
+  },
+  "Slib/arc_map.pnt": {
+   "size": 54,
+   "sha256": "f1c187078ea00a528c57b5e52d794321825438d7c57280ae097e707515937738"
+  },
+  "Slib/arc_map.pnt_cass": {
+   "size": 4112,
+   "sha256": "187ed4f57128c571136f150d7a5422f2c27a43c0c80a8b5159ac3f532a3c0086"
+  },
+  "Slib/arc_map.reg": {
+   "size": 54,
+   "sha256": "f1c187078ea00a528c57b5e52d794321825438d7c57280ae097e707515937738"
+  },
+  "Slib/Cad_map.clr": {
+   "size": 113,
+   "sha256": "35fc6255b6b674a619fbf8446f5e5859d4191b309aead441f6ee250f5e2e27c2"
+  },
+  "Slib/cad_map.tab": {
+   "size": 84,
+   "sha256": "c0d9bc30c4c95e9da72ee3ea105ebee7aa71c68a3bef9b68e5cabac861b0b54d"
+  },
+  "Slib/cad_map.tab_cass": {
+   "size": 209,
+   "sha256": "b3f76f6009494c4958a469b83c41a25019722eaa45d82d2c404a2a5a780f6c32"
+  },
+  "Slib/Colorlib.lib": {
+   "size": 3500,
+   "sha256": "ee7d841116835b2b01236c178a8d657d5e31733d2782c3673415451ee3eee6d4"
+  },
+  "Slib/Fillgrph.lib": {
+   "size": 101462,
+   "sha256": "d0a80cf4aa67f88bf104c0a5e80b982b31395a17b34d238e6d4da9eba01a6128"
+  },
+  "Slib/Geomap.dic": {
+   "size": 5888,
+   "sha256": "9cb7b766f8f21c52078cb3f11e7db251304784a561ee054e28f4a04ee328958b"
+  },
+  "Slib/GisTInfo.mtg": {
+   "size": 1518,
+   "sha256": "0404346af44dcbe5902b838b0958af3851ae9e2c5f52ff55b8d9fe8f97a1b0be"
+  },
+  "Slib/LINESTY.lib": {
+   "size": 27832,
+   "sha256": "0382f15c2b1226efc072d890d89b50389b530964fa99e2e0ddcb0dbfd431e9fc"
+  },
+  "Slib/Pcolor.lib": {
+   "size": 50620,
+   "sha256": "0070e4c0ac7a53619e27caa5a20c8306f9096d7579356c271cc270d4d987684a"
+  },
+  "Slib/Subgraph.lib": {
+   "size": 1092982,
+   "sha256": "ec6c52966531ab41ae13218222133a7d573e23dd559a6a39a7ae2926b6108368"
+  },
+  "Slib5000/Aihead.eps": {
+   "size": 66006,
+   "sha256": "ce90ea7b9ced027faa5ee56e267012c0167212976acc08954abac1ff20ade326"
+  },
+  "Slib5000/Aihead.ps": {
+   "size": 26839,
+   "sha256": "3be6501dce7fc1b39d5d6c96034e5f87ac3d336e8a287668cbd7240e6bc445e1"
+  },
+  "Slib5000/Cln10000.cln": {
+   "size": 262442,
+   "sha256": "aed5f026f2b64a97c5611d73f5461370f9e66086cf1522acf51677be5038c0ce"
+  },
+  "Slib5000/Cmyklut.xqw": {
+   "size": 1600010,
+   "sha256": "d8a2dce5a37bb94dd7651286d77f0e7ff9c90645eee42b1a8db36b58d0a0bfe5"
+  },
+  "Slib5000/Colorlib.lib": {
+   "size": 3500,
+   "sha256": "ee7d841116835b2b01236c178a8d657d5e31733d2782c3673415451ee3eee6d4"
+  },
+  "Slib5000/Fillgrph.lib": {
+   "size": 122042,
+   "sha256": "14acdc853b62df3b45ed78579c52089982014001b345ff67e2c38d1429ebd8a5"
+  },
+  "Slib5000/Geomap.dic": {
+   "size": 5888,
+   "sha256": "f3b99b5f8dc3abef57ec9a34f6323ddca8865c452b9c345215d11bbdc8051e66"
+  },
+  "Slib5000/GisTInfo.mtg": {
+   "size": 1518,
+   "sha256": "0404346af44dcbe5902b838b0958af3851ae9e2c5f52ff55b8d9fe8f97a1b0be"
+  },
+  "Slib5000/Lablut.xqw": {
+   "size": 1406090,
+   "sha256": "048dfcaba3698458b987b86ae0f5d28ddcec5f85ac52c7807786370fa11dcaab"
+  },
+  "Slib5000/Linesty.LIB": {
+   "size": 66340,
+   "sha256": "4f40a0e56507d5e45ca3a79e07a096f6954e0639efbc7b4ef7dd36ac5479a260"
+  },
+  "Slib5000/Pcolor.lib": {
+   "size": 32124,
+   "sha256": "931a64893abcc076d98b4a45610de333992295e50c72ef4cf66b555a5eadf60d"
+  },
+  "Slib5000/Pltclib.lib": {
+   "size": 230420,
+   "sha256": "d07a6fd9521719ec6f5c6d47b0af78863f745328afc454791ae46398cc6b37b2"
+  },
+  "Slib5000/Rgblut.xqw": {
+   "size": 1406090,
+   "sha256": "3f3b20e63fdccc25c146cc23e799aebbee771a8ef2aa0a9044a941da573965a1"
+  },
+  "Slib5000/Subgraph.LIB": {
+   "size": 166136,
+   "sha256": "98ff65446b4a171b23bc8bb068b3ff6cf41a363ed1667680fbefbce895a4fbb1"
+  },
+  "Slib5000/Suvcode.cfg": {
+   "size": 147455,
+   "sha256": "627762c5dc498372351ca6c4eb08a2aad18d71f4c5872260568d408abc3d6f05"
+  },
+  "Slib5000/Suvlayer.cfg": {
+   "size": 3875,
+   "sha256": "8b6f6133c20c7e730c165b15482760bd1dab85bb7322c2fe4de4acdda3985e89"
+  },
+  "SuvSlib/Aihead.eps": {
+   "size": 66006,
+   "sha256": "ce90ea7b9ced027faa5ee56e267012c0167212976acc08954abac1ff20ade326"
+  },
+  "SuvSlib/cad_map.clr": {
+   "size": 8343,
+   "sha256": "3528402c6fe1b5ac4d607e6e962c46971b59ae6f6bc71ac6fde32a648e875087"
+  },
+  "SuvSlib/Colorlib.lib": {
+   "size": 3500,
+   "sha256": "ee7d841116835b2b01236c178a8d657d5e31733d2782c3673415451ee3eee6d4"
+  },
+  "SuvSlib/Fillgrph.lib": {
+   "size": 37802,
+   "sha256": "5d9b074b098f3e4b651567d07d362610c256aac2093e6437d8ab2ddf18aa6fba"
+  },
+  "SuvSlib/Geomap.dic": {
+   "size": 5888,
+   "sha256": "4e3cfbc43046086f2b5796688821001e68055104fede709cb4a67d911585af7b"
+  },
+  "SuvSlib/GisTInfo.mtg": {
+   "size": 1518,
+   "sha256": "0404346af44dcbe5902b838b0958af3851ae9e2c5f52ff55b8d9fe8f97a1b0be"
+  },
+  "SuvSlib/Linesty.lib": {
+   "size": 48286,
+   "sha256": "02dc255b742471d6b5d62cca01bc98b8f75d8c6a2b644b3f05cfe0449f4c2e85"
+  },
+  "SuvSlib/Pcolor.lib": {
+   "size": 31420,
+   "sha256": "41cc1ba0b138229d0d6b54127ee21f0e0ec1dd31a4e0448dc69cbb603ec40139"
+  },
+  "SuvSlib/Pltclib.lib": {
+   "size": 230420,
+   "sha256": "d07a6fd9521719ec6f5c6d47b0af78863f745328afc454791ae46398cc6b37b2"
+  },
+  "SuvSlib/Subgraph.lib": {
+   "size": 223786,
+   "sha256": "1afb51e8b2ac5d4ba6462b7a46428c77ca778a15cb94534f9f7798d60eaf6e67"
+  },
+  "SuvSlib/Suvcode.cfg": {
+   "size": 371208,
+   "sha256": "6629b5c2eb7df66b5a809a5adf04f7bea747a6c3127705a3d19283e0fb2bc164"
+  },
+  "SuvSlib/suvcodeCE.CFG": {
+   "size": 184376,
+   "sha256": "f085db270a255043ffc4499b7eff45914d0844b8e1b925d38d4c9db4e0bda6c7"
+  },
+  "SuvSlib/Suvlayer.cfg": {
+   "size": 2999,
+   "sha256": "52effa747861b0aa3009c095c6d849b4eec910799b7c86808cef38f8d37fdeff"
+  },
+  "SuvSlib/WeltopToMapgis.cod": {
+   "size": 20254,
+   "sha256": "08cad4007d59d5c05626104378ce0f2b32a9e06f3af5a2322b6cfaf90ea2a5ac"
+  },
+  "SuvSlib/zdmap.mpj": {
+   "size": 2377,
+   "sha256": "fbd5d4c279b912a35471fa55279c7da43cd085245d30d10e50362cf64e9b1b5f"
+  },
+  "SuvSlib/Zdmap.wl": {
+   "size": 5329,
+   "sha256": "51d6d73c2458e522d92b9feea87fc4ef0271092b9997b44580c256044687e683"
+  },
+  "SuvSlib/Zdmap.wt": {
+   "size": 3455,
+   "sha256": "d51d0f10f39210234423e3f3015862ec6cf42aff2d8c593960cb240331cbbbaa"
+  },
+  "temp/undo148205921.edt": {
+   "size": 36,
+   "sha256": "b3ef17ad72c99d117d79e89a50a7eb152ea9958d7c4bd2524d30b5948e3d72d6"
+  },
+  "temp/undo148303656.edt": {
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temp/undo148303671.edt": {
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temp/undo86197265.edt": {
+   "size": 108,
+   "sha256": "69723bd174a9c011621291eac48e471d401bb1fad44268e06e64d2294d57dd66"
+  },
+  "temp/undo87061046.edt": {
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temp/undo87061062.edt": {
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temp/~DBS566ea641.0": {
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temp/~DBS566ea641.1": {
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temp/~DBS566ea641.2": {
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temp/~DBS566ea641.3": {
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temp/~DBS566ea641.4": {
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ },
+ "hashes_b": {
+  "DogServer67.exe": {
+   "size": 45056,
+   "sha256": "3fed2f9c3ccffcde3ec5912312036586eed3e851642ac7c46dd448be586d68da"
+  },
+  "INSTALL.LOG": {
+   "size": 61949,
+   "sha256": "1de3968c980a01e71ac78419954413175553119fa895c1ddd9107f980d64f45a"
+  },
+  "UNWISE.EXE": {
+   "size": 164872,
+   "sha256": "7aaca1cf6ee739d1e7a63129ae9eeed89932b05a3b930c95ca7f2f7157586381"
+  },
+  "CLIB/Mapfhh.vct": {
+   "size": 118620,
+   "sha256": "bca8f9d31df64bf5160c0942b04fee428ed5b5a0109261b862c25d73a163454e"
+  },
+  "CLIB/Mapfsh.vct": {
+   "size": 1865830,
+   "sha256": "772cc24a747bdbf422f7d1761317c6120d37895b491fcc94f086874a51b07c62"
+  },
+  "CLIB/Maphth.vct": {
+   "size": 1915153,
+   "sha256": "0c2a76d64327feabde9251eec63742a009901ba5ffa6da423fd409eccc828d72"
+  },
+  "CLIB/Mapkth.vct": {
+   "size": 2447665,
+   "sha256": "f6fdcb0f4390669b4085f273e3c0bf59815fa99b7d208a88a64e6f37b5c2078b"
+  },
+  "CLIB/Mapssh.vct": {
+   "size": 2297676,
+   "sha256": "d9a68ef7a088c8897e8c3d6b434f9558f80ff5f98479cb7d1a94dd755924c5be"
+  },
+  "CLIB/Pltclib.lib": {
+   "size": 230326,
+   "sha256": "2e031b06e6270629d1abf313bc993b75841b1e789bab0ab57dabec9a06b520cb"
+  },
+  "program/3DMathProc.dll": {
+   "size": 77824,
+   "sha256": "6a7ee49db4219043d17aee8b607e0c50146e7158568d3c043f02387b6c10432c"
+  },
+  "program/addcoding.dll": {
+   "size": 262144,
+   "sha256": "3b4696bd6ed27e202a4b92502634a6ecbf64d526e0d2c184c1f832f5a4912889"
+  },
+  "program/Allone.hlp": {
+   "size": 52645,
+   "sha256": "44f8f63a7f24f52d93a603628208e824889fbee3adda135a70ade12e2e10e0fc"
+  },
+  "program/ANN.dll": {
+   "size": 114688,
+   "sha256": "4a91aa4d1ead37968e0f4a960d2e457ef2abfc5566af90ec4f731aa0f92e4201"
+  },
+  "program/Atl.dll": {
+   "size": 73785,
+   "sha256": "e911ff1063d16348f353ee9001fbd43e04a3c8514028d964967d32dd87d83cca"
+  },
+  "program/ATT.exe": {
+   "size": 974848,
+   "sha256": "fe14d99fa960a886be7a3186e8948edcd5ab357cc6340675a6cbfd13c1ff4f59"
+  },
+  "program/AttCom.dll": {
+   "size": 110592,
+   "sha256": "28238214d883764c4958b23a6553cf47a51b8891db0b27ae790a326346e04629"
+  },
+  "program/AttStruEdit.ocx": {
+   "size": 126976,
+   "sha256": "c42e9beaf8e124df77860d70133068b11f3fce618c392ce75d92b3fd6973159b"
+  },
+  "program/Att_Sta.dll": {
+   "size": 184320,
+   "sha256": "84b9f299568c023660f8e77328b9b46d1ead109c0aed22d89d8e5a8f3b7cf1c0"
+  },
+  "program/bas60.dll": {
+   "size": 888832,
+   "sha256": "680029d3ed7a04338a6799f1e16cab30d6e421d13e3d8c66bbeccb057a50ee24"
+  },
+  "program/BaseExt.dll": {
+   "size": 225280,
+   "sha256": "e2392f42612b5d78bbaeda9ee408cbe65d016848e394bf0b590da2925f1bbcc9"
+  },
+  "program/basfile.dll": {
+   "size": 32768,
+   "sha256": "e3f84da0c5e4a4bbac3bb38b3c04eeb1532fc6f574c37afffe348c88c8428742"
+  },
+  "program/basroot.dll": {
+   "size": 94208,
+   "sha256": "d1109d09d3708911a68a490fc86d64e8fbf30b3f53a7ffce8de2241ec5cc36ba"
+  },
+  "program/bk1.jpg": {
+   "size": 62216,
+   "sha256": "416bc8140fde435677bf1f882f32f293070aed4fa9249c734fce88a41e9db7f6"
+  },
+  "program/bk2.jpg": {
+   "size": 54198,
+   "sha256": "4d9ba8c48851512e153cfad9b455ba78968ae44f15ac55e4bf388d27135e4a4b"
+  },
+  "program/bk3.jpg": {
+   "size": 67771,
+   "sha256": "11a0c6e33ab6fda8deab2e7ad8b21f434ef6c4f399f6b84898838cd1f46e393b"
+  },
+  "program/bk4.jpg": {
+   "size": 88712,
+   "sha256": "76a3ad78f344fc571d155421b69dee49b7d07e4bf453ad31a459b2dc31cfec38"
+  },
+  "program/C3DView.dll": {
+   "size": 249856,
+   "sha256": "2e5cb1425d23d9517317458cc2fd66e1572f07fe4ab8b54f102696f156f4eca4"
+  },
+  "program/CASSCode.txt": {
+   "size": 8574,
+   "sha256": "2f0c51ea10e3b7d31cbcb2b5b0d6fcd51a6feb8880ebd2099b222e6f276811ea"
+  },
+  "program/CatchLinPnt.dll": {
+   "size": 430135,
+   "sha256": "de6622607707b8e425902d63e4edfb6d544f9c6b0b74470920db74220d6e496b"
+  },
+  "program/cbdll.dll": {
+   "size": 36864,
+   "sha256": "f536f49cd85a9a8668fb728b5aa8cfb4d9513a7d0bddc50c0e50834cd35f804d"
+  },
+  "program/CD3DDraw.dll": {
+   "size": 397312,
+   "sha256": "d671a173f812ce149deb8115ee52a08577728a23d25bd07f093261e4d0c59250"
+  },
+  "program/changenv.exe": {
+   "size": 40960,
+   "sha256": "40d8fd9cd4a746265e7e7ee43446582912368e0b10a3a40c791d5d1af3d87a00"
+  },
+  "program/CISBToMapgis.cod": {
+   "size": 1633,
+   "sha256": "ca87e4c77ae252c8fba3be656246acba4cb42cff42c6dd4f207b3a3ab12e2661"
+  },
+  "program/CMsiDB.dll": {
+   "size": 53248,
+   "sha256": "e3696fdd50b37ab853f4c6701df1c46468e13e09230adadc82d2096e22d98235"
+  },
+  "program/COglDraw.dll": {
+   "size": 122880,
+   "sha256": "74ae1996c7852c079ecb18c7884de1c0835e5c45551de0cfe8eabd6d61b88403"
+  },
+  "program/Comdlg32.ocx": {
+   "size": 140096,
+   "sha256": "f9ecca1f6718f7ab711e3f675dce438930079ca8649f101fb41a93d85977149d"
+  },
+  "program/CommonClass.dll": {
+   "size": 28672,
+   "sha256": "e7101a4acaeb3e228ad04c8df741ce4e97a5814ae431e4fafe6f84bb20e04d6e"
+  },
+  "program/ConvertEXF.dll": {
+   "size": 65536,
+   "sha256": "721334e27b5d36214bfd6074e75ddfa44ec543486bc88a27a3e7743ba2f2cecf"
+  },
+  "program/corcvt60.dll": {
+   "size": 106496,
+   "sha256": "d8c84419a947f918dcc43456bab39dc96267fd3474e170eef9668e9fd9c2829a"
+  },
+  "program/CReadToMapgis.cod": {
+   "size": 18440,
+   "sha256": "a70b98e4641e24d544877aa1935957e15437e8b36380f0497c8c38c4e9c4aabe"
+  },
+  "program/CReadToMapgis.lay": {
+   "size": 300,
+   "sha256": "e52b60c72dacdaa4f407489baf2e980100b80d5a3d474a621eee8d8cd0791e95"
+  },
+  "program/CreateMSD.exe": {
+   "size": 24576,
+   "sha256": "d9919d72b31a4156466820ed94a154b1ea6f448d35bd9dd809f553c18b81cb18"
+  },
+  "program/CStomapToMapgis.cod": {
+   "size": 17777,
+   "sha256": "ab9ac285feb4652b1edc7d479e245ffca1c72a65992f56761aa2368f0ebc20c4"
+  },
+  "program/custom32.dll": {
+   "size": 90112,
+   "sha256": "853bb66548a12bce45b3943dcde91f3227e8daf98151fc7aad1bff779927ab51"
+  },
+  "program/D60_View.dll": {
+   "size": 294912,
+   "sha256": "c6ab531ec87537faa716ed297fa7cb6e7f312d85eca4f0a8087c7192a76ae6c7"
+  },
+  "program/db60_Dbs.dll": {
+   "size": 53248,
+   "sha256": "7fc55811647b69d859d84478154b29943b74b5e1601a6a5ae8b1448bf5c2b077"
+  },
+  "program/db60_Oracle.dll": {
+   "size": 425984,
+   "sha256": "411902b0c70b26c865b50bf830bc6cb183cfeee2c6f67ee948314f90d17ca261"
+  },
+  "program/db60_SQL.dll": {
+   "size": 430080,
+   "sha256": "4defe9cfd67131be0226313122ee45c97169951e6eb223b05ea12032a195f4a4"
+  },
+  "program/dbDataSource.dll": {
+   "size": 110592,
+   "sha256": "330d307e41f4a43180ed2a29618c0866ebe0da54fecfc0ea3659ff4aca914368"
+  },
+  "program/Defaut.cps": {
+   "size": 396,
+   "sha256": "264623bfff84f1cd7617e6df95004afe9c3983065cfb64a27ca28a38f9770a10"
+  },
+  "program/Dem3DDlg.dll": {
+   "size": 86016,
+   "sha256": "9fd2f6cccb3c44623edf4c86d00bdbe53a4f7fca41c7cecd31ee8442761a29f4"
+  },
+  "program/DemArea.dll": {
+   "size": 77824,
+   "sha256": "384332e2db3690dff959e4b38e5f42fc4b8d683531c1f44570a913da6e6803c2"
+  },
+  "program/DEMDBS.chm": {
+   "size": 1508016,
+   "sha256": "eaceb44ab9cf5fea9544ab4729d4d9e906d91c48afdefb9d9a84f2a8680cf5f2"
+  },
+  "program/DemDlg.dll": {
+   "size": 94208,
+   "sha256": "07c7038e6f6f0cfe416a9b44ca99c14bc46ea2d67646d89a15e2e7ab27eaa0c1"
+  },
+  "program/DemOper.dll": {
+   "size": 217088,
+   "sha256": "740124f039e4b9f3f5c33aedbcf44d7183faa94e591a660ecb2c52b6637cd3f1"
+  },
+  "program/Digiting.dev": {
+   "size": 9366,
+   "sha256": "b819ed3b56fab99b19495ac1810f3829aedff4dd554d65b84eff215467ccfd23"
+  },
+  "program/disDbCfg.exe": {
+   "size": 532480,
+   "sha256": "e5a70ade2d4cd4d25446fc1c8e8692caca39ed05448b8c11aae115a62e6c1d39"
+  },
+  "program/DoorEdit.dll": {
+   "size": 61440,
+   "sha256": "5700d34a1e9ffb7efed5fd2247ad6c33fa2645b519d90714e4c048a65d7e5450"
+  },
+  "program/Dtbl32.ocx": {
+   "size": 498176,
+   "sha256": "5aef9ed257de0a5ecbd5c1397f3c34e42627ea82ddd0ef571185e5fa43a35f35"
+  },
+  "program/DTM.chm": {
+   "size": 1253664,
+   "sha256": "9d443f6dec5328b0174a113ae3fdf5211b4379dd9e91e8641760c806b6bc2f85"
+  },
+  "program/DTM3DFly.exe": {
+   "size": 237568,
+   "sha256": "2a1011c9afd79b66f64819fb5301291f9cf11e8a2cdf59cfb4d5c4c8df6dedff"
+  },
+  "program/EditView.ocx": {
+   "size": 1011712,
+   "sha256": "55e1d4cdb4d0f164527a602eb2ae93ab6e46011aa48d6f3f3adcb717ed6bd29a"
+  },
+  "program/ellip.dat": {
+   "size": 4454,
+   "sha256": "8e5b593f502540f6b2fedd07e13fc599dbcd0aa8dae8e06ee0ba95598935041b"
+  },
+  "program/Endsetup.exe": {
+   "size": 40960,
+   "sha256": "95fdd886aec92976a88c5f00e6d4b145b2e8fa1e5851cb2ab9ba49f209ecae7c"
+  },
+  "program/Engine.cfg": {
+   "size": 129,
+   "sha256": "cc516361452fc9b7eba76d0534ba7cc784be6a3cfdaa314bc05690e4b078ae3d"
+  },
+  "program/epson.cps": {
+   "size": 391,
+   "sha256": "dbad8977c9ccba57ee1efa4ae0a26133a335a1af34823ecb9db49d7e669b8382"
+  },
+  "program/EPSWconvert.txt": {
+   "size": 43444,
+   "sha256": "00f6ca88260f2f58306c81e8d9123844132027e534947762d7a3ecfabec8035f"
+  },
+  "program/EPSWlayer.txt": {
+   "size": 846,
+   "sha256": "31c4df3a1e3c947be17e1e7e21f55f990c10d7af68d76cfaf945ffefa3c07d33"
+  },
+  "program/ExcelGisMutualCvt.dll": {
+   "size": 159744,
+   "sha256": "bb34ce92e15ff6cd5581346cfd4d06e2535f1ac89114853849af317beaca0324"
+  },
+  "program/Face67.exe": {
+   "size": 14401536,
+   "sha256": "524546cd7aacce46226ad720e8893443701f645ed13095cd635850619d1cf0c9"
+  },
+  "program/FLY.chm": {
+   "size": 382142,
+   "sha256": "d6226a9a540491ad3285d0e0e88cf377f2d30e606801d00d8771e2fa0547b071"
+  },
+  "program/fram60.dll": {
+   "size": 1454080,
+   "sha256": "243f47a2213b8d3b18f9fec323561500ceec5803715822c4a1e3b3d9694d6dd4"
+  },
+  "program/FuncPile.dll": {
+   "size": 335872,
+   "sha256": "58ff4d71af7244c1e5a46bc30f103bbf833ce40e45342de7788fc7189e754765"
+  },
+  "program/GeoAnalytic.dll": {
+   "size": 61440,
+   "sha256": "e2cc01c9101fd2bf881756e45f4de586e5f4afb86331c708728fb14652df1e3f"
+  },
+  "program/GeoTiff60.dll": {
+   "size": 405504,
+   "sha256": "6d87431ffff45d56b3ea5d010fd212b313e07b0b9129d0304c03cdee95694c1d"
+  },
+  "program/GisAttEdit.ocx": {
+   "size": 172032,
+   "sha256": "1c3b0d59e90001b9cf3d025650b27df124d74fd6b89496a9349c4bdb9eefd738"
+  },
+  "program/Gisbb.hlp": {
+   "size": 128330,
+   "sha256": "81d9b00979a8e29f2690dc075f204a9533317d015dd7c8f387ada1127c9ee951"
+  },
+  "program/GisDllEx.dll": {
+   "size": 499712,
+   "sha256": "541d98b31ea8c3cb64da9088bf933c6b8d3974208cf9e147a3badb8cc3fdb1d7"
+  },
+  "program/gisport.sys": {
+   "size": 6104,
+   "sha256": "7cd02267f1fd1bcd3486de435bbf1389b9fa1d823eb6ec22c0fc5f1a71c7a207"
+  },
+  "program/gis_att.cnt": {
+   "size": 514,
+   "sha256": "3dd562940239e41ad9233ea08ae2b20c9deaa3bf9898678cbe385825bc0d29ab"
+  },
+  "program/Gis_att.hlp": {
+   "size": 216820,
+   "sha256": "9b0c0c6e7924dd7b73cf1c81525caddbded8c18e5f75b9f133798da38565ee5a"
+  },
+  "program/Gis_clip.hlp": {
+   "size": 71208,
+   "sha256": "8e25a55f7a8c31956206822459c192b23fad7d39951a4ffdce7f0f996e9238c0"
+  },
+  "program/Gis_Net.cnt": {
+   "size": 766,
+   "sha256": "683dc2c34e1e9bc1c5dd6aa37813a4514ff40007c7dd466d3025125ce0a4a521"
+  },
+  "program/Gis_net.hlp": {
+   "size": 545275,
+   "sha256": "ebaa573a1fb0dd8d87a3cb7bda3ce8289b9edd19df332e85497902e7a3baee56"
+  },
+  "program/glu.dll": {
+   "size": 315904,
+   "sha256": "0ffd6aa3c15922c60b1ed96d1dc84a495d38c3439126db365b73df4cc198d3ba"
+  },
+  "program/GpsCom60.dll": {
+   "size": 28672,
+   "sha256": "75922929e22ca693b8e074b3744f7df7d4a0b5a6c43b716a381787f9c2c6ea4a"
+  },
+  "program/GrdToMsi.exe": {
+   "size": 20480,
+   "sha256": "8aa02f623ad14b9532925255ba6de876f60eef2f7c7504840782dc554ca7901c"
+  },
+  "program/HisData.dll": {
+   "size": 53248,
+   "sha256": "7770c79e3fed200fd25b32a46aac7acb4180bcf1198c931a9e21c8ed24368413"
+  },
+  "program/HisReplayer.exe": {
+   "size": 118784,
+   "sha256": "f1dcc64e940b5531ab9179da79a7547362a3ec54bc2a083ad4dc09881cba2d80"
+  },
+  "program/Hp250.cps": {
+   "size": 134,
+   "sha256": "9f7d04dd4abe96daa234f0bee467abf4d3f07a747bef63a9f8df7ea479b57943"
+  },
+  "program/Hp525.cps": {
+   "size": 122,
+   "sha256": "5239affb5093efe4fdd50d17a7282419729dc24a161058b055f3b5c64f3fc1c6"
+  },
+  "program/Hp5251.cps": {
+   "size": 122,
+   "sha256": "e8d580d8da453fc8bd2c9f70a1a8402bcd746e7170dd3c294e09fa110300238a"
+  },
+  "program/Hp5252.cps": {
+   "size": 122,
+   "sha256": "e08a668b89ac2858dbfc6bbe36334a2a99f104c3b6b053f0311bb214ddcd22bc"
+  },
+  "program/huicuncode.txt": {
+   "size": 130,
+   "sha256": "59e9d1cce00e0c258b040cd780cd75f28ab1ae9281e481b57440e0ac67d2a679"
+  },
+  "program/HunChunData.dll": {
+   "size": 122931,
+   "sha256": "4e44251ad13559e90d848ee9267227e3f1f44d48eb1b1968c79b4f4e8e02a28c"
+  },
+  "program/inputsuvpnt.dll": {
+   "size": 32823,
+   "sha256": "a00b8050d7b1e53a31a9dd40ad0b50e8594f11fe2c90175001310f26d02757b7"
+  },
+  "program/int_fa60.dll": {
+   "size": 32768,
+   "sha256": "c7db7b668bed04a5678a47f4456ade79dbd3daa1e6af26c9bc6b7e081a1b7a55"
+  },
+  "program/LeadAdj.dll": {
+   "size": 90112,
+   "sha256": "399dd41cf6bed67009e0651a8be055e2835cd29c289c13158ba880dea574542b"
+  },
+  "program/Legend60.dll": {
+   "size": 114688,
+   "sha256": "ab38d1b3135e193d15adadda660c65ce32a0187af39a99a55471c51d85e5127c"
+  },
+  "program/Legend6x.dll": {
+   "size": 151552,
+   "sha256": "fa8afcf7de941ebd4f7278bec0aab9ade7a6280482e3573f3a12688aa90ce8cb"
+  },
+  "program/M60Edit.dll": {
+   "size": 69632,
+   "sha256": "0f837a51e1fb6bd0eac4e9de9f7b01ef49c3319efbb1e9e204ee0bb56412caea"
+  },
+  "program/MapCOE.exe": {
+   "size": 167936,
+   "sha256": "ab9a5f653e481fda14d800500f7e1f991e65d4433aa451054c52ad2804d653b5"
+  },
+  "program/MapCool6x.dll": {
+   "size": 323584,
+   "sha256": "9564c431fece944214e7546d97988dec22e422769174b3b175ac1878e8807a4b"
+  },
+  "program/mapdsp60.dll": {
+   "size": 233472,
+   "sha256": "e1995ea477c7d87bd6ed75d7327376b9a5f9ed8d2564b0a42dbada9197b671cb"
+  },
+  "program/maped60.dll": {
+   "size": 536576,
+   "sha256": "1cc555fe0e6de0bc10782d4a68259969cfe41fd64a5351c87d92675bfeed09eb"
+  },
+  "program/maped6x.dll": {
+   "size": 978944,
+   "sha256": "bd627edec5ac0c1940854596f769bffc98601fd22f2f2f728b0766a6e48b2478"
+  },
+  "program/MapEnv.exe": {
+   "size": 16384,
+   "sha256": "0f319a0d77f811e47fc2e9375bce6b13ce6003950ba313f6c9e96944dd94709a"
+  },
+  "program/MapFrmMdl.dll": {
+   "size": 73781,
+   "sha256": "8f58427e80624b1360310998ebf50d25ed8078b40a6b3e3e6666ed50ce81d320"
+  },
+  "program/MapGisBasCom1.dll": {
+   "size": 663552,
+   "sha256": "dbad827ed7e1586d358a8d56ec8873be3f3a7ab005797c3c57460636747077d2"
+  },
+  "program/MapGisDspCom.dll": {
+   "size": 98304,
+   "sha256": "af330ddf5320fa6bf1f0a4c915a188664e2e21c345c861aaa3c16205035f09aa"
+  },
+  "program/MapgisLayerCom.dll": {
+   "size": 126976,
+   "sha256": "b9daa169cddaed2b26e7f20944a56088fb3fbebdf51b9c7c396f143483d90a2c"
+  },
+  "program/MapGisMapCom.dll": {
+   "size": 147456,
+   "sha256": "f01519451e70e2a1ae4c419d7e4f42cfe447a85afcb8cda5a8d1449c248562df"
+  },
+  "program/mapleg60.dll": {
+   "size": 65536,
+   "sha256": "97ef83a6646cbeb041a3cad65696e29c0da9b6eb7053d8b9a6387be766a7c5c8"
+  },
+  "program/MapNakeFun.dll": {
+   "size": 36864,
+   "sha256": "702d48b0952b6f03e7ef7ccb3b4b720682ce68a704c3ad6ed9da8bc1b54476b7"
+  },
+  "program/mapout60.cnt": {
+   "size": 552,
+   "sha256": "3fb97ea9bb845ef5bf6c2b7b28fd71abf4a2776a25f79d753223e48474f23bba"
+  },
+  "program/mapout60.exe": {
+   "size": 143360,
+   "sha256": "f8044436e4ae43a9fa0d0762aeca9c93ca486efc53788f89509c2757eafa4e4f"
+  },
+  "program/Mapout60.hlp": {
+   "size": 276945,
+   "sha256": "47b1d0e799f0c4dc204690cf3d53622a4f4c9c464be58fc5f4705244931292f6"
+  },
+  "program/mapprj60.dll": {
+   "size": 94208,
+   "sha256": "faeeddbe9d4190f6b3645bfb0610a60bd68a6724f03d1e638932939f083f3291"
+  },
+  "program/MapSee6x.exe": {
+   "size": 65536,
+   "sha256": "006d669ea163c9ce0b171dafef2b9bf716ce43ddef204dee62b2d7a87319b5fc"
+  },
+  "program/MapSuvL67.exe": {
+   "size": 1867776,
+   "sha256": "b5e0e920045d483e755b6afc9d7366f7155e92bfcae1b0a92dc57222ecfde483"
+  },
+  "program/MapTree.ocx": {
+   "size": 184320,
+   "sha256": "a35b402cfa69a92c45528e5c3fd3d6b76ebb0192dd3969f4d51b7adb258f2061"
+  },
+  "program/MCONFIG.GIS": {
+   "size": 648,
+   "sha256": "5d3930b2fc470f0de5a36aa914319a8a0f2b22cf1cb1a472f7648aefe735e6b6"
+  },
+  "program/mdiedit6x.dsk": {
+   "size": 2620460,
+   "sha256": "0bbb1fda5c2015868379735d33e056082805f410c84a36754c47d1f9595d7a06"
+  },
+  "program/mdiedit6x.exe": {
+   "size": 327680,
+   "sha256": "34e34d198cce7a10bfa16ddf11e74dbd6afb85d68ac0a8e7f8561a136d052504"
+  },
+  "program/Mpedit60.cnt": {
+   "size": 1784,
+   "sha256": "e20f3c88a77b75ab83c05916e00c4660e1e43f5f7f39fb06aeac4042c3b17de5"
+  },
+  "program/Mpedit60.hlp": {
+   "size": 1181243,
+   "sha256": "5012049c04a99196b8c0df7c4728f1c781c9de50a1d4fff0933aa0e5a9d13415"
+  },
+  "program/MpEdtExt6x.dll": {
+   "size": 167936,
+   "sha256": "96ecd28777c08727edda9d0450cf9ac0171ea06a290feb018d641c848eb1c279"
+  },
+  "program/MpegLib.dll": {
+   "size": 143360,
+   "sha256": "eb871660ca70780fbe03ab1e44d2843a66d1b169c3a188819f720c751190a00d"
+  },
+  "program/Mscomctl.ocx": {
+   "size": 1064456,
+   "sha256": "3b6ccdb560d7cd4748e992bd82c799acd1bbcfc922a13830ca381d976ffcccaf"
+  },
+  "program/MsdHlp.chm": {
+   "size": 954884,
+   "sha256": "14f94ede5a8173047eac3f8b204e04c82a4ceeddb153fb7b0e800b5c446dc233"
+  },
+  "program/Msflxgrd.ocx": {
+   "size": 244416,
+   "sha256": "f2a67eb2888d8889c45576c037197c310fbbb00bb79089760508fdb132c690d2"
+  },
+  "program/msibase.dll": {
+   "size": 364544,
+   "sha256": "1a2098e4f0086d4f7fec7de2c6b1f7c3705b31ab2bf216ced9bb9a21647e7245"
+  },
+  "program/MsiDb60.exe": {
+   "size": 114688,
+   "sha256": "a2cd4fed9f7a5f2b0ccc6d5e2efebf0ddac5d27333c75ef61ebf457439b0530d"
+  },
+  "program/Msifly.hlp": {
+   "size": 264700,
+   "sha256": "be452c47c40110c94d9dc14e6187f49f642401a0316e95166124e9860eea15bd"
+  },
+  "program/msimgdb.cnt": {
+   "size": 605,
+   "sha256": "3304d5866fe3e939ad06275089f92b5339c5c8bd84af7197b303450d245bb82c"
+  },
+  "program/Msimgdb.hlp": {
+   "size": 150821,
+   "sha256": "6989af4036ea3c6316c5d9da03f7fa43b73072c7bf8fdcd05234f14c13080769"
+  },
+  "program/Msimorph.dll": {
+   "size": 86016,
+   "sha256": "6abd34dcec31dec6e98716d7ed12974835fc2fc3872616416a3357cf0ca65a2f"
+  },
+  "program/MsiMosaicFusion.dll": {
+   "size": 217088,
+   "sha256": "4999713cdf89a1201c985db5cbc3c57136a0591277da1cab2fe99316e011a767"
+  },
+  "program/MsiPreprocDlg.dll": {
+   "size": 217088,
+   "sha256": "c15937d8599f20dfe185a3f6a70561051d2c7928c8bbd093c130027559911042"
+  },
+  "program/MsiProc.chm": {
+   "size": 883622,
+   "sha256": "aec6f84a2aedff554eb9834dab7c0dba2e0467ee8754c381dba7f5f3e2e03a5b"
+  },
+  "program/msiProc60.exe": {
+   "size": 569344,
+   "sha256": "4269cc9abe7f8a7f08fecc22b9f15113697bf81fbe3689c1eca8ce225a62ba0b"
+  },
+  "program/MsiProcs.dll": {
+   "size": 139264,
+   "sha256": "138c177a2579f4349c21090c89faf4fe04fd066b38c55b3acb9d1222822a8164"
+  },
+  "program/MsiToGrd.exe": {
+   "size": 20480,
+   "sha256": "9ccc9e2b4ff69eac75e7dc281229f9b39a2e50ce2a2f3894006bbcc0f1ce867b"
+  },
+  "program/Msvbvm60.dll": {
+   "size": 1385744,
+   "sha256": "e0c103a61a5db4e7c6833666a4d13771eea667a3237f497be23aaa3c981d192e"
+  },
+  "program/Msvcp60.dll": {
+   "size": 401462,
+   "sha256": "2b6b93c2d66969eb00258e2b5ad6172decebada096e3b1b077a3380c80e4a072"
+  },
+  "program/n60_edit.exe": {
+   "size": 122880,
+   "sha256": "6c291b75c390c13121177fb5ba829ff852c7ebae168fb2a703ccd54fabf8e2cf"
+  },
+  "program/n60_oper.dll": {
+   "size": 671744,
+   "sha256": "2ff1bb423deda66bd6fca9dab73b2350d23ea685feb84cc76f5d0c55fc1f2b15"
+  },
+  "program/n60_view.exe": {
+   "size": 176128,
+   "sha256": "cdbe313c2f800a1d16e129673e3b350131028462dd8a22a8579f851a1e246bc9"
+  },
+  "program/Netanaly.chm": {
+   "size": 1621631,
+   "sha256": "84b41cc792c37c87ab5bfde759ab7acf5b7cdf689049ec0e3d1f801212b46f5a"
+  },
+  "program/Netanaly.exe": {
+   "size": 258048,
+   "sha256": "d03d840dc1f145ad2a11bd767b3546a45c4521fb57fdbceed9fb4921046ac037"
+  },
+  "program/NetAnaTool.dll": {
+   "size": 65536,
+   "sha256": "7385fa39020b0ecb601f467c571dc70e40aa7973d65b111d804ab7df6f3293dc"
+  },
+  "program/NetClientCfg.exe": {
+   "size": 24576,
+   "sha256": "a7f324297c8cd5f5d1d61ac304b03807535ab34b82a2533d9ce31c4f32e7e3a0"
+  },
+  "program/NetEditTool.dll": {
+   "size": 159744,
+   "sha256": "eb4b8a693064221c496ccf04817cbe6922c582b144dc28c0da85c5d40aeec7c7"
+  },
+  "program/NetSolver.dll": {
+   "size": 139264,
+   "sha256": "ea9fb3fe432b5915550abe9e540f4a5724c5f455e9187af432b6f64eec787a0f"
+  },
+  "program/NewTin3DFly.dll": {
+   "size": 208896,
+   "sha256": "c4c1c342e0d45a2008cb01fe3b274fdab5cf393d63455ab5226d9c69c73e9340"
+  },
+  "program/Nj3bgz.cps": {
+   "size": 134,
+   "sha256": "e6d1f1f6758b4e22d370263340b57133cb36c51809399fb1a6ee4bd53d3f89da"
+  },
+  "program/Nj3jd.cps": {
+   "size": 134,
+   "sha256": "834158417a870b33b7bb3fb81767ce1452dc16572c46708d06764d8d4dfc5387"
+  },
+  "program/Nj3pm.cps": {
+   "size": 134,
+   "sha256": "f6a57a43e88ee153d6d96b76696d9fa0d920b7f31bd73cee6dbe8db2956a6e85"
+  },
+  "program/Novajet.cps": {
+   "size": 122,
+   "sha256": "96a4aa95cda33ca4c03c37aa95ac3183318a5c9ed4d5ff95752020baad6eb64d"
+  },
+  "program/opengl.dll": {
+   "size": 1213440,
+   "sha256": "597aeeeacefbfb26f8119fc4bb52cabd3756df4834a1934362ab8fdb959c83c6"
+  },
+  "program/OraBatUpload.dll": {
+   "size": 221184,
+   "sha256": "7c6fe395d8440f50f455d4e5105584c8241273d7d2f25ca2049074a8eb5c4b62"
+  },
+  "program/PrjVw60.dll": {
+   "size": 405504,
+   "sha256": "734d5a95f5427bfd5b205f44a548d3c9f9d62d0279afb5231cf4cb6a6214da0f"
+  },
+  "program/PrjVw6x.dll": {
+   "size": 462848,
+   "sha256": "50308053b834de2c9725ba7c38fc7fa4201fa080387cd317cd5c061e4781a719"
+  },
+  "program/prnout60.dll": {
+   "size": 86016,
+   "sha256": "b2a57a1cb83e9c4b2700746e9649fd3325702a974c2b15b0ed5a292d96b3cae4"
+  },
+  "program/proj60.dll": {
+   "size": 172032,
+   "sha256": "9e85c489a16814352bfaaf7008942f4e90d335a622e6a2a3f2438c090dd8f2cb"
+  },
+  "program/RasterDbs.dll": {
+   "size": 45056,
+   "sha256": "ea7d2a3738320c18f21801b48b3cb77032e7a6aa8d427a5534eea4e578fa50f1"
+  },
+  "program/RdWt_5x.dll": {
+   "size": 327680,
+   "sha256": "17c2c4808e48a38da937c8abd486450fa0d8536e8bff0c3794b6f209ae955779"
+  },
+  "program/Readme.txt": {
+   "size": 5039,
+   "sha256": "d838ab126807b4af3634dcdc3db2c787513e8de1ca789c245a03eebac1fd00e7"
+  },
+  "program/read_4x.dll": {
+   "size": 53248,
+   "sha256": "cc6794165ed0316cc6820b07e21d03685bde680bacc67b3bdd612c7623fce3a9"
+  },
+  "program/read_dos.dll": {
+   "size": 32768,
+   "sha256": "cbe8e59e1888a96fedc7df41f607ed273cf9022bd8748acfbc4e97b2cb41982a"
+  },
+  "program/Sel3DEng.exe": {
+   "size": 24576,
+   "sha256": "8fa00cd377e408f4806f881d8f56aeb9b3e7c077d5f29419d95e9588fd557c57"
+  },
+  "program/Sokkia.cfg": {
+   "size": 7380,
+   "sha256": "0e5feb3a98ad90eaf9e1c2393b5cf93696e0a13feecd35f99fe29cb4f3119245"
+  },
+  "program/Sql_Init.cnt": {
+   "size": 432,
+   "sha256": "1d2f7b71f9d80970d0c78d755b338cba6d2b87d0b9a5c9b28b69a3b105b84852"
+  },
+  "program/Sql_Init.dat": {
+   "size": 119307,
+   "sha256": "6d38ac9a14ac869c60e36a346cba7a824d8785c6c1e88b75ef1a0679cdb31cc3"
+  },
+  "program/Sql_Init.dll": {
+   "size": 192512,
+   "sha256": "3c9ba44866fde50ccf2239339e9bd440b86f8347756f6c9f6f4b67931f9ca06f"
+  },
+  "program/Sql_Init.exe": {
+   "size": 331776,
+   "sha256": "5858ee9f9470a344f4d3ffc60e5e18feb484c84dece2fdf1ea0f5193d187aea7"
+  },
+  "program/Sql_init.hlp": {
+   "size": 1243443,
+   "sha256": "06a21f0e31218c60c64efd55f0bbd93db8506e1ec45c674bf431a264c0260155"
+  },
+  "program/SSC.dll": {
+   "size": 24576,
+   "sha256": "30dc1a31fe9442a5afd38cc77afc57750039138aa55efc6e1967323372ce1368"
+  },
+  "program/SuvBase60.dll": {
+   "size": 32768,
+   "sha256": "2998264d992e62ce047b3e179cf404fb4570e7b4a3ca4f3d61ef08a26016949f"
+  },
+  "program/SuvBlk60.dll": {
+   "size": 176128,
+   "sha256": "c42b2f71994ac1c27829a748e8c643551347b0c4b0225c33fe81b31c6ea4030d"
+  },
+  "program/suvcode60.dll": {
+   "size": 69632,
+   "sha256": "4ec3b7361957a7979c70a3d2de3527c4098ae77227cf14d807cf84918ab4aa06"
+  },
+  "program/suvcomm.dll": {
+   "size": 49152,
+   "sha256": "58787efae3984bd9fbb50ba7e5d468215a41f63697571d338559a8b5b7d25c86"
+  },
+  "program/SuvHelp.chm": {
+   "size": 2735788,
+   "sha256": "e2321d15c2595017bb69e2f52227c343f576ff79834fe3d7412ab3b0c3a79a26"
+  },
+  "program/SuvIOBlkCE60.dll": {
+   "size": 49152,
+   "sha256": "87340d800b00938e91ff64c47f0e0f6e3e8481c4574d0063e788631bc3c35fa4"
+  },
+  "program/SuvTrans60.dll": {
+   "size": 327680,
+   "sha256": "2b61a306f6726d83bf048b1ebd7335f5c50e99557761179573ed2b34e8207bae"
+  },
+  "program/SvrReg.bat": {
+   "size": 96,
+   "sha256": "ea2cb89a6002b6da20e3c211b601f17913c491e8441bfdf1d6a98f3056805e3d"
+  },
+  "program/SvrUnReg.bat": {
+   "size": 99,
+   "sha256": "4670b62627dace859536ffddc2f31686adfc1f67df89a60dbe9033a2337233cc"
+  },
+  "program/Symbol.cfg": {
+   "size": 30079,
+   "sha256": "6dfb463cf07b6de80a4a163dc88572551d1a40f44e766b614c962c0945d3fbb5"
+  },
+  "program/SymbolCtrl60.dll": {
+   "size": 155648,
+   "sha256": "d8f2eabf6bcab7881fba06ca22a0e8f842ec97e0c1771ecc53f272915083650e"
+  },
+  "program/SymConv.dll": {
+   "size": 32768,
+   "sha256": "c47e915f51855ce3fe239537bcd185eb13e0fcda10d465d92b309018ef7aba26"
+  },
+  "program/SymEdit6x.dll": {
+   "size": 147456,
+   "sha256": "998552483b5b9150c4a8b67344bdde4df06fb31e3dddbc65f3e487b658d37e12"
+  },
+  "program/symsway.cfg": {
+   "size": 29616,
+   "sha256": "b22d0bf3b3f91bad231f9191bac18e23a70655cc2478e8da90c23a38595f63c4"
+  },
+  "program/TexDbs.dll": {
+   "size": 135168,
+   "sha256": "b6b6fa0d701c9ff939343eaf87a3b7e7e188ec4626f89205c25248cc5c363c08"
+  },
+  "program/Tin3DBase.dll": {
+   "size": 49152,
+   "sha256": "4d40a8467a889f7cc279b00fe27310fbb40b11f43954188cb22965b839dd8a35"
+  },
+  "program/Tin3DTPL.dll": {
+   "size": 77824,
+   "sha256": "afacc99d4d083ec8a53f2af69a037e6d0d415b4e8427b3ab4accf33ad441e904"
+  },
+  "program/Tin3DView.dll": {
+   "size": 98304,
+   "sha256": "05de544e830293a282b25adbcfeb8b0b4f67c2b5d49e6dedca6c2251a9351783"
+  },
+  "program/TinBas60.dll": {
+   "size": 245760,
+   "sha256": "ac02d4eb00fcf2dfa9b8f64703f08b28af4bfa171bf60d9cb15d93d341df8270"
+  },
+  "program/TnAux60.dll": {
+   "size": 53248,
+   "sha256": "7960d9ca6f11e96f14161dfa796592baf8999ffd750266c69204425216040874"
+  },
+  "program/ToolKit.dll": {
+   "size": 147456,
+   "sha256": "0d7028e140e84c80932dda5da94939747bb4166ca8e632645c7373b3b7eb571b"
+  },
+  "program/Tool_opr6x.dll": {
+   "size": 98304,
+   "sha256": "6bf7205e0e13a75ab19cfe74686e81c58a84822df1f53d8bd0bef7b58572ab24"
+  },
+  "program/Topo60.dll": {
+   "size": 167936,
+   "sha256": "55dae2f72b67d04dbf78791cfd3fe1c4ee65dc93455a325902979de104363ef1"
+  },
+  "program/TransLst.dat": {
+   "size": 190,
+   "sha256": "2a2e7d4aa61c16ed2bcc5109efa148be18f8f39c3961dfa92145a7e90c526903"
+  },
+  "program/unit.dat": {
+   "size": 320,
+   "sha256": "dd8c0ced52a240472d8966f1b57a42cb408e6733a230ecd72b83442de94719ee"
+  },
+  "program/UnMapCAD.exe": {
+   "size": 20480,
+   "sha256": "a2f98d3d7a82f7ea56cfe2bb811f3f9eeb1c0279c45f5b7ac7baf75ecbb8cbe2"
+  },
+  "program/vbW60Anly.dll": {
+   "size": 24576,
+   "sha256": "4b99a8694c6f87606227ad8bba0bd5f291d2fea6e05fa1f288ea5454479150a1"
+  },
+  "program/vbW60Area.dll": {
+   "size": 94208,
+   "sha256": "ceaba0dd7f6ab5dddb2199ead1e288954ab8e46880021ca3eaea8c119a6db4fd"
+  },
+  "program/VisualEditBar.dll": {
+   "size": 135168,
+   "sha256": "a7fbc99f76699850795130bcb2494bcb24834d608ef994834729b636fc31a1b7"
+  },
+  "program/W32_FIST.dll": {
+   "size": 155648,
+   "sha256": "b3c35de5e622323b4669a3d63a0d6c27c28e2266b71f1223636fc5699a3dde70"
+  },
+  "program/W32_JPEG.dll": {
+   "size": 163840,
+   "sha256": "5b7f29735296a2ce6c48fe09d10be457a1a6259fdfeb590f905dfeb285f64c5b"
+  },
+  "program/W32_ZLIB.dll": {
+   "size": 94208,
+   "sha256": "a8052fd2720e3fae181fdf38ea32bed24e3f1e33d2256d0e383dfbbd9304e9be"
+  },
+  "program/w60anly.dll": {
+   "size": 184320,
+   "sha256": "366eb30cd8d2aee5316eb03d9e8e32edf1ff2d97bf153378430ec9d9f9974762"
+  },
+  "program/w60area.dll": {
+   "size": 368640,
+   "sha256": "e1f1660932fa0cbe9b0e803d012ba4220a082e06a519ee6f9e4d8e682638634e"
+  },
+  "program/W60BTin.dll": {
+   "size": 720896,
+   "sha256": "234ee96f1a7b573cf47739e9624693ca7f8cea6babc2408655cd4f4c480a1d2d"
+  },
+  "program/W60LiuCm.dll": {
+   "size": 86016,
+   "sha256": "722052ea598a765c735fad1ccefb319260569b166e0c04c8e9d18a25fd446cdd"
+  },
+  "program/w60oper.dll": {
+   "size": 77824,
+   "sha256": "74d9fd3576d134c29369048f6fcdfeaab3db3e15faaec170b933e39b38e26941"
+  },
+  "program/W60PROJ4.dll": {
+   "size": 196608,
+   "sha256": "159d46503796ab8e41a3f3e444b3d9ddddf415bef6bca92db286a203f1fa1ede"
+  },
+  "program/W60TablT.dll": {
+   "size": 90112,
+   "sha256": "00937fe1c6a3a11e450d527190449cb479e86c09d174f777221b5710081530e6"
+  },
+  "program/W60_Anly.cnt": {
+   "size": 271,
+   "sha256": "e6f62c95e369dcf627ba43d16e728b9afac58db4bbaacb5db570d61134945724"
+  },
+  "program/W60_Anly.exe": {
+   "size": 303104,
+   "sha256": "ec91e2b3d8fc0b48c2ff008f150dfc07344d672a0df9447ad500296f2bf60e61"
+  },
+  "program/W60_Anly.hlp": {
+   "size": 1485635,
+   "sha256": "dd3c5d2bc20730275560f3d01e59b1d7ec05707a9296c5106b851985ca5699ac"
+  },
+  "program/W60_Att.cnt": {
+   "size": 190,
+   "sha256": "815f27c1772ee1ccc2c745cab34bfe8dbd449e2827e35c2affcbe305686aceea"
+  },
+  "program/W60_Att.dsk": {
+   "size": 63,
+   "sha256": "db2a1b0fe9a6dbfdbf7b62a8f5a75eb719dde09f68c8022cc77e6f4f3fdfb732"
+  },
+  "program/W60_Att.exe": {
+   "size": 155648,
+   "sha256": "3e28d5252dbb29843add73bc3a53baa785234967a21e663faf07f9b28c6405ec"
+  },
+  "program/W60_att.hlp": {
+   "size": 1781870,
+   "sha256": "36242ccd347d63272624b8725b2582234ec73f034d3529ed183c15df7c6bfb4b"
+  },
+  "program/w60_bb.exe": {
+   "size": 274432,
+   "sha256": "d85397a5827237462f4e102be3920636696ebee1329700f1caeaf9bc67deddf2"
+  },
+  "program/w60_chg.cnt": {
+   "size": 364,
+   "sha256": "791345f4f0dd1c5cc66600c79f9e102051665df9db1879586e99cd6d4e96aa31"
+  },
+  "program/w60_chg.exe": {
+   "size": 139264,
+   "sha256": "7603d1e12117fce0705bf5d8aec1ae34a790f7f3209816c92023cd9223198c2f"
+  },
+  "program/W60_chg.hlp": {
+   "size": 41638,
+   "sha256": "87b03f881200649a2262478d2130396fcb13859186dcad9e916401fc707d5931"
+  },
+  "program/w60_clip.exe": {
+   "size": 102400,
+   "sha256": "c9dfad998085f9eefa73a4b829c870fe292ec749ce0834c61cac3ce0a805dc80"
+  },
+  "program/w60_clp0.exe": {
+   "size": 53248,
+   "sha256": "45a82912c2f511dd7793e99863b4846ef2c521c11d2b25c44ffd82f91e390ada"
+  },
+  "program/w60_conv.cnt": {
+   "size": 526,
+   "sha256": "a48c71a08075145a15f6410cb688d19830bd966185537bdef8b719042bdc2296"
+  },
+  "program/W60_conv.dll": {
+   "size": 520192,
+   "sha256": "ffdda9bf0a2f997009fed6574dde2ac5d1116efee88b0c23ba4dff3c9d2f92cf"
+  },
+  "program/W60_Conv.exe": {
+   "size": 57344,
+   "sha256": "293ed19e349989d03845c894522ba99c1b8f83a7b6ab34d1602824dc21f4f1c9"
+  },
+  "program/w60_conv.hlp": {
+   "size": 93804,
+   "sha256": "acf84e3179c34ced6790bf1c2bb60734f9a5b5446b4737abf15d2fe36e811f55"
+  },
+  "program/w60_cpnt.dll": {
+   "size": 53248,
+   "sha256": "cabb4fc22eb4749b09d60bde2ba1d3b69e5a18655a188857cab47f86d2b4b8df"
+  },
+  "program/W60_cvt.exe": {
+   "size": 40960,
+   "sha256": "ec633351ae0c48283f68e134e6517a396d658c56667e3e7e21817cbc1f82dc1e"
+  },
+  "program/w60_dbs.cnt": {
+   "size": 498,
+   "sha256": "f78326757c5d7ca6bd1023dc122451a93b7b3d84d317cf4260a458e434aee6d2"
+  },
+  "program/W60_Dbs.exe": {
+   "size": 110592,
+   "sha256": "fbd671d0a0272c04e6c90c968c79dd3589d7b76b652e91b789a96296d02c5238"
+  },
+  "program/W60_dbs.hlp": {
+   "size": 8677250,
+   "sha256": "6663118f3f0776f0193ba90d5c552889ec37d9ca4d3275603a0fd4d124b5f8dc"
+  },
+  "program/W60_DemDb.exe": {
+   "size": 380928,
+   "sha256": "69f4826f83bdfd565f8264c456c6a9c586d6da73a42a7529df880e4bf399c29b"
+  },
+  "program/w60_dtm.cnt": {
+   "size": 520,
+   "sha256": "0c30c92d72a17bf7a801542d41e35cb0db12c996eae5172ff03bc4d1dc5e6cc6"
+  },
+  "program/W60_DTM.exe": {
+   "size": 331776,
+   "sha256": "a270d68469b7514fc34edda2e1c33952276c73bbe88cbb5a586cc3c8197b6c2e"
+  },
+  "program/W60_dtm.hlp": {
+   "size": 1501365,
+   "sha256": "c5c3172e28313d1efec78883464627ab0e172a16c617549a08de1fbcb5c83307"
+  },
+  "program/W60_DYNT.dll": {
+   "size": 32768,
+   "sha256": "bf7c1bc31f8fb09d41bc8cbdef3844de9c5e1e2da3fd0fe8772f8aae79a0c08a"
+  },
+  "program/w60_proj.cnt": {
+   "size": 787,
+   "sha256": "40d6183c8b25dc34e6259251eec8be9b0930833d64d14b8c7e67904f25ef1e9a"
+  },
+  "program/w60_proj.exe": {
+   "size": 671744,
+   "sha256": "dd6c91864c1059cd098d3792b546ceb6097a9a412fb8eedc1f34797e4647ca13"
+  },
+  "program/W60_proj.hlp": {
+   "size": 291778,
+   "sha256": "b2907b2a3e50a0e0bc4d5b1ccf50480379a6e1ec1e7305ade33baae522b98d1a"
+  },
+  "program/W60_Tin.dll": {
+   "size": 626688,
+   "sha256": "94e25abdb102fb50d791aa689b114fddd48dfecf9eb24a2a82329ed4ddce0404"
+  },
+  "program/W60_VRTr.dll": {
+   "size": 163840,
+   "sha256": "952ffc081e76efea2d38e3000a689963d94273dfcd1f194f99dc3dfbde3a9f96"
+  },
+  "program/winout60.dll": {
+   "size": 176128,
+   "sha256": "faa4f793b73e9e9e54a90982028bcca9d4b93c1453ebada63766e17f92ebfd2f"
+  },
+  "program/xlstowb.exe": {
+   "size": 32768,
+   "sha256": "3d2795aa36e9ef1c247cf4250555b16171789b66fa2c0bd4f06dfc8706da6714"
+  },
+  "program/_GridCtrl.dll": {
+   "size": 167936,
+   "sha256": "973bdf72c33120ae817ace7e8041adabc8d2b441a5dcf5f808e5f0c070705f90"
+  },
+  "program/共用宗面积计算表.xlt": {
+   "size": 222208,
+   "sha256": "0f3ddcc9a5d5e4fd0a6de12c354e9a015a21c82519352a062dacbd5871b87e44"
+  },
+  "program/分层更新对照表.txt": {
+   "size": 16,
+   "sha256": "fad926f92f52eb3055231852354b41eb7c2543d331572d172ccdf3b0577c10b8"
+  },
+  "program/分层输出对照表.txt": {
+   "size": 577,
+   "sha256": "1c1de126d943854dc6f3cd6b3fe501daaf98ce8eefbc7cc0b6358b6a926a1e63"
+  },
+  "program/分层输出对照表default.txt": {
+   "size": 665,
+   "sha256": "6103342d9e8d04128fcc07fe3656ea2c52137706abdcb0ebb6156559525d6434"
+  },
+  "program/单连接角.bmp": {
+   "size": 80058,
+   "sha256": "a0827d1ac066aea6a4e777f2a6e709b2a3aad5a2f2377f4497f191e794355677"
+  },
+  "program/双连接角.bmp": {
+   "size": 80058,
+   "sha256": "6a3ac3e4790d1bcc6902b0a599eac35b8495bf9729b3d083414d0516e5b010e3"
+  },
+  "program/土地分类面积表.xlt": {
+   "size": 144896,
+   "sha256": "f354757c084f49f84659a4286a65b8148a6a86b08ea0a2e37d33a779da1972ef"
+  },
+  "program/地籍分类面积统计表.xlt": {
+   "size": 16896,
+   "sha256": "de275b4010565bf0e264679c22743554a9a91041e95e66cb2c068b05be18a3aa"
+  },
+  "program/地籍调查界址确认表.xlt": {
+   "size": 90112,
+   "sha256": "be078dc9bfedd703abd2dbc55f0f9a47310a3b99bb7409ff3c5e76957e797b2a"
+  },
+  "program/宗地面积汇总表.xlt": {
+   "size": 87040,
+   "sha256": "bdd9daa2bc682f9ffcc064bde9ceee9034a927c5a3a469337d5244fcf504d861"
+  },
+  "program/无定向.bmp": {
+   "size": 80060,
+   "sha256": "87d3113fdccc592da5ff6d567af1136d48596471cab7022e47c416ec7086911b"
+  },
+  "program/界址点成果表.xlt": {
+   "size": 2579968,
+   "sha256": "fd74dc9c38924f524e6cbefaf52bb477c57fb5994bf3fd1941867973136e071e"
+  },
+  "program/闭合.bmp": {
+   "size": 80058,
+   "sha256": "6564e2c6a6d309f863ee5857eee5866a7dc50d56be08c0600e23b26570385109"
+  },
+  "program/HeightLut/Ampphase.lut": {
+   "size": 1932,
+   "sha256": "59542e64408278f1c99dae972c9841b6ee840b206fbdee4d11182c99a3722ac8"
+  },
+  "program/HeightLut/Azimuth.lut": {
+   "size": 1932,
+   "sha256": "0e9fb791132340b1be1c978808c742d05ed9509bfdd23c3a544850444a0b152d"
+  },
+  "program/HeightLut/Blue.lut": {
+   "size": 1932,
+   "sha256": "b391fb734660d59a370e652e459a1970176ce683e3fc88c7c3408a34255ba9ad"
+  },
+  "program/HeightLut/brown_green.lut": {
+   "size": 1932,
+   "sha256": "4d51de5a292a9171bed0b17ae96ecf298e79ef2c137cd8e03bbfdb24c9f01be8"
+  },
+  "program/HeightLut/Cloud.rgb": {
+   "size": 3080,
+   "sha256": "d82631a69af07109fa4d67d992e1c3aa788e95a592e3a88e9d2913d16580ca0c"
+  },
+  "program/HeightLut/Contour.lut": {
+   "size": 1932,
+   "sha256": "e1e91fc63d0fa78527ab059ffb5c63eab0d21f937463f7e93861016f42f0c635"
+  },
+  "program/HeightLut/elevation.lut": {
+   "size": 1932,
+   "sha256": "7edc54af157bff7e86abb0599a3ebd1e9fd181c078b7373fc32df4bd5224b76a"
+  },
+  "program/HeightLut/Green.lut": {
+   "size": 1932,
+   "sha256": "2263bd1380b79779502f7aae6fa722d07ebe13f9c09b4b22182acc1ccfadaca7"
+  },
+  "program/HeightLut/greyscale.lut": {
+   "size": 1932,
+   "sha256": "87533b97e17d6ef4770f9613b6dddf9cff2fba619898d9067110f3b51c61ea01"
+  },
+  "program/HeightLut/hue-sat-value 1.lut": {
+   "size": 1932,
+   "sha256": "ad3420c7d59eba7e7a509df040358e1bdd66c0b914b644e583455602edae512b"
+  },
+  "program/HeightLut/hue-sat-value 2.lut": {
+   "size": 1932,
+   "sha256": "2c166a9e633787a57bb27e0fd702dae1aa8b49ba116b905826728463c427ab7a"
+  },
+  "program/HeightLut/Hue.lut": {
+   "size": 1932,
+   "sha256": "a53beabf743798f23e92d15071457846f2eb4d9f0c3adc43e263a5326434b2a3"
+  },
+  "program/HeightLut/Lutramp.lut": {
+   "size": 1932,
+   "sha256": "f21334fe3f351e40ac942ae8423d9797bfad4bc472af5a67a6b74a59c53e02f8"
+  },
+  "program/HeightLut/map_1.Lut": {
+   "size": 1932,
+   "sha256": "9e50c67864f6d64703d59a5acede83294d7be548c9563ba34e99582902a6c9ca"
+  },
+  "program/HeightLut/map_2.Lut": {
+   "size": 1932,
+   "sha256": "f95275edf7d16c3600dee57d0d682a59074a76cafa9beff35338fc911ca85f1a"
+  },
+  "program/HeightLut/map_3.Lut": {
+   "size": 1932,
+   "sha256": "7d9db2d06039a150ce1f0e37d23680c2ed5cfd16f990ce91bb08a63fece90346"
+  },
+  "program/HeightLut/map_4.Lut": {
+   "size": 1932,
+   "sha256": "c1f809d83f27840cdf696f553e6126bfcf9eec06f118abc718afd9be028f39f3"
+  },
+  "program/HeightLut/map_5.Lut": {
+   "size": 1932,
+   "sha256": "51e084f93d88d458733dacc4f9306001b5cdba614d8fd699e74f03cfd7b30a11"
+  },
+  "program/HeightLut/map_6.Lut": {
+   "size": 1932,
+   "sha256": "dfef5cd1bf0f4bfe46218c32bf58d9d0c3da20879f16cfb6a0ae635a7b617d59"
+  },
+  "program/HeightLut/map_7.Lut": {
+   "size": 1932,
+   "sha256": "0915fb343ae7c59c9451aa16ca55028cbc55d712e885bbfeec17af12aea70318"
+  },
+  "program/HeightLut/Newgrey.lut": {
+   "size": 1932,
+   "sha256": "d9aaa2bba0e59d1f97f080cd9017a4edd7d72ee7530b10dcc049e0a546885fa8"
+  },
+  "program/HeightLut/Ocean.lut": {
+   "size": 1932,
+   "sha256": "80019475c2a7e4cdfd0cac21e7820ae158a2300d1b777500b9081be860d96c58"
+  },
+  "program/HeightLut/pseudocolor.lut": {
+   "size": 1932,
+   "sha256": "5c82d9996953a7001dd94ccff67a67c63ec808aefcf366d31652ec5cb216520a"
+  },
+  "program/HeightLut/Rainbow.lut": {
+   "size": 1932,
+   "sha256": "091a8c2219cc3d6a05f61f858a11195fa65615e7257294d3931b2ef4b6d7fb11"
+  },
+  "program/HeightLut/Rainbow1.lut": {
+   "size": 1932,
+   "sha256": "470e74de1daf7386fc60a6d59514bf31eb851bfe68cbbacbb9e6a324b68d9a2f"
+  },
+  "program/HeightLut/Rainbow2.lut": {
+   "size": 1932,
+   "sha256": "b78c94f8e56bfd67a455013ae9207f9143f0956981a5bc7b32eeffb92a3b0b62"
+  },
+  "program/HeightLut/rainbow_reversed.lut": {
+   "size": 1932,
+   "sha256": "2afc5953f835a96b15b13ef95019051b229f91f7201bc812b2e7714f6de592db"
+  },
+  "program/HeightLut/Red.lut": {
+   "size": 1932,
+   "sha256": "6a83f7a249647bad3c310bc408cdbb44b4b0614303148e277fe13e8f7b868afc"
+  },
+  "program/HeightLut/Red_blue.lut": {
+   "size": 1932,
+   "sha256": "eca12e0a207c55b5b1df6c24f4c1d2d2ed0db1bd6b0ac37b2676715fd96c30ec"
+  },
+  "program/HeightLut/red_yellow_SAR.lut": {
+   "size": 1932,
+   "sha256": "cdb9e088874463fed999cc3b018cbc52395e4c7e86d7f23c9bf32eb082df2908"
+  },
+  "program/HeightLut/Rgb.lut": {
+   "size": 1932,
+   "sha256": "fab5fb84ab93871ae2e00f7467116f2d144de56aa583da54b255c92fe3b702a4"
+  },
+  "program/HeightLut/rgb_reduce.lut": {
+   "size": 1932,
+   "sha256": "56f60da3c3cb908bbb049d2da81274447c1d98949430e3ceb78650c1b2259162"
+  },
+  "program/HeightLut/Road.rgb": {
+   "size": 98312,
+   "sha256": "70a530a2eb2444d1feb826c09b6afc1cfec3c9ca446db416c7c0dc331809a37b"
+  },
+  "program/HeightLut/Rtshade.lut": {
+   "size": 1932,
+   "sha256": "586ee11d2c3ae563fa4c6b278320a3200b1fa69a3bdf2b118f059a43f87cde23"
+  },
+  "program/HeightLut/Saw.lut": {
+   "size": 1932,
+   "sha256": "d2094e626856e84b47a8a194755a872691b993f332e5d7487dca6f7f6c181ec7"
+  },
+  "program/HeightLut/Spectrum.lut": {
+   "size": 1932,
+   "sha256": "2b31a368360ebb2897280fa80e60914cbeb153c1f98626910ad8c87320a9953b"
+  },
+  "program/HeightLut/Step.lut": {
+   "size": 1932,
+   "sha256": "322423e7748c29c275a40e71b2cf4ea8f1a4a3dc7a176ad4e6e1d6797c64bd08"
+  },
+  "program/HeightLut/Terrain.lut": {
+   "size": 1932,
+   "sha256": "0d323414e67d9c3acd42d1b1c55268ad917119e5e860fc6f62442acc8414abd5"
+  },
+  "program/HeightLut/Unique.lut": {
+   "size": 1932,
+   "sha256": "22200bcaaf4c7bb42178b61f721a73a38bc3f18f8db934d05192d5922bc8da8c"
+  },
+  "program/HeightLut/waterlevel.lut": {
+   "size": 1932,
+   "sha256": "b396244ba18224913c07971a00708201b4ac86b02ddeb7b50fa39b19e7524595"
+  },
+  "program/HeightLut/yellow_blue.lut": {
+   "size": 1932,
+   "sha256": "6347ba48fffc96b5f2fc606af1676aa5a3ca6975bdf2988ca122135093da49a5"
+  },
+  "program/lut/Ampphase.lut": {
+   "size": 1165,
+   "sha256": "9517a1efdebfdbb6d440e9d50b2795534518e75ec896fcf2dfcff1a3d10f72c2"
+  },
+  "program/lut/Azimuth.lut": {
+   "size": 1165,
+   "sha256": "73eb5ac569d4d0f33a349e3d7bcfcf0956ef30c42e31a0c44e7d1a7ec165b51d"
+  },
+  "program/lut/Blue.lut": {
+   "size": 1165,
+   "sha256": "0cfafa9fcc5ae06e52ad0f3e5f52314286cdf792421b42e04213fd573e9e735c"
+  },
+  "program/lut/Browngrn.lut": {
+   "size": 1165,
+   "sha256": "5216ef21b5002909ea0b57fe4179f1f6ab3576d76604e67313087c44712a5eae"
+  },
+  "program/lut/Contour.lut": {
+   "size": 1165,
+   "sha256": "5f63663ba897f6ff17fee35ab7c7b601d34afa49326c17826e181131ce1a29ac"
+  },
+  "program/lut/Elevat.lut": {
+   "size": 1165,
+   "sha256": "3b8267a06876b49def12dc4ef1a09e0f930115a490949226547a88f3be048f7c"
+  },
+  "program/lut/Green.lut": {
+   "size": 1165,
+   "sha256": "098de07e59caff5ec6302817ff4cf62e4c9c4fcdb51c056d7d0c41661af9baaa"
+  },
+  "program/lut/Greyscal.lut": {
+   "size": 1165,
+   "sha256": "4ee5ca54c8e85995e0704e6a0b64efad189dc10c74e9a1267f34e48f8ef809a7"
+  },
+  "program/lut/Hue.lut": {
+   "size": 1165,
+   "sha256": "6d142eed031371302b583acdfee00072b93c797ecaadf071a951f4a6ee4391ea"
+  },
+  "program/lut/Lutramp.lut": {
+   "size": 1165,
+   "sha256": "30e9bed238ec51ce4bdfab31dbeebf1042e0f3d199c9bc480f4b4c5705911eab"
+  },
+  "program/lut/Newgrey.lut": {
+   "size": 1165,
+   "sha256": "60ccad2fc3c52eb73660a0dfcffbce3cee769b132f8f3dc2105c7aa19d2a298b"
+  },
+  "program/lut/Pseudclr.lut": {
+   "size": 1165,
+   "sha256": "311c3e8a5d6a56c0f92b7f2a6ae2e9b47282c1183419a0eb139a247a534450ef"
+  },
+  "program/lut/Rainbow.lut": {
+   "size": 1165,
+   "sha256": "77b1f8802aea4477ac770d0ec6fa050f007fd10eb3b49400c0727c0626b29793"
+  },
+  "program/lut/Rainbow1.lut": {
+   "size": 1165,
+   "sha256": "56edfc9018e824b906301574915b441c8e0a1f204b5383f156725bb3cc174999"
+  },
+  "program/lut/Rainbow2.lut": {
+   "size": 1165,
+   "sha256": "04413d9f18b3d8825c2cf21a9300b82d236e33175312997e3be1132783e8577e"
+  },
+  "program/lut/Rainbowf.lut": {
+   "size": 1165,
+   "sha256": "a09a6f711e9070e64ff5226562f83c21323f6ba721f01b656dc30876d5b14043"
+  },
+  "program/lut/Red.lut": {
+   "size": 1165,
+   "sha256": "a525d4901408302b4689ef0e0eea86b13f99ba4332d25b9733381f5aad167d25"
+  },
+  "program/lut/Red_blue.lut": {
+   "size": 1165,
+   "sha256": "6ef78e8a182ea5ce6744ff298d3b044c2d44115d9c32ef65ec3c38f780b45cb2"
+  },
+  "program/lut/Red_yel.lut": {
+   "size": 1165,
+   "sha256": "b242941a99cc516cd7323240414d91c0779f67bace6ad0c49925e68607d9211e"
+  },
+  "program/lut/Rgb.lut": {
+   "size": 1165,
+   "sha256": "c5772ea7bcba71c6092b09bfdb67877ccb3c46fe1fcd0d84c2aa8495a81d77e1"
+  },
+  "program/lut/Rtshade.lut": {
+   "size": 1165,
+   "sha256": "673efec8d1f753a4ddea597bdcbba40b581837903b25db481975c45b7eb433be"
+  },
+  "program/lut/Saw.lut": {
+   "size": 1165,
+   "sha256": "8a30e7ffec52619cfdc110493aab521a115e7ee32c4de2dcee800012dcf90f02"
+  },
+  "program/lut/Spectrum.lut": {
+   "size": 1165,
+   "sha256": "1c31e90aef1040ae335ea25804c03bbb89b31b4205ed333e538e72e73c69ed3f"
+  },
+  "program/lut/Step.lut": {
+   "size": 1165,
+   "sha256": "c39af5bae62c8cab9e8d3c7579736826a5ed4464d04c4a4b6aedb80548a642a7"
+  },
+  "program/lut/Ttt.lut": {
+   "size": 1164,
+   "sha256": "6eac7b357cf4d6707d171c3b0dcd3e03fb14a689a2a7cab64dc32edd827612dc"
+  },
+  "program/lut/Unique.lut": {
+   "size": 1165,
+   "sha256": "051479498efc623e09575a57f305794b3b1d3e454d239209f32028a805c9e72a"
+  },
+  "program/lut/Waterlev.lut": {
+   "size": 1165,
+   "sha256": "8ca6d3c38074ee49f0711221f6d4d1706435445ad488a65bca3354f06ece29eb"
+  },
+  "program/lut/Yelblue.lut": {
+   "size": 1165,
+   "sha256": "f6a6ac222e9055e6d485a263e866af432d09d53b3f58c19df8db8f345b5d5f4e"
+  },
+  "sample/bird.wav": {
+   "size": 7790,
+   "sha256": "61bd8af3dc0f329768952128ab5b76a888926d895b3fb0a3cb235692719cacee"
+  },
+  "sample/Clients.dbf": {
+   "size": 18782,
+   "sha256": "5d5dc07c5aaf2471d8656c72f3f50447aeb7902df399176f1aafdc2aa3ba3ad5"
+  },
+  "sample/Demo.suv": {
+   "size": 132973,
+   "sha256": "269e0f475821de8c52033fccac82d70fb586ce3fcfdf07b21f48e9ea96fcf684"
+  },
+  "sample/Field.bmp": {
+   "size": 34526,
+   "sha256": "25a3d3f47717001f0c52cb376a3c5a1203d7e38dc905282f5e4607fe1b61a0cb"
+  },
+  "sample/Forest.bmp": {
+   "size": 36878,
+   "sha256": "11ab32b75ea5dd00efd710c604aadbc7add0c155f7f793ec2f779597f5a2e2ce"
+  },
+  "sample/G0.tif": {
+   "size": 36245,
+   "sha256": "186b48ed4a46330f708092121a80bda9a1bacb97bba9480c9a188d6075e55ad0"
+  },
+  "sample/G1.tif": {
+   "size": 73529,
+   "sha256": "5c18328204d3293a846ce0887cfe0b960dbc93033fd6d196bbad0f0c68090922"
+  },
+  "sample/G2.tif": {
+   "size": 184600,
+   "sha256": "e6ab6369064f61b15cd70952d03087ee305d43993e2a04d7b5d544499ed1a047"
+  },
+  "sample/g3.tif": {
+   "size": 83328,
+   "sha256": "8285f8139908aa2a56f614fbec847a3e452f8130f523da5fc9abb4efd1b5e494"
+  },
+  "sample/G4.tif": {
+   "size": 1813500,
+   "sha256": "4c6ac4adbbd379e8996d4b7f2e8753d2662ccd61bd4c959753e5639a5df34d59"
+  },
+  "sample/Ku10.DBS": {
+   "size": 66623,
+   "sha256": "1722c0a2981235ff1613fa7f6e1bf10190472afb5790892c4a259723720dc90d"
+  },
+  "sample/Ku6_1.wl": {
+   "size": 524498,
+   "sha256": "3009c3eea1ba947d9f4a3cb38c4d511dc94d100a77b671fbbf90f7bde056b94f"
+  },
+  "sample/Ku6_2.wl": {
+   "size": 617371,
+   "sha256": "90d6da2ea67e5db6114291f1917aaba82c957288cd279d9c4fddc194fb10a770"
+  },
+  "sample/Ku6_3.wl": {
+   "size": 436492,
+   "sha256": "ae3a543f0aeb5bfc22b6f30927eff46734a79704d760cc67b0895e8111c36a0c"
+  },
+  "sample/Laser.wav": {
+   "size": 1837,
+   "sha256": "2acfab9a56e4f8516190ebf13a7b93c845e52f5824d0196f2e285502e621920c"
+  },
+  "sample/N_lin60.wb": {
+   "size": 7954,
+   "sha256": "53d551352ffb38095663c427ebf93c8215778128f55d46571f32ec953ae32227"
+  },
+  "sample/N_samp60.wn": {
+   "size": 21737,
+   "sha256": "29f507610796b05d133bbd0a42236f9a46a6781893d575f326787cfbda9711a9"
+  },
+  "sample/N_xyz60.wb": {
+   "size": 1445,
+   "sha256": "141e44a7892f9ee00c811820db891434ca141e256a83f1fb6cd7b602bfa753f4"
+  },
+  "sample/O11.det": {
+   "size": 896,
+   "sha256": "dd10a85f22d5e8f182c6ae5dd49043c5c8a41305852f643f4aa2698657ac4ef2"
+  },
+  "sample/Orders.dbf": {
+   "size": 5634,
+   "sha256": "d70802db80025d44b80bfdaf6eb036cab368ada3ff97180a2780cf4ef3fd4cbd"
+  },
+  "sample/Prv60.wn": {
+   "size": 84860,
+   "sha256": "b97eda31cb8a6441a610d3864a357aae046bf86eb5f838599c9dae1c47d60e97"
+  },
+  "sample/search.avi": {
+   "size": 21020,
+   "sha256": "cbebc04e3930382870064d1bc84b9e025071996f8d1a2f41e8243bc69e912475"
+  },
+  "sample/yathei.mid": {
+   "size": 20942,
+   "sha256": "83b67dbb13821df567219c2c0610d57b35d52e2b80090303372cff94c0d85ac1"
+  },
+  "sample/双连接角.txt": {
+   "size": 331,
+   "sha256": "c7082a8e3940316953c4811343a828eb323ad18622b091c49e946bd79e2f7e6a"
+  },
+  "sample/双连接角类型导线起算数据.txt": {
+   "size": 168,
+   "sha256": "550af2cd830b2d1dd52d1e2d6c1a44911521cfd5e7f8213e77a3800e1630f500"
+  },
+  "sample/analysis/C1.2dm": {
+   "size": 186918,
+   "sha256": "92dcef843bd9b43236f505e4fa02447d7aed1edc42f10e337631d0c0cf4e4db8"
+  },
+  "sample/analysis/C2.2dm": {
+   "size": 186918,
+   "sha256": "feec55e58ffddc2bb2f417d4d69a4a0dace38ed905c9c67d6962b1f23983ae81"
+  },
+  "sample/analysis/C3.2dm": {
+   "size": 186918,
+   "sha256": "62c73daf9182f903984595c7df5d8c8e83371b954342c9ae98d543aae2f060f9"
+  },
+  "sample/analysis/Cud_150.wp": {
+   "size": 51146,
+   "sha256": "1f29c598029cea0af5ca1afdd617316d752144452a90303d3ea0c147f3c7f2ee"
+  },
+  "sample/analysis/Cud_240.wp": {
+   "size": 36176,
+   "sha256": "c5a51e618df301572b3267ce26471d863e398352655e6cd808af1a19b8161689"
+  },
+  "sample/analysis/Cud_90.wp": {
+   "size": 68418,
+   "sha256": "afb25435e36867e3820db54024570ae6c3a3801b5cb38c1148d87d734a2cf36e"
+  },
+  "sample/analysis/Demo3d.dat": {
+   "size": 116684,
+   "sha256": "9c37c647fdf4396ea8a2c43d176285026caa20ce2b4d364873df24032d4e114b"
+  },
+  "sample/analysis/Dsg1.wl": {
+   "size": 64705,
+   "sha256": "23e9d6e6a29736baa36f1153c6c0ddbcfa762e5edc2636a551533a21843c04d5"
+  },
+  "sample/analysis/Dsg1.wp": {
+   "size": 76311,
+   "sha256": "0cbe33e00e085a3a25dc20c409fadb8e36deebfc0d9d2b21cdc161b0aa96483f"
+  },
+  "sample/analysis/Dsg1.wt": {
+   "size": 11046,
+   "sha256": "a567e4de60f6ad7e537816a32e154dd0c26f7a92a8ae9077a8982e9f8781ba15"
+  },
+  "sample/analysis/Dsmt1.wl": {
+   "size": 52137,
+   "sha256": "f04c2537c483c487fa8fabe3edea77b00989d267bc26ad8dd179d39b4a0e7aa8"
+  },
+  "sample/analysis/Dsmt1.wp": {
+   "size": 61624,
+   "sha256": "ca138701e875573e30364f5a89b9c1ce18d6b4614b245858b25bc797794e8a0c"
+  },
+  "sample/analysis/Dsmt1.wt": {
+   "size": 11414,
+   "sha256": "9fe159a6b12680b96733a501c1b8e5de3f14162e17ae776a8769a90ca9d543ca"
+  },
+  "sample/analysis/Dsse1.wl": {
+   "size": 66293,
+   "sha256": "eef24877ad8942dad7c221175bc904c9346f311cc96c677996fb52ba834c1d75"
+  },
+  "sample/analysis/Dsse1.wp": {
+   "size": 76679,
+   "sha256": "e89d8c83fe6900bb707ecd8843b2b67244c6536128295afa74bcec194d19ec24"
+  },
+  "sample/analysis/Dsse1.wt": {
+   "size": 11138,
+   "sha256": "e47c8a301f2b295aa1ed64dda68fb44063687c54484b60af074b6bcf48a26787"
+  },
+  "sample/analysis/Fault.wl": {
+   "size": 175273,
+   "sha256": "7e487f8a7e82b2ea88cf4797a6ecc753bc88222f712701746bec76e70a6cce9d"
+  },
+  "sample/analysis/Lar.wp": {
+   "size": 428178,
+   "sha256": "8dbec6411fa49cf5b04c38a296f4ded8d1c83a04f14d490954e16426f224e7f7"
+  },
+  "sample/analysis/Tong.wt": {
+   "size": 15574,
+   "sha256": "f6ead7aca0936103f6d4951f51dac10e85d41dbf410e51de1c65fe8212242339"
+  },
+  "sample/analysis/Tz_1000.3bn": {
+   "size": 30240,
+   "sha256": "fdfd51217ec0c974f63f6433344ca96423e92a1b960c07d9508294e6f9efd75d"
+  },
+  "sample/analysis/Tz_1000.3dm": {
+   "size": 557018,
+   "sha256": "7a9c3979371274e250432413945f1026e6e42d93ee215d65d64869067254c097"
+  },
+  "sample/analysis/Tz_log0.3dm": {
+   "size": 557018,
+   "sha256": "f2f9a939a635e23b64703ceeb73e5c37c5cfc188fb995745611fcce3cffa3e6b"
+  },
+  "sample/地图库演示数据/地图库演示数据说明.doc": {
+   "size": 38400,
+   "sha256": "1f80799cbff78149fe39295eba0494c17512b03c7c9baba8689b5945c268e9d5"
+  },
+  "sample/地图库演示数据/地图库演示数据说明.txt": {
+   "size": 38,
+   "sha256": "1751166e2407e104405905f9eb4a149a6e4ed9b6f940fcc89d63a99a1a8018db"
+  },
+  "sample/地图库演示数据/地图库管理.dbs": {
+   "size": 13833,
+   "sha256": "f24639836ac3427967f93dff1d61014df9992c1d15433903f1835d947be107f5"
+  },
+  "sample/地图库演示数据/其他/3-4.wl": {
+   "size": 97840,
+   "sha256": "2c4e350b48e0d1ba880f7a97db9fe40627231f82c99af7d7619bfe6b509e8411"
+  },
+  "sample/地图库演示数据/其他/4-4.wl": {
+   "size": 161828,
+   "sha256": "981f70989a103db9a0fa2a6dd8613088941ec8b6d0e2b578459530437f0f175a"
+  },
+  "sample/地图库演示数据/居民地线/3-2.wl": {
+   "size": 319160,
+   "sha256": "421f863a4d21d87af6bb02448110b7a325eeb31289db1e3f30d5d29f181349b2"
+  },
+  "sample/地图库演示数据/居民地线/4-2.wl": {
+   "size": 450780,
+   "sha256": "a1ae9acecd20cf6bb1e48cbca9c44810e604c2dd93444656b416ce3183be61bf"
+  },
+  "sample/地图库演示数据/居民地面/3-2.wp": {
+   "size": 3264,
+   "sha256": "6c4774f1f7a2c3b724b90891d7c3d857063bee0d6c0d441ee7aabd5d1017805e"
+  },
+  "sample/地图库演示数据/居民地面/4-2.wp": {
+   "size": 3397,
+   "sha256": "3ed93fc7954ca9999cd265a082fc94138323643f7e2e397dcc110a33e99f00c8"
+  },
+  "sample/地图库演示数据/植被面/3-1.wp": {
+   "size": 5011,
+   "sha256": "925e36c77ff88b1195efc0f4bce1505a8d36175bd2b4039676b03aa33781a2c5"
+  },
+  "sample/地图库演示数据/植被面/4-1.wp": {
+   "size": 4035,
+   "sha256": "6896503b70b6717bd685a6f24c18434f708576b11d983e56861cb2c86b057238"
+  },
+  "sample/地图库演示数据/水系线/3-3.wl": {
+   "size": 3386,
+   "sha256": "17885a4aa0ad2fa6ea1ce99c58690056af076158fbac126f88e02cca55054067"
+  },
+  "sample/地图库演示数据/水系线/4-3.wl": {
+   "size": 2138,
+   "sha256": "5085d7314abc6bc69fb2798bc2cca64e0a564402f4b3e0787e68f588b6890551"
+  },
+  "sample/地图库演示数据/水系面/3-3.wp": {
+   "size": 3441,
+   "sha256": "a28a97fce720227dc6304f3330d181a3882e4242e2103ff985f62f952a11d4f4"
+  },
+  "sample/地图库演示数据/水系面/4-3.wp": {
+   "size": 2817,
+   "sha256": "2b15d768ceb60ab3827c8414ff43aad2650c51244c0a579c919ded5f6c1623f6"
+  },
+  "sample/地图库演示数据/道路/3-1.wl": {
+   "size": 262760,
+   "sha256": "218685df20e88918d7296ecb9e8342099783ce1fccd11ec5aec77ccc79aa6911"
+  },
+  "sample/地图库演示数据/道路/4-1.wl": {
+   "size": 55466,
+   "sha256": "e3cf295a9e5f4a6d4cbcda55d9e4f9f48b61d3789ea8c9b6820432ff0e3844f9"
+  },
+  "sample/校正演示数据/1.pnt": {
+   "size": 2279,
+   "sha256": "e870e7f56d79c43624006ca0b4409b58cb075b4f58d0a1aace0806a91e1a53dc"
+  },
+  "sample/校正演示数据/地貌.wl": {
+   "size": 1720,
+   "sha256": "480fe95557e0fa3ba0b8fb03b70b77ccc74dc8344ec5a41d2ea91862725fdbb1"
+  },
+  "sample/校正演示数据/居民地.wl": {
+   "size": 1768,
+   "sha256": "023c85d771f6eed205ccd88ee6fd62fdf4bf9fdd47dad2b87c58a2bfe644be3c"
+  },
+  "sample/校正演示数据/居民地.wp": {
+   "size": 2895,
+   "sha256": "f19b0d991f370d4f9e8b5b2bde66faa80ace3b2c7435b726120f4f0c1b1a2e22"
+  },
+  "sample/校正演示数据/居民地.wt": {
+   "size": 1218,
+   "sha256": "7bf5a46abe688d911588c135a73273cd7775939fd12db310ae50ca6747d999ab"
+  },
+  "sample/校正演示数据/方里网.wt": {
+   "size": 5936,
+   "sha256": "30257ab86076bfc0301a08f29b7d26152ecd3753a49ae1d912db3b6d45121349"
+  },
+  "sample/校正演示数据/标准.wl": {
+   "size": 11680,
+   "sha256": "61aeb418f854599e66d8128b2f32c50439468b1390500bb363364caaaa600fbe"
+  },
+  "sample/校正演示数据/校正演示数据.MPJ": {
+   "size": 7177,
+   "sha256": "d925ddf415701b372722f93ab94bf12236c3d0224e16794d6a8fcf6bcc23b8c2"
+  },
+  "sample/校正演示数据/校正演示数据说明.txt": {
+   "size": 28,
+   "sha256": "78a5857d7fdc4a9a13e18b1af809a64f638504b9aafabe3c5ac1d229e45a62b6"
+  },
+  "sample/校正演示数据/水系.wl": {
+   "size": 6096,
+   "sha256": "6a9bd520da7194f673aa3f1d47058e58d5b6272f5903bccca3300cc04b187bb0"
+  },
+  "sample/校正演示数据/水系.wt": {
+   "size": 1040,
+   "sha256": "08e2b6dbfef1d89e30b0e62a9c44ac4340c8186d2713b4ffa3534163eb0a1515"
+  },
+  "sample/校正演示数据/独立地物.wl": {
+   "size": 1498,
+   "sha256": "922f4944479d26504f3beef22a4954045a0d760c9827adaefee11c617e3d6eb1"
+  },
+  "sample/校正演示数据/独立地物.wt": {
+   "size": 1618,
+   "sha256": "2bd1e5843cf337943c00843cfe2e7c716cfdff12285a1833618052a15e703f60"
+  },
+  "sample/校正演示数据/等高线.wl": {
+   "size": 22708,
+   "sha256": "94153009e844d500ff0102a5cffb4fbddfb4fbe9b063990858eed95ffd7136f8"
+  },
+  "sample/校正演示数据/等高线.wt": {
+   "size": 1040,
+   "sha256": "08e2b6dbfef1d89e30b0e62a9c44ac4340c8186d2713b4ffa3534163eb0a1515"
+  },
+  "sample/校正演示数据/综合.wl": {
+   "size": 41178,
+   "sha256": "b6438c657657509d23dfb72fb48c06eed2a5c6b37db5b470e0e4e2695ee7ee2e"
+  },
+  "sample/校正演示数据/综合.wp": {
+   "size": 2895,
+   "sha256": "8dc7b39c67804bd1dd02ff5d3fe8fa1a0ce5463d6fec678274642720210ccad7"
+  },
+  "sample/校正演示数据/综合.wt": {
+   "size": 6897,
+   "sha256": "ee480d593469b548b0ddae2a30ca68ee52a6d21a192c24c75cc11452c40cca27"
+  },
+  "sample/校正演示数据/道路.wl": {
+   "size": 13576,
+   "sha256": "814577c8b9f68909af191c1daa303ba16833cf5064d98b09203fee4f46b616f4"
+  },
+  "sample/校正演示数据/道路.wt": {
+   "size": 1488,
+   "sha256": "195c65113d0570260b917b4890ff5682ad070cff6e62767df54f2afdc575d76b"
+  },
+  "Slib/aihead.eps": {
+   "size": 66006,
+   "sha256": "ce90ea7b9ced027faa5ee56e267012c0167212976acc08954abac1ff20ade326"
+  },
+  "Slib/Aihead.ps": {
+   "size": 26839,
+   "sha256": "3be6501dce7fc1b39d5d6c96034e5f87ac3d336e8a287668cbd7240e6bc445e1"
+  },
+  "Slib/arc_map.lin": {
+   "size": 54,
+   "sha256": "f1c187078ea00a528c57b5e52d794321825438d7c57280ae097e707515937738"
+  },
+  "Slib/arc_map.lin_cass": {
+   "size": 2256,
+   "sha256": "f543014e282a59fa38326a77370fcc9c48255ce91365a0582dbf53abe6e6396d"
+  },
+  "Slib/arc_map.pnt": {
+   "size": 54,
+   "sha256": "f1c187078ea00a528c57b5e52d794321825438d7c57280ae097e707515937738"
+  },
+  "Slib/arc_map.pnt_cass": {
+   "size": 4112,
+   "sha256": "187ed4f57128c571136f150d7a5422f2c27a43c0c80a8b5159ac3f532a3c0086"
+  },
+  "Slib/arc_map.reg": {
+   "size": 54,
+   "sha256": "f1c187078ea00a528c57b5e52d794321825438d7c57280ae097e707515937738"
+  },
+  "Slib/Cad_map.clr": {
+   "size": 113,
+   "sha256": "35fc6255b6b674a619fbf8446f5e5859d4191b309aead441f6ee250f5e2e27c2"
+  },
+  "Slib/cad_map.tab": {
+   "size": 84,
+   "sha256": "c0d9bc30c4c95e9da72ee3ea105ebee7aa71c68a3bef9b68e5cabac861b0b54d"
+  },
+  "Slib/cad_map.tab_cass": {
+   "size": 209,
+   "sha256": "b3f76f6009494c4958a469b83c41a25019722eaa45d82d2c404a2a5a780f6c32"
+  },
+  "Slib/Colorlib.lib": {
+   "size": 3500,
+   "sha256": "ee7d841116835b2b01236c178a8d657d5e31733d2782c3673415451ee3eee6d4"
+  },
+  "Slib/Fillgrph.lib": {
+   "size": 101462,
+   "sha256": "d0a80cf4aa67f88bf104c0a5e80b982b31395a17b34d238e6d4da9eba01a6128"
+  },
+  "Slib/Geomap.dic": {
+   "size": 5888,
+   "sha256": "9cb7b766f8f21c52078cb3f11e7db251304784a561ee054e28f4a04ee328958b"
+  },
+  "Slib/GisTInfo.mtg": {
+   "size": 1518,
+   "sha256": "0404346af44dcbe5902b838b0958af3851ae9e2c5f52ff55b8d9fe8f97a1b0be"
+  },
+  "Slib/LINESTY.lib": {
+   "size": 27832,
+   "sha256": "0382f15c2b1226efc072d890d89b50389b530964fa99e2e0ddcb0dbfd431e9fc"
+  },
+  "Slib/Pcolor.lib": {
+   "size": 50620,
+   "sha256": "0070e4c0ac7a53619e27caa5a20c8306f9096d7579356c271cc270d4d987684a"
+  },
+  "Slib/Subgraph.lib": {
+   "size": 1092982,
+   "sha256": "ec6c52966531ab41ae13218222133a7d573e23dd559a6a39a7ae2926b6108368"
+  },
+  "Slib5000/Aihead.eps": {
+   "size": 66006,
+   "sha256": "ce90ea7b9ced027faa5ee56e267012c0167212976acc08954abac1ff20ade326"
+  },
+  "Slib5000/Aihead.ps": {
+   "size": 26839,
+   "sha256": "3be6501dce7fc1b39d5d6c96034e5f87ac3d336e8a287668cbd7240e6bc445e1"
+  },
+  "Slib5000/Cln10000.cln": {
+   "size": 262442,
+   "sha256": "aed5f026f2b64a97c5611d73f5461370f9e66086cf1522acf51677be5038c0ce"
+  },
+  "Slib5000/Cmyklut.xqw": {
+   "size": 1600010,
+   "sha256": "d8a2dce5a37bb94dd7651286d77f0e7ff9c90645eee42b1a8db36b58d0a0bfe5"
+  },
+  "Slib5000/Colorlib.lib": {
+   "size": 3500,
+   "sha256": "ee7d841116835b2b01236c178a8d657d5e31733d2782c3673415451ee3eee6d4"
+  },
+  "Slib5000/Fillgrph.lib": {
+   "size": 122042,
+   "sha256": "14acdc853b62df3b45ed78579c52089982014001b345ff67e2c38d1429ebd8a5"
+  },
+  "Slib5000/Geomap.dic": {
+   "size": 5888,
+   "sha256": "f3b99b5f8dc3abef57ec9a34f6323ddca8865c452b9c345215d11bbdc8051e66"
+  },
+  "Slib5000/GisTInfo.mtg": {
+   "size": 1518,
+   "sha256": "0404346af44dcbe5902b838b0958af3851ae9e2c5f52ff55b8d9fe8f97a1b0be"
+  },
+  "Slib5000/Lablut.xqw": {
+   "size": 1406090,
+   "sha256": "048dfcaba3698458b987b86ae0f5d28ddcec5f85ac52c7807786370fa11dcaab"
+  },
+  "Slib5000/Linesty.LIB": {
+   "size": 66340,
+   "sha256": "4f40a0e56507d5e45ca3a79e07a096f6954e0639efbc7b4ef7dd36ac5479a260"
+  },
+  "Slib5000/Pcolor.lib": {
+   "size": 32124,
+   "sha256": "931a64893abcc076d98b4a45610de333992295e50c72ef4cf66b555a5eadf60d"
+  },
+  "Slib5000/Pltclib.lib": {
+   "size": 230420,
+   "sha256": "d07a6fd9521719ec6f5c6d47b0af78863f745328afc454791ae46398cc6b37b2"
+  },
+  "Slib5000/Rgblut.xqw": {
+   "size": 1406090,
+   "sha256": "3f3b20e63fdccc25c146cc23e799aebbee771a8ef2aa0a9044a941da573965a1"
+  },
+  "Slib5000/Subgraph.LIB": {
+   "size": 166136,
+   "sha256": "98ff65446b4a171b23bc8bb068b3ff6cf41a363ed1667680fbefbce895a4fbb1"
+  },
+  "Slib5000/Suvcode.cfg": {
+   "size": 147455,
+   "sha256": "627762c5dc498372351ca6c4eb08a2aad18d71f4c5872260568d408abc3d6f05"
+  },
+  "Slib5000/Suvlayer.cfg": {
+   "size": 3875,
+   "sha256": "8b6f6133c20c7e730c165b15482760bd1dab85bb7322c2fe4de4acdda3985e89"
+  },
+  "SuvSlib/Aihead.eps": {
+   "size": 66006,
+   "sha256": "ce90ea7b9ced027faa5ee56e267012c0167212976acc08954abac1ff20ade326"
+  },
+  "SuvSlib/cad_map.clr": {
+   "size": 8343,
+   "sha256": "3528402c6fe1b5ac4d607e6e962c46971b59ae6f6bc71ac6fde32a648e875087"
+  },
+  "SuvSlib/Colorlib.lib": {
+   "size": 3500,
+   "sha256": "ee7d841116835b2b01236c178a8d657d5e31733d2782c3673415451ee3eee6d4"
+  },
+  "SuvSlib/Fillgrph.lib": {
+   "size": 38036,
+   "sha256": "a19583a7185bc7cd6f788546ff235c02fac8747b876c082e191fb74b4a36d419"
+  },
+  "SuvSlib/Geomap.dic": {
+   "size": 5888,
+   "sha256": "4e3cfbc43046086f2b5796688821001e68055104fede709cb4a67d911585af7b"
+  },
+  "SuvSlib/GisTInfo.mtg": {
+   "size": 1518,
+   "sha256": "0404346af44dcbe5902b838b0958af3851ae9e2c5f52ff55b8d9fe8f97a1b0be"
+  },
+  "SuvSlib/Linesty.lib": {
+   "size": 48584,
+   "sha256": "4df60ba1a3829ff57643f09720b7517c6cd4e964488de8e48eba7b525866a5cf"
+  },
+  "SuvSlib/Pcolor.lib": {
+   "size": 31420,
+   "sha256": "41cc1ba0b138229d0d6b54127ee21f0e0ec1dd31a4e0448dc69cbb603ec40139"
+  },
+  "SuvSlib/Pltclib.lib": {
+   "size": 230420,
+   "sha256": "d07a6fd9521719ec6f5c6d47b0af78863f745328afc454791ae46398cc6b37b2"
+  },
+  "SuvSlib/Subgraph.lib": {
+   "size": 231010,
+   "sha256": "7188529c8a68d08967994860660eec0c177b334e26f8805a079fb40ca4a2e7d0"
+  },
+  "SuvSlib/Suvcode.cfg": {
+   "size": 380228,
+   "sha256": "1fd6ebe28a6e47aafaba7c015c2d466e81445662d6320c9b58893bb673825eb9"
+  },
+  "SuvSlib/suvcodeCE.CFG": {
+   "size": 184376,
+   "sha256": "f085db270a255043ffc4499b7eff45914d0844b8e1b925d38d4c9db4e0bda6c7"
+  },
+  "SuvSlib/Suvlayer.cfg": {
+   "size": 3051,
+   "sha256": "2a3c86a2cb6393fe4faa09c82b0a2a2d1136d968eca577df15bb08fc685449c5"
+  },
+  "SuvSlib/WeltopToMapgis.cod": {
+   "size": 20254,
+   "sha256": "08cad4007d59d5c05626104378ce0f2b32a9e06f3af5a2322b6cfaf90ea2a5ac"
+  },
+  "SuvSlib/zdmap.mpj": {
+   "size": 2377,
+   "sha256": "fbd5d4c279b912a35471fa55279c7da43cd085245d30d10e50362cf64e9b1b5f"
+  },
+  "SuvSlib/Zdmap.wl": {
+   "size": 5329,
+   "sha256": "51d6d73c2458e522d92b9feea87fc4ef0271092b9997b44580c256044687e683"
+  },
+  "SuvSlib/Zdmap.wt": {
+   "size": 3455,
+   "sha256": "d51d0f10f39210234423e3f3015862ec6cf42aff2d8c593960cb240331cbbbaa"
+  }
+ }
+}
