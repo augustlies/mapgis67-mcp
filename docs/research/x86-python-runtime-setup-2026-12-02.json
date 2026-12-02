@@ -1,0 +1,92 @@
+﻿{
+    "recorded_at":  "2026-12-02T18:10:19.0509016+08:00",
+    "scope":  "Isolated x86 runtime and venv only under %LOCALAPPDATA%\\mapgis67-mcp; did not modify system Python, PATH, registry, or existing project venv. No MapGIS component registration/loading, MapGIS service/DogServer launch, or COM call.",
+    "source_docs":  [
+                        "AGENTS.md",
+                        "docs/environment.md",
+                        "HANDOFF.md",
+                        "pyproject.toml"
+                    ],
+    "python_installer":  {
+                             "source_url":  "https://www.python.org/ftp/python/3.14.10/python-3.14.10.exe",
+                             "release_page":  "https://www.python.org/downloads/release/python-31410/",
+                             "local_path":  "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86-installer.exe",
+                             "version":  "3.14.10",
+                             "architecture":  "Windows x86 / 32-bit",
+                             "sha256":  "c8f1a16db9afd76ca74b5f8e28eeaad408bca10894c9d080443bde83def3ed09",
+                             "published_sha256":  "c8f1a16db9afd76ca74b5f8e28eeaad408bca10894c9d080443bde83def3ed09",
+                             "sha256_matches":  true,
+                             "authenticode_status":  "Valid",
+                             "executed":  false,
+                             "reason":  "Used official CPython pythonx86 NuGet runtime extraction to honor the no-registry-change constraint; the full installer may leave installer/uninstall registration."
+                         },
+    "runtime_source":  {
+                           "package":  "pythonx86 3.14.10",
+                           "maintainer":  "CPython/Python project on NuGet",
+                           "source_url":  "https://www.nuget.org/packages/pythonx86/3.14.10",
+                           "download_url":  "https://www.nuget.org/api/v2/package/pythonx86/3.14.10",
+                           "local_path":  "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\pythonx86-3.14.10.nupkg",
+                           "sha256":  "fd47b2d9fa6a5585c36ac87b65e172461fc66ee57b3b41fe2d96a3078433c9f6",
+                           "extracted_from":  "tools/*",
+                           "runtime_directory":  "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86",
+                           "runtime_executable":  "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86\\python.exe"
+                       },
+    "installation_commands":  [
+                                  "Invoke-WebRequest -Uri \u0027https://www.nuget.org/api/v2/package/pythonx86/3.14.10\u0027 -OutFile \u0027C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\pythonx86-3.14.10.nupkg\u0027",
+                                  "Expand-Archive -LiteralPath \u0027C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\pythonx86-3.14.10.zip\u0027 -DestinationPath \u0027C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\pythonx86-3.14.10-unpacked\u0027",
+                                  "Copy-Item -Path \u0027C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\pythonx86-3.14.10-unpacked\\tools\\*\u0027 -Destination \u0027C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86\u0027 -Recurse",
+                                  "\"C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86\\python.exe\" -m venv \"C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\"",
+                                  "\"C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Scripts\\python.exe\" -m pip install --disable-pip-version-check --only-binary=:all: pywin32==312"
+                              ],
+    "python_verification":  {
+                                "executable":  "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Scripts\\python.exe",
+                                "version":  "3.14.10",
+                                "bits":  32,
+                                "prefix":  "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86",
+                                "base_prefix":  "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86"
+                            },
+    "pywin32":  {
+                    "package":  "pywin32",
+                    "version":  "312",
+                    "installed_in":  "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86",
+                    "wheel_tag":  "cp314-cp314-win32",
+                    "published_wheel_sha256":  "a77a90fbb6881238d2ca9c6fd797b25817f3768fe78d214a90137ff055a75f5b",
+                    "pypi_source":  "https://pypi.org/pypi/pywin32/312/json",
+                    "pip_exit_code":  0,
+                    "import_verification":  [
+                                                "312",
+                                                "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Lib\\site-packages\\win32\\win32api.pyd",
+                                                "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Lib\\site-packages\\pywin32_system32\\pythoncom314.dll",
+                                                "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Lib\\site-packages\\pywin32_system32\\pywintypes314.dll"
+                                            ],
+                    "postinstall_script_run":  false
+                },
+    "installed_packages":  [
+                               {
+                                   "name":  "pip",
+                                   "version":  "26.2.2"
+                               },
+                               {
+                                   "name":  "pywin32",
+                                   "version":  "312"
+                               }
+                           ],
+    "path_registry_safety":  {
+                                 "PATH_changed_by_actions":  false,
+                                 "system_python_modified":  false,
+                                 "existing_64bit_venv_modified":  false,
+                                 "pythoncore_registry_entries_after_check":  "HKEY_CURRENT_USER\\Software\\Python\\PythonCore\\3.14",
+                                 "runtime_registered":  false,
+                                 "notes":  "NuGet runtime was expanded as files; venv/pip operations were invoked with explicit executable paths. Installer EXE was not executed."
+                             },
+    "verification":  {
+                         "base_interpreter_command":  "\"C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86\\python.exe\" -c \"import sys,struct; print(sys.version); print(struct.calcsize(\u0027P\u0027)*8)\"",
+                         "venv_interpreter_command":  "\"C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Scripts\\python.exe\" -c \"import sys,struct,platform; print(sys.executable, platform.python_version(), struct.calcsize(\u0027P\u0027)*8)\"",
+                         "base_bits":  32,
+                         "venv_bits":  32,
+                         "version":  "3.14.10",
+                         "venv_created":  true,
+                         "pywin32_imports_succeeded":  true,
+                         "mapgis_loaded_or_called":  false
+                     }
+}

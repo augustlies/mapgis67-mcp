@@ -1,0 +1,77 @@
+﻿{
+    "RecordedAt":  "2026-12-02T16:53:37.6499302+08:00",
+    "Repository":  "D:\\AI Playground\\mapgis67-mcp",
+    "Commands":  [
+                     "Get-CimInstance Win32_Service | Where-Object { DisplayName -eq \"MAPGIS Licence Service\" -or Name -match \"MapGIS.*Licen|Licen.*MapGIS\" } | Select Name,DisplayName,State,StartMode,StartName,ProcessId,PathName,ExitCode,ServiceSpecificExitCode",
+                     "sc.exe qc zdLccSvc",
+                     "sc.exe queryex zdLccSvc",
+                     "Get-Item C:\\Windows\\SysWOW64\\zdLccSvc.exe; Get-FileHash -Algorithm SHA256; Get-AuthenticodeSignature",
+                     "Get-WinEvent -FilterHashtable @{LogName=\"System\";ProviderName=\"Service Control Manager\";StartTime=(Get-Date).AddDays(-30)} | Where-Object Message matches zdLccSvc or MAPGIS Licence Service",
+                     "Start-Service -Name zdLccSvc -ErrorAction Stop  # exactly one start attempt",
+                     "Get-CimInstance Win32_Service -Filter \"Name=\u0027zdLccSvc\u0027\"; sc.exe queryex zdLccSvc"
+                 ],
+    "ServiceBefore":  {
+                          "Name":  "zdLccSvc",
+                          "DisplayName":  "MAPGIS Licence Service",
+                          "State":  "Stopped",
+                          "StartMode":  "Auto",
+                          "StartName":  "LocalSystem",
+                          "ProcessId":  0,
+                          "PathName":  "C:\\Windows\\SysWOW64\\zdLccSvc.exe",
+                          "ExitCode":  0,
+                          "ServiceSpecificExitCode":  0
+                      },
+    "ScQc":  "[SC] QueryServiceConfig SUCCESS\r\n\r\nSERVICE_NAME: zdLccSvc\r\n        TYPE               : 110  WIN32_OWN_PROCESS (interactive)\r\n        START_TYPE         : 2   AUTO_START\r\n        ERROR_CONTROL      : 1   NORMAL\r\n        BINARY_PATH_NAME   : C:\\Windows\\SysWOW64\\zdLccSvc.exe\r\n        LOAD_ORDER_GROUP   : \r\n        TAG                : 0\r\n        DISPLAY_NAME       : MAPGIS Licence Service\r\n        DEPENDENCIES       : RPCSS\r\n        SERVICE_START_NAME : LocalSystem",
+    "ScQueryBefore":  "\r\nSERVICE_NAME: zdLccSvc \r\n        TYPE               : 110  WIN32_OWN_PROCESS  (interactive)\r\n        STATE              : 1  STOPPED \r\n        WIN32_EXIT_CODE    : 0  (0x0)\r\n        SERVICE_EXIT_CODE  : 0  (0x0)\r\n        CHECKPOINT         : 0x0\r\n        WAIT_HINT          : 0x0\r\n        PID                : 0\r\n        FLAGS              :",
+    "Executable":  {
+                       "Path":  "C:\\Windows\\SysWOW64\\zdLccSvc.exe",
+                       "Length":  106496,
+                       "CreationTimeUtc":  "2025-10-10T04:01:38.5615881Z",
+                       "LastWriteTimeUtc":  "2004-12-13T04:48:52.0000000Z",
+                       "FileVersion":  "1, 0, 0, 1",
+                       "ProductVersion":  "1, 0, 0, 1",
+                       "SHA256":  "B46C43413BC30E6A16E8170B7371AEC2C77523ABEEB6AD608CC95F5770A972F9",
+                       "Signature":  {
+                                         "Status":  2,
+                                         "StatusMessage":  "未对文件 C:\\Windows\\SysWOW64\\zdLccSvc.exe 进行数字签名。无法在当前系统上运行该脚本。有关运行脚本和设置执行策略的详细信息，请参阅 https:/go.microsoft.com/fwlink/?LinkID=135170 中的 about_Execution_Policies",
+                                         "SignerSubject":  null
+                                     }
+                   },
+    "RecentServiceEventsBefore":  [
+
+                                  ],
+    "StartAttempt":  {
+                         "Command":  "Start-Service -Name zdLccSvc -ErrorAction Stop",
+                         "AttemptedAt":  "2026-12-02T16:53:21.7961644+08:00",
+                         "Succeeded":  false,
+                         "Error":  {
+                                       "Message":  "无法启动服务“MAPGIS Licence Service (zdLccSvc)”。",
+                                       "FullyQualifiedErrorId":  "StartServiceFailed,Microsoft.PowerShell.Commands.StartServiceCommand",
+                                       "Category":  "OpenError",
+                                       "HResult":  "0x80131501"
+                                   }
+                     },
+    "ServiceAfter":  {
+                         "Name":  "zdLccSvc",
+                         "DisplayName":  "MAPGIS Licence Service",
+                         "State":  "Stopped",
+                         "StartMode":  "Auto",
+                         "StartName":  "LocalSystem",
+                         "ProcessId":  0,
+                         "PathName":  "C:\\Windows\\SysWOW64\\zdLccSvc.exe",
+                         "ExitCode":  0,
+                         "ServiceSpecificExitCode":  0
+                     },
+    "ScQueryAfter":  "\r\nSERVICE_NAME: zdLccSvc \r\n        TYPE               : 110  WIN32_OWN_PROCESS  (interactive)\r\n        STATE              : 1  STOPPED \r\n        WIN32_EXIT_CODE    : 0  (0x0)\r\n        SERVICE_EXIT_CODE  : 0  (0x0)\r\n        CHECKPOINT         : 0x0\r\n        WAIT_HINT          : 0x0\r\n        PID                : 0\r\n        FLAGS              :",
+    "RecentServiceEventsAfter":  [
+
+                                 ],
+    "DogServerProcessCheck":  [
+
+                              ],
+    "SafetyNote":  "No startup type/config/registry/binary changes; DogServer, MapGIS DLL/COM not launched or called.",
+    "AnyProviderEventSearchCommand":  "Get-WinEvent -FilterHashtable @{LogName=\"System\",\"Application\";StartTime=(Get-Date).AddDays(-30)} | Where-Object Message -match \"zdLccSvc|MAPGIS Licence Service|zdLccSvc.exe\"",
+    "RecentRelatedEventsAnyProvider":  [
+
+                                       ]
+}

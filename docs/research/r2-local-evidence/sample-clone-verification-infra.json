@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-02T10:40:51.079687+00:00",
+  "method": "read-only SHA-256/size check and fresh pymapgis.Reader on existing clone paths; no clone creation or writes",
+  "source": {
+    "path": "D:\\AI Playground\\mapgis67-mcp\\sdk\\samples\\01_图列.WT",
+    "size_bytes": 17256,
+    "sha256_before": "1ce4f6557a59ef6769c29ce92aa3ef21305f2c8944e6aed7733a72edc1f24a70",
+    "sha256_after": "1ce4f6557a59ef6769c29ce92aa3ef21305f2c8944e6aed7733a72edc1f24a70",
+    "unchanged_during_check": true
+  },
+  "clone_root": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\write-probe",
+  "clones_found": 1,
+  "clones": [
+    {
+      "clone_path": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\write-probe\\20261202T1822-123f0fe2b90a48fc9c0cccb2a484a301\\input.WT",
+      "size_bytes": 17256,
+      "sha256_before_read": "1ce4f6557a59ef6769c29ce92aa3ef21305f2c8944e6aed7733a72edc1f24a70",
+      "sha256_after_read": "1ce4f6557a59ef6769c29ce92aa3ef21305f2c8944e6aed7733a72edc1f24a70",
+      "byte_identical_to_source_before_read": true,
+      "byte_unchanged_by_reader": true,
+      "readback": {
+        "status": "success",
+        "feature_count": 113,
+        "shape_type": "POINT",
+        "fields": [
+          "ID"
+        ]
+      }
+    }
+  ],
+  "creation_provenance": {
+    "creation_script_or_command": "unknown/not present in repository evidence at verification time",
+    "creation_was_performed_by_this_script": false
+  },
+  "reader_runtime": {
+    "current_process_is_64_bit": true,
+    "runtime_role": "independent readback only; x86 native calls not performed"
+  },
+  "safety": {
+    "source_modified": false,
+    "clone_modified": false,
+    "clone_created": false,
+    "dll_or_com_called": false,
+    "worker_gui_or_service_started": false
+  }
+}

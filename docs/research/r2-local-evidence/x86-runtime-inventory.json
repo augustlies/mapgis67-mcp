@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-02T10:20:11.146771+00:00",
+  "scope": "read-only inventory; no install/download/service/GUI/Worker launch, no DLL/COM call, no sample clone/write",
+  "launcher": {
+    "command": [
+      "py.exe",
+      "-0p"
+    ],
+    "returncode": 0,
+    "stdout": "-V:3.14          C:\\Program Language\\Python-3.14.0-amd64\\python.exe\n -V:3.14[-64] *   C:\\Users\\ASUS\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "stderr": ""
+  },
+  "isolated_runtime": {
+    "base_directory": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp",
+    "python": {
+      "path": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86\\python.exe",
+      "exists": true,
+      "returncode": 0,
+      "stdout": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86\\python.exe\n3.14.10\n32\nC:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86\\python.exe",
+      "stderr": "",
+      "version": "3.14.10",
+      "bits": 32,
+      "base_executable": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86\\python.exe"
+    },
+    "venv_python": {
+      "path": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Scripts\\python.exe",
+      "exists": true,
+      "returncode": 0,
+      "stdout": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Scripts\\python.exe\n3.14.10\n32\nC:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86\\python.exe",
+      "stderr": "",
+      "version": "3.14.10",
+      "bits": 32,
+      "base_executable": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86\\python.exe"
+    },
+    "venv_pywin32": {
+      "returncode": 0,
+      "installed": true,
+      "stdout": "Name: pywin32\nVersion: 312\nSummary: Python for Windows Extensions\nHome-page: https://github.com/mhammond/pywin32\nAuthor: Mark Hammond (et al)\nAuthor-email: mhammond@skippinet.com.au\nLicense: PSF\nLocation: C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Lib\\site-packages\nRequires: \nRequired-by:",
+      "stderr": ""
+    },
+    "venv_mapgis2shp": {
+      "returncode": 1,
+      "installed": false,
+      "stdout": "",
+      "stderr": "WARNING: Package(s) not found: mapgis2shp"
+    },
+    "installer": {
+      "path": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\python-3.14.10-x86-installer.exe",
+      "exists": true,
+      "size_bytes": 31966704,
+      "sha256": "c8f1a16db9afd76ca74b5f8e28eeaad408bca10894c9d080443bde83def3ed09",
+      "signature_status": "Valid / Python Software Foundation (previous read-only PowerShell check)"
+    },
+    "nupkg": {
+      "path": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\pythonx86-3.14.10.nupkg",
+      "exists": true,
+      "size_bytes": 14216670,
+      "sha256": "fd47b2d9fa6a5585c36ac87b65e172461fc66ee57b3b41fe2d96a3078433c9f6"
+    },
+    "zip": {
+      "path": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\pythonx86-3.14.10.zip",
+      "exists": true,
+      "size_bytes": 14216670,
+      "sha256": "fd47b2d9fa6a5585c36ac87b65e172461fc66ee57b3b41fe2d96a3078433c9f6"
+    },
+    "package_archive_hashes_equal": true,
+    "official_upstream_checksum_comparison": "not performed; local hash is recorded, installer Authenticode publisher was valid"
+  },
+  "worker": {
+    "repo_filename_candidates": [],
+    "native_worker_ready": false
+  },
+  "session": {
+    "query_ok": true,
+    "session_id": 3,
+    "interactive_gt_zero": true
+  },
+  "sample": {
+    "path": "D:\\AI Playground\\mapgis67-mcp\\sdk\\samples\\01_图列.WT",
+    "exists": true,
+    "read_status": "success",
+    "feature_count": 113,
+    "shape_type": "POINT"
+  },
+  "clone": {
+    "path": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\write-probe",
+    "exists": false,
+    "created_by_check": false
+  },
+  "gui_candidates": [
+    {
+      "path": "D:\\AI Playground\\GIS\\mapgis67\\program\\MapSee6x.exe",
+      "exists": true,
+      "launched_by_check": false
+    },
+    {
+      "path": "D:\\GIS\\mapgis67\\program\\MapSee6x.exe",
+      "exists": true,
+      "launched_by_check": false
+    }
+  ],
+  "gui_process_query": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "licence_service": {
+    "current_query_returncode": 0,
+    "current_query_stdout": "SERVICE_NAME: zdLccSvc \n        TYPE               : 110  WIN32_OWN_PROCESS  (interactive)\n        STATE              : 1  STOPPED \n        WIN32_EXIT_CODE    : 0  (0x0)\n        SERVICE_EXIT_CODE  : 0  (0x0)\n        CHECKPOINT         : 0x0\n        WAIT_HINT          : 0x0\n        PID                : 0\n        FLAGS              :",
+    "current_query_stderr": "",
+    "prior_authorized_start_succeeded": false,
+    "prior_start_error": "无法启动服务“MAPGIS Licence Service (zdLccSvc)”。",
+    "retry_performed": false
+  },
+  "changes_applied": {
+    "downloaded_by_check": false,
+    "installed_by_check": false,
+    "path_or_registry_modified": false,
+    "service_configuration_changed": false,
+    "sample_modified": false,
+    "clone_created": false,
+    "worker_or_gui_started": false,
+    "dll_or_com_called": false,
+    "native_write_attempted": false
+  }
+}

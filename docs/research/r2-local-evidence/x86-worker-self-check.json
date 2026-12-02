@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-02T12:50:37.867125+00:00",
+  "probe": "fail-closed-x86-worker-self-check-noop",
+  "mode": "self_check",
+  "attempted_native_call": false,
+  "native_capabilities": [],
+  "watchdog_hook": {
+    "injected": true,
+    "implementation": "native-free no-op detector; valid only because this worker advertises no native capabilities",
+    "dialog_detection_claimed": false
+  },
+  "inputs": [
+    {
+      "path": "docs/research/r2-local-evidence/x86-runtime-inventory.json",
+      "sha256": "e6b2e0d935f03411df08d9fb730b68bba96d2a164674fe9d2b45667985394091"
+    }
+  ],
+  "child_command": [
+    "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Scripts\\python.exe",
+    "-B",
+    "-c",
+    "import sys; sys.path.insert(0, r'D:\\AI Playground\\mapgis67-mcp\\src'); from mapgis_mcp.worker_runtime import main; sys.argv=['mapgis-worker-runtime','--mode','self_check']; raise SystemExit(main())"
+  ],
+  "timeout_seconds": 5.0,
+  "startup_timeout_seconds": 5.0,
+  "handshake": {
+    "type": "ready",
+    "protocol_version": 1,
+    "mode": "self_check",
+    "pid": 173068,
+    "bits": 32,
+    "session_id": 3,
+    "active_console_session_id": 3,
+    "session_state": "Active",
+    "winstation": "Console",
+    "apartment": {
+      "type": "MAINSTA",
+      "type_value": 3,
+      "qualifier_value": 0
+    },
+    "capabilities": [
+      "noop",
+      "self_check"
+    ],
+    "native_capabilities": []
+  },
+  "self_check_result": {
+    "status": "succeeded",
+    "mode": "self_check",
+    "native_calls": 0,
+    "pid": 173068,
+    "bits": 32,
+    "session_id": 3,
+    "apartment": {
+      "type": "MAINSTA",
+      "type_value": 3,
+      "qualifier_value": 0
+    }
+  },
+  "noop_result": {
+    "status": "noop",
+    "native_calls": 0,
+    "accepted": true
+  },
+  "blockers": [],
+  "safety": {
+    "mapgis_modules_imported": false,
+    "mapgis_dll_ocx_loaded_or_called": false,
+    "com_component_instantiated": false,
+    "sample_accessed_or_modified": false,
+    "service_gui_or_dogserver_started": false
+  },
+  "limitations": [
+    "This is a real x86 Python/pywin32 self-check/no-op subprocess, not a MapGIS Worker implementation or MapGIS call.",
+    "The injected watchdog callback is a no-op only for native-free self-check/no-op mode; it does not prove modal-dialog detection.",
+    "Successful child session inheritance and STA setup do not establish future MapGIS Worker safety or authorize any native method."
+  ],
+  "stable_summary": {
+    "result": "PASS_SELF_CHECK_NOOP_ONLY",
+    "mode": "self_check",
+    "attempted_native_call": false,
+    "native_capabilities": [],
+    "watchdog_hook_injected": true,
+    "watchdog_is_real_dialog_detector": false,
+    "protocol_version": 1,
+    "child_bits": 32,
+    "child_session_id": 3,
+    "child_active_console_session_id": 3,
+    "child_session_state": "Active",
+    "child_winstation": "Console",
+    "child_apartment_type": "MAINSTA",
+    "capabilities": [
+      "noop",
+      "self_check"
+    ],
+    "self_check_status": "succeeded",
+    "self_check_native_calls": 0,
+    "noop_status": "noop",
+    "noop_native_calls": 0,
+    "blockers": []
+  },
+  "result": "PASS_SELF_CHECK_NOOP_ONLY",
+  "source_sha256": "3f8020f2c751f76d57b6e7b6bc25d1b5f050bebac57a6fdf19dc36ffc4b2eeeb",
+  "invocation": {
+    "executable": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv\\Scripts\\python.exe",
+    "argv": [
+      "scripts/probe_r2_x86_worker.py",
+      "--output",
+      "docs/research/r2-local-evidence/x86-worker-self-check.json"
+    ],
+    "output_path": "docs/research/r2-local-evidence/x86-worker-self-check.json",
+    "exit_code": 0
+  }
+}

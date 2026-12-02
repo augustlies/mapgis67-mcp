@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mapgis67-mcp"
 version = "0.1.0"
-description = "MapGIS 6.7 standalone Windows MCP server with in-process pymapgis read backend"
+description = "Pure-Python MapGIS 6.7 MCP server (zero MapGIS/dongle dependency) for reading, querying, exporting, and attribute editing"
 requires-python = ">=3.11"
 dependencies = ["mcp==2.3.0", "pydantic>=2,<3", "mapgis2shp>=2.7.3,<3"]
 

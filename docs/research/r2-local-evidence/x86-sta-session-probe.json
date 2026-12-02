@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-02T11:52:18.324264+00:00",
+  "probe": "empty-x86-python-sta-session-inheritance",
+  "attempted_mapgis_call": false,
+  "mapgis_worker_tested": false,
+  "parent": {
+    "pid": 158208,
+    "session_id": 3,
+    "active_console_session_id": 3,
+    "wts_connect_state": "Active",
+    "winstation_name": "Console",
+    "current_control_process_interactive_session_ready": true
+  },
+  "child": {
+    "python_path": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Scripts\\python.exe",
+    "pid": 139836,
+    "python_version": "3.14.10",
+    "bits": 32,
+    "session_id": 3,
+    "session_matches_parent": true,
+    "pythoncom_sta_initialized_and_uninitialized": true,
+    "apartment_type": 3,
+    "apartment_type_name": "MAINSTA",
+    "apartment_qualifier": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "stdout_raw": "{\"pid\":139836,\"python_version\":\"3.14.10\",\"bits\":32,\"session_id\":3,\"apartment_type\":3,\"apartment_qualifier\":0,\"apartment_type_name\":\"MAINSTA\"}\n",
+    "stderr_raw": ""
+  },
+  "stable_summary": {
+    "parent_active_console_ready": true,
+    "child_is_32_bit": true,
+    "child_session_matches_parent": true,
+    "child_sta_confirmed": true,
+    "child_probe_succeeded": true,
+    "future_mapgis_worker_session_inheritance": "not tested; empty Python child only"
+  },
+  "command": [
+    "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv-x86\\Scripts\\python.exe",
+    "-B",
+    "-c",
+    "import ctypes, json, os, struct, sys\nfrom ctypes import wintypes\nresult = {\"pid\": os.getpid(), \"python_version\": sys.version.split()[0], \"bits\": struct.calcsize(\"P\") * 8}\nsid = wintypes.DWORD(0)\nif not ctypes.windll.kernel32.ProcessIdToSessionId(os.getpid(), ctypes.byref(sid)):\n    raise ctypes.WinError()\nresult[\"session_id\"] = int(sid.value)\nimport pythoncom\ninitialized = False\ntry:\n    pythoncom.CoInitializeEx(pythoncom.COINIT_APARTMENTTHREADED)\n    initialized = True\n    apartment_type = wintypes.INT(-1)\n    apartment_qualifier = wintypes.INT(-1)\n    ole32 = ctypes.windll.ole32\n    ole32.CoGetApartmentType.argtypes = [ctypes.POINTER(wintypes.INT), ctypes.POINTER(wintypes.INT)]\n    ole32.CoGetApartmentType.restype = ctypes.c_long\n    hr = ole32.CoGetApartmentType(ctypes.byref(apartment_type), ctypes.byref(apartment_qualifier))\n    if hr < 0:\n        raise OSError(f\"CoGetApartmentType failed: HRESULT 0x{hr & 0xffffffff:08x}\")\n    result[\"apartment_type\"] = int(apartment_type.value)\n    result[\"apartment_qualifier\"] = int(apartment_qualifier.value)\n    result[\"apartment_type_name\"] = {0: \"STA\", 3: \"MAINSTA\"}.get(result[\"apartment_type\"], str(result[\"apartment_type\"]))\nfinally:\n    if initialized:\n        pythoncom.CoUninitialize()\nprint(json.dumps(result, separators=(\",\", \":\")))\n"
+  ],
+  "timeout_seconds": 10.0,
+  "source_sha256": "8e247a36d9ce55d20d8bfec5e78afe598159123da114134995130ad0a885c760",
+  "inventory_ref": [
+    {
+      "path": "docs/research/r2-local-evidence/x86-runtime-inventory.json",
+      "sha256": "e6b2e0d935f03411df08d9fb730b68bba96d2a164674fe9d2b45667985394091"
+    }
+  ],
+  "blockers": [],
+  "safety": {
+    "mapgis_module_imported": false,
+    "mapgis_dll_ocx_loaded_or_called": false,
+    "com_component_instantiated": false,
+    "sample_accessed": false,
+    "service_gui_or_worker_started": false,
+    "only_empty_python_child_started": true
+  },
+  "limitations": [
+    "This checks only x86 Python, pywin32 STA setup, and ordinary child-process session inheritance.",
+    "It does not test MapGIS native calls, a MapGIS Worker, dialog detection, native write, readback, or GUI agreement.",
+    "The child is an empty Python probe; real Worker session behavior and safety remain unverified."
+  ],
+  "invocation": {
+    "executable": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv\\Scripts\\python.exe",
+    "argv": [
+      "scripts/probe_r2_x86_sta_session.py",
+      "--output",
+      "docs/research/r2-local-evidence/x86-sta-session-probe.json"
+    ],
+    "output_path": "docs/research/r2-local-evidence/x86-sta-session-probe.json",
+    "exit_code": 0
+  }
+}

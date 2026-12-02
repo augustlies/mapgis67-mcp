@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "native_sample_clone_write_readiness",
+  "checked_at_local": "2026-12-02",
+  "mode": "readiness_only_no_execution",
+  "repo": "D:\\AI Playground\\mapgis67-mcp",
+  "safety": {
+    "dll_or_com_called": false,
+    "service_started": false,
+    "sample_modified": false,
+    "worker_started": false,
+    "gui_started": false,
+    "titan_connected": false,
+    "write_interface_invoked": false
+  },
+  "python": {
+    "project_venv": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv\\Scripts\\python.exe",
+    "project_venv_bits": 64,
+    "project_venv_version": "3.14.2",
+    "system_python_bits": 64,
+    "py_launcher_listed_interpreters": [
+      "3.14 x64: C:\\Program Language\\Python-3.14.0-amd64\\python.exe",
+      "3.14 x64: C:\\Users\\ASUS\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+    ],
+    "32_bit_python": "not_found_in_py_launcher_or_environment_inventory",
+    "evidence": "docs/environment.md states no 32-bit Python; direct runtime bitness probes confirmed project and system Python are 64-bit; `py -0p` listed only x64 interpreters."
+  },
+  "worker_harness": {
+    "native_x86_worker_or_harness_in_current_repo": "not_found",
+    "legacy_real_bridge": "present_but_not_a_native_worker; old bridge path is documented simulated and is not part of current single-machine write route",
+    "session_and_sta_mode": "not_applicable_no_worker; no child process/session/STA startup implementation found",
+    "required_if_introduced": "32-bit child of MCP under active interactive user desktop Session ID > 0; single STA serial queue; timeout and modal-dialog watchdog; never Session 0; only evidence-backed native calls"
+  },
+  "sample_candidate": {
+    "path": "D:\\AI Playground\\mapgis67-mcp\\sdk\\samples\\01_图列.WT",
+    "extension": ".WT",
+    "exists": true,
+    "selection_basis": "Already used by R1 real pymapgis read/query/export evidence; this is a project sample, not a customer sample.",
+    "prior_r1_sha256": "1ce4f6557a59ef6769c29ce92aa3ef21305f2c8944e6aed7733a72edc1f24a70",
+    "current_sha256_rechecked": false,
+    "customer_sample": "not_provided"
+  },
+  "copy_and_output_isolation": {
+    "proposed_root": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\write-probe\\<unique-run-id>",
+    "proposed_source_clone": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\write-probe\\<unique-run-id>\\01_图列.WT",
+    "proposed_output": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\write-probe\\<unique-run-id>\\01_图列-mutated.WT",
+    "root_exists_at_check": false,
+    "copy_created": false,
+    "rule": "Future experiment must copy source, hash-verify clone against source before writes, write only a distinct clone/output, preserve source and any prior output; do not use workspace originals as write target."
+  },
+  "independent_readback": {
+    "available_reader": "pymapgis.Reader",
+    "evidence": "scripts/verify_r1_local.py selects Reader for polygon candidate validation; tests/test_local_backend.py and R1 evidence demonstrate pymapgis native reads and independent GeoPackage reopen via geopandas.",
+    "native_written_copy_roundtrip": "not_yet_tested",
+    "comparison_contract": "must be defined from owner-approved operation and expected values before write; compare relevant attributes/geometry/counts after reopening output with a fresh pymapgis Reader instance",
+    "backend": "pymapgis"
+  },
+  "mapgis_gui": {
+    "candidate_executable": "D:\\AI Playground\\GIS\\mapgis67\\program\\MapSee6x.exe",
+    "exists": true,
+    "alternate_candidate": "D:\\GIS\\mapgis67\\program\\MapSee6x.exe",
+    "exists_alternate": true,
+    "launch_or_open_behavior_verified": false,
+    "interactive_gui_content_check": "manual acceptance path not yet verified; executable presence alone does not prove it can open the candidate format or display/confirm the modified value",
+    "required_acceptance": "Open only the written clone/output in MapGIS GUI; verify the exact changed content agrees with independent pymapgis readback; capture evidence and do not open/write the original as a target."
+  },
+  "write_gate": {
+    "current_r2_decision": "NO-GO / blocked-unproven",
+    "evidence_file": "docs/research/write-path-decision.md",
+    "trusted_signature_available": false,
+    "permission_to_call_write_interface": false,
+    "gate": "Do not invoke any native write interface until R2 reaches an evidence-backed GO, a traceable trusted signature/ownership/error contract and authorization boundary are established, and an owner-approved test operation/expected result is defined. Then require clone write -> fresh pymapgis independent readback equality -> MapGIS GUI equality before enabling any write tool."
+  },
+  "readiness": {
+    "status": "blocked",
+    "blockers": [
+      "No 32-bit Python is installed/listed.",
+      "No x86 Worker/Harness exists in current repo; therefore no verified Session/STA startup behavior.",
+      "R2 decision is NO-GO / blocked-unproven and no trusted write signature is available.",
+      "Customer sample and owner-approved write scenario/expected content are not provided.",
+      "MapGIS GUI executable candidates exist, but opening the clone and confirming exact content has not been exercised."
+    ],
+    "next_safe_step": "Complete R2 static evidence and owner authorization/requirements first; if Go, provision an isolated x86 worker environment and implement only the evidence-backed route. Do not write samples as part of this readiness check."
+  }
+}

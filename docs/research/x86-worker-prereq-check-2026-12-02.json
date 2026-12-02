@@ -1,0 +1,100 @@
+﻿{
+    "recorded_at":  "2026-12-02T17:55:07.3686693+08:00",
+    "repository":  "D:\\AI Playground\\mapgis67-mcp",
+    "read_only_scope":  "No software installation/download, directory or sample copy creation, GUI/Worker/service launch, DLL/COM calls, or service operation.",
+    "source_docs":  [
+                        "AGENTS.md",
+                        "docs/environment.md",
+                        "HANDOFF.md",
+                        "docs/status/sdk.md",
+                        "docs/status/mcp.md"
+                    ],
+    "python_inventory":  {
+                             "launcher_command":  "py -0p",
+                             "launcher_result":  [
+                                                     "-V:3.14 C:\\Program Language\\Python-3.14.0-amd64\\python.exe",
+                                                     "-V:3.14[-64] * C:\\Users\\ASUS\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+                                                 ],
+                             "venv_probes":  [
+                                                 {
+                                                     "path":  "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv\\Scripts\\python.exe",
+                                                     "exists":  true,
+                                                     "bits":  64,
+                                                     "version":  "3.14.2"
+                                                 },
+                                                 {
+                                                     "path":  "D:\\AI Playground\\MapGIS67-Phase0\\mapgis67-mcp\\.venv\\Scripts\\python.exe",
+                                                     "exists":  true,
+                                                     "bits":  64,
+                                                     "version":  "3.14.2"
+                                                 },
+                                                 {
+                                                     "path":  "D:\\AI Playground\\mapgis67-mcp\\.venv\\Scripts\\python.exe",
+                                                     "exists":  false
+                                                 }
+                                             ],
+                             "registry_views_checked":  [
+                                                            "HKCU\\Software\\Python\\PythonCore",
+                                                            "HKLM\\SOFTWARE\\Python\\PythonCore",
+                                                            "HKLM\\SOFTWARE\\WOW6432Node\\Python\\PythonCore"
+                                                        ],
+                             "discovered_registry_python":  "Python 3.14 at C:\\Program Language\\Python-3.14.0-amd64\\ (64-bit); no 32-bit PythonCore key discovered.",
+                             "local_installer_search_roots":  [
+                                                                  "C:\\Users\\ASUS\\Downloads",
+                                                                  "C:\\Users\\ASUS\\AppData\\Local\\Temp",
+                                                                  "C:\\Users\\ASUS\\AppData\\Local\\Programs",
+                                                                  "C:\\Users\\ASUS\\AppData\\Local\\Package Cache"
+                                                              ],
+                             "local_x86_installer_found":  false,
+                             "online_official_installer_checked":  false,
+                             "conclusion":  "No independent 32-bit Python runtime or locally available x86 installer was found in the checked locations. No network/download was attempted."
+                         },
+    "interactive_session":  {
+                                "session_name":  "Console",
+                                "username":  "AugustLies",
+                                "explorer_processes":  [
+                                                           {
+                                                               "ProcessId":  85160,
+                                                               "ExecutablePath":  "C:\\WINDOWS\\Explorer.EXE",
+                                                               "SessionId":  3
+                                                           },
+                                                           {
+                                                               "ProcessId":  129060,
+                                                               "ExecutablePath":  "C:\\WINDOWS\\explorer.exe",
+                                                               "SessionId":  3
+                                                           }
+                                                       ],
+                                "current_interactive_session_id":  3,
+                                "meets_session_1_plus":  true
+                            },
+    "mapgis_gui":  {
+                       "executable":  "D:\\GIS\\mapgis67\\program\\Face67.exe",
+                       "product_name":  "MAPGIS67 应用程序",
+                       "file_version":  "1, 0, 0, 1",
+                       "pe_machine":  "0x014C",
+                       "architecture":  "x86",
+                       "second_copy":  "D:\\AI Playground\\GIS\\mapgis67\\program\\Face67.exe",
+                       "both_copy_same_reported_size":  14401536,
+                       "inspection":  "Read file metadata and PE headers only; executable not launched."
+                   },
+    "x86_worker_sta_blockers":  [
+                                    "No 32-bit Python runtime and no local official x86 installer found; an authorized installer acquisition/installation decision and isolated 32-bit runtime are still needed.",
+                                    "No Worker implementation/build or verified x86 ABI/COM activation/calling convention, structure layout, and DLL/CRT ownership evidence is established by this check.",
+                                    "Need R2 route decision, including TypeLib/export evidence and authorization/license/dongle boundary; Licence Service earlier one-shot start failed and remains stopped (separate evidence).",
+                                    "Need an MCP-child Worker supervisor design with timeout, crash handling, stdout/stderr/IPC isolation, and GUI/UIA popup watchdog.",
+                                    "Need a live behavior test in this interactive Session 3 proving Worker itself reports SessionId 3 and runs a single STA serialized queue; no Worker was built or launched.",
+                                    "Need authorized sample copies and approved write path, then three-way acceptance: write only a copy, independent pymapgis readback equality, and MapGIS GUI opens matching content; preserve original hashes and atomically publish outputs."
+                                ],
+    "commands_run":  [
+                         "py -0p",
+                         "Python executable probes: sys.executable, struct.calcsize(\"P\")*8, platform.python_version()",
+                         "Read-only Python registry/uninstall inventory and local installer searches under the recorded roots",
+                         "Get-CimInstance Win32_Process -Filter \"Name=\u0027explorer.exe\u0027\" | Select ProcessId,SessionId,ExecutablePath",
+                         "Get-ChildItem D:\\GIS\\mapgis67\\program -File -Filter *.exe; inspect Face67.exe file/product versions and PE IMAGE_FILE_HEADER.Machine",
+                         "Repeat Face67.exe metadata/PE check in D:\\AI Playground\\GIS\\mapgis67\\program"
+                     ],
+    "warnings":  [
+                     "py launcher command discovery succeeded; query.exe was not found on PATH, but Explorer process SessionId was read directly.",
+                     "Search only establishes absence in checked local paths/registries, not global absence or online installer availability."
+                 ]
+}

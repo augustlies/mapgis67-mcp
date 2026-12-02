@@ -1,0 +1,352 @@
+{
+  "schema_version": 4,
+  "generated_at_utc": "2026-12-02T14:50:03.099593+00:00",
+  "probe": "final-read-only-r2-native-write-gate",
+  "decision": "BLOCKED",
+  "attempted": false,
+  "call_permitted": false,
+  "blockers": [
+    {
+      "code": "NO_CALLABLE_APPROVED_METHOD",
+      "reason": "Candidate review does not approve every required call path; static decoding is not a call authorization.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/r2-local-evidence/write-candidate-review.json",
+          "sha256": "3a134545b0d51c2a031a4640b4f6fde31765eb88eb689bd05f9b4701d2165266"
+        },
+        {
+          "path": "docs/research/r2-local-evidence/x86-pywin32-signature-crosscheck.json",
+          "sha256": "55166b9927e7f2bb3242194940e19a8628a7c92c817394e915a4186934407f85"
+        }
+      ],
+      "clear_condition": "Owner-approved review must identify a unique method and approve its complete ABI/call contract."
+    },
+    {
+      "code": "INVOCATION_NOT_AUTHORIZED",
+      "reason": "The latest x86 signature cross-check explicitly records invocation_authorized=false.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/r2-local-evidence/x86-pywin32-signature-crosscheck.json",
+          "sha256": "55166b9927e7f2bb3242194940e19a8628a7c92c817394e915a4186934407f85"
+        }
+      ],
+      "clear_condition": "Obtain explicit owner approval after method semantics, ABI, ownership, and safety review."
+    },
+    {
+      "code": "METHOD_TO_COCLASS_ASSOCIATION_NOT_APPROVED",
+      "reason": "The latest static map is not an ABI/call approval, and no reviewed Save/SaveAs candidate has been joined and approved for invocation.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/r2-local-evidence/write-candidate-review.json",
+          "sha256": "3a134545b0d51c2a031a4640b4f6fde31765eb88eb689bd05f9b4701d2165266"
+        },
+        {
+          "path": "docs/research/r2-local-evidence/x86-pywin32-signature-crosscheck.json",
+          "sha256": "55166b9927e7f2bb3242194940e19a8628a7c92c817394e915a4186934407f85"
+        },
+        {
+          "path": "docs/research/r2-local-evidence/typelib-implemented-types-msft-rerun2-20261202.json",
+          "sha256": "4a7fae2e9285a6823a2c2ff9035bafe44dd4a9c6db375058e84234d2cf81cfa4"
+        }
+      ],
+      "clear_condition": "Review and join the selected Save method to its exact implementing coclass/IID, then explicitly approve it."
+    },
+    {
+      "code": "SAVE_CONTRACT_NOT_CALLABLE",
+      "reason": "The save-contract evidence states parameter semantics/ownership or dispatch/ABI route are unverified and no candidate is marked callable/authorized.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/r2-local-evidence/typelib-save-contract-evidence.json",
+          "sha256": "09f26f729ff4347a288c3212fa24743e58853334b19768f04d8fbc637f9e6db5"
+        },
+        {
+          "path": "docs/research/r2-local-evidence/x86-pywin32-signature-crosscheck.json",
+          "sha256": "55166b9927e7f2bb3242194940e19a8628a7c92c817394e915a4186934407f85"
+        }
+      ],
+      "clear_condition": "Establish parameter defaults, direction, ownership/lifetime, path behavior, error behavior, and a validated x86 invocation route."
+    },
+    {
+      "code": "REAL_MAPGIS_WORKER_MISSING",
+      "reason": "The x86 child is only a protocol self-check/no-op process; it contains no MapGIS handler or native call path.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/r2-local-evidence/x86-runtime-inventory.json",
+          "sha256": "e6b2e0d935f03411df08d9fb730b68bba96d2a164674fe9d2b45667985394091"
+        },
+        {
+          "path": "docs/research/r2-local-evidence/x86-worker-self-check.json",
+          "sha256": "1d5d48fa3ab21ed378e1d352b228e89da114d4f11420da7f4559f7e746ae8a08"
+        }
+      ],
+      "clear_condition": "Implement and verify the native-capable x86 Worker only after invocation approval; current no-op worker is insufficient."
+    },
+    {
+      "code": "REAL_MODAL_DIALOG_WATCHDOG_MISSING",
+      "reason": "The probe's injected callback is intentionally a no-op and is not a real modal-dialog watchdog.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/r2-local-evidence/x86-worker-self-check.json",
+          "sha256": "1d5d48fa3ab21ed378e1d352b228e89da114d4f11420da7f4559f7e746ae8a08"
+        }
+      ],
+      "clear_condition": "Provide and test a real modal-dialog watchdog; the no-op callback cannot protect native operations."
+    },
+    {
+      "code": "NATIVE_WORKER_INVENTORY_NOT_READY",
+      "reason": "Runtime inventory does not report a native MapGIS Worker ready.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/r2-local-evidence/x86-runtime-inventory.json",
+          "sha256": "e6b2e0d935f03411df08d9fb730b68bba96d2a164674fe9d2b45667985394091"
+        },
+        {
+          "path": "docs/research/r2-local-evidence/x86-worker-self-check.json",
+          "sha256": "1d5d48fa3ab21ed378e1d352b228e89da114d4f11420da7f4559f7e746ae8a08"
+        }
+      ],
+      "clear_condition": "Record a real Worker artifact and its safety checks; do not infer readiness from the empty self-check child."
+    },
+    {
+      "code": "CLONE_CREATION_PROVENANCE_UNKNOWN",
+      "reason": "Clone bytes are verified, but its creation script/command is unknown; it is not an authorized write target.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/r2-local-evidence/sample-clone-verification-infra.json",
+          "sha256": "46ba68ac0a00267fc7cbf596450327560edacb5c4d8a6443fd5e7cea6daa4196"
+        }
+      ],
+      "clear_condition": "Do not use this clone; create a new clone using a recorded approved command and record source/clone paths and hashes."
+    },
+    {
+      "code": "LICENCE_SERVICE_NOT_RUNNING_AT_LAST_CHECK",
+      "reason": "Historical service record after the one authorized attempt states 'Stopped'; this gate performs no live query or retry.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/licence-service-check-2026-12-02.json",
+          "sha256": "1801fa1ea9875a74980b051d5c2a37ec2538a5b0a9878517746d20e4e96b3b7e"
+        }
+      ],
+      "clear_condition": "Resolve the service failure under a separately approved action; this gate will not start or retry it."
+    },
+    {
+      "code": "LICENCE_SERVICE_START_FAILED",
+      "reason": "The single authorized Licence Service start attempt failed; no retry is performed.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/licence-service-check-2026-12-02.json",
+          "sha256": "1801fa1ea9875a74980b051d5c2a37ec2538a5b0a9878517746d20e4e96b3b7e"
+        }
+      ],
+      "clear_condition": "Service start requires owner-approved diagnosis/change; do not retry under current authorization."
+    },
+    {
+      "code": "LICENCE_SERVICE_CURRENT_STATE_UNVERIFIED",
+      "reason": "The available service status is a historical JSON snapshot, not a current live query.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/licence-service-check-2026-12-02.json",
+          "sha256": "1801fa1ea9875a74980b051d5c2a37ec2538a5b0a9878517746d20e4e96b3b7e"
+        }
+      ],
+      "clear_condition": "Obtain a fresh authorized read-only service status record; do not infer current state from a historical snapshot."
+    },
+    {
+      "code": "NATIVE_INVOCATION_NOT_AUTHORIZED",
+      "reason": "Static TypeLib decoding/coclass mapping and signature fields do not grant invocation approval; current cross-check explicitly denies invocation.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/r2-local-evidence/write-candidate-review.json",
+          "sha256": "3a134545b0d51c2a031a4640b4f6fde31765eb88eb689bd05f9b4701d2165266"
+        },
+        {
+          "path": "docs/research/r2-local-evidence/typelib-save-contract-evidence.json",
+          "sha256": "09f26f729ff4347a288c3212fa24743e58853334b19768f04d8fbc637f9e6db5"
+        },
+        {
+          "path": "docs/research/r2-local-evidence/x86-pywin32-signature-crosscheck.json",
+          "sha256": "55166b9927e7f2bb3242194940e19a8628a7c92c817394e915a4186934407f85"
+        }
+      ],
+      "clear_condition": "Meet all interface, worker, licensing, and sample preconditions and obtain explicit owner approval."
+    },
+    {
+      "code": "NATIVE_WRITE_BEHAVIORAL_ACCEPTANCE_MISSING",
+      "reason": "No authorized clone-only native write followed by independent readback and MapGIS GUI agreement exists.",
+      "evidence_refs": [
+        {
+          "path": "docs/research/r2-local-evidence/x86-worker-self-check.json",
+          "sha256": "1d5d48fa3ab21ed378e1d352b228e89da114d4f11420da7f4559f7e746ae8a08"
+        },
+        {
+          "path": "docs/research/r2-local-evidence/sample-clone-verification-infra.json",
+          "sha256": "46ba68ac0a00267fc7cbf596450327560edacb5c4d8a6443fd5e7cea6daa4196"
+        },
+        {
+          "path": "docs/research/licence-service-check-2026-12-02.json",
+          "sha256": "1801fa1ea9875a74980b051d5c2a37ec2538a5b0a9878517746d20e4e96b3b7e"
+        }
+      ],
+      "clear_condition": "After authorization, perform clone-only write, independent readback, and GUI content agreement with complete hashes/logs."
+    }
+  ],
+  "gate_summary": {
+    "decision": "BLOCKED",
+    "attempted": false,
+    "call_permitted": false,
+    "callable_approved_count": 0,
+    "static_mapping_complete": true,
+    "save_contract_callable": false,
+    "native_worker_ready": false,
+    "x86_noop_probe_passed": true,
+    "real_dialog_watchdog": false,
+    "current_console_session_ready": true,
+    "clone_provenance_known": false,
+    "license_start_succeeded": false,
+    "blocker_codes": [
+      "CLONE_CREATION_PROVENANCE_UNKNOWN",
+      "INVOCATION_NOT_AUTHORIZED",
+      "LICENCE_SERVICE_CURRENT_STATE_UNVERIFIED",
+      "LICENCE_SERVICE_NOT_RUNNING_AT_LAST_CHECK",
+      "LICENCE_SERVICE_START_FAILED",
+      "METHOD_TO_COCLASS_ASSOCIATION_NOT_APPROVED",
+      "NATIVE_INVOCATION_NOT_AUTHORIZED",
+      "NATIVE_WORKER_INVENTORY_NOT_READY",
+      "NATIVE_WRITE_BEHAVIORAL_ACCEPTANCE_MISSING",
+      "NO_CALLABLE_APPROVED_METHOD",
+      "REAL_MAPGIS_WORKER_MISSING",
+      "REAL_MODAL_DIALOG_WATCHDOG_MISSING",
+      "SAVE_CONTRACT_NOT_CALLABLE"
+    ]
+  },
+  "candidate_summary": {
+    "method_candidate_count": 50,
+    "method_signature_status_counts": {
+      "decoded": 26,
+      "partial": 20,
+      "unsupported": 4,
+      "unknown": 0
+    },
+    "review_candidate_count": 50,
+    "callable_approved_count": 0,
+    "crosscheck_invocation_authorized": false,
+    "save_contract_callable_count": 0,
+    "save_contract_conclusion": "unverified_not_callable",
+    "save_method_parameters_semantics_proven": false,
+    "coclass_implemented_type_count": 147,
+    "coclass_local_mappings_resolved": 147,
+    "mapping_parse_errors": 0,
+    "mapping_complete": true,
+    "static_implementation_map": {
+      "decoded_components": 11,
+      "coclass_reference_count": 147,
+      "resolved_local_reference_count": 147,
+      "error_count": 0,
+      "decoder": "scripts/decode_embedded_typelibs.py",
+      "static_only": true
+    },
+    "mapping_is_static_only": true,
+    "static_mapping_does_not_authorize_call": true
+  },
+  "runtime_summary": {
+    "x86_python_available": true,
+    "x86_python_version": "3.14.10",
+    "x86_pywin32_installed": true,
+    "x86_noop_worker_probe_result": "PASS_SELF_CHECK_NOOP_ONLY",
+    "x86_child_bits": 32,
+    "x86_child_session_id": 3,
+    "x86_child_sta": "MAINSTA",
+    "x86_noop_child_session_matches_parent": true,
+    "native_mapgis_worker_ready": false,
+    "x86_noop_worker_probe_passed": true,
+    "no_op_watchdog_only": true,
+    "current_control_process_active_console_ready": true,
+    "current_session_id": 3,
+    "worker_native_session_inheritance_evidenced": false
+  },
+  "sample_summary": {
+    "source_path": "D:\\AI Playground\\mapgis67-mcp\\sdk\\samples\\01_图列.WT",
+    "clone_path": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\write-probe\\20261202T1822-123f0fe2b90a48fc9c0cccb2a484a301\\input.WT",
+    "paths_distinct": true,
+    "byte_identical_to_source": true,
+    "independent_readback_status": "success",
+    "independent_readback_feature_count": 113,
+    "clone_creation_provenance_known": false,
+    "eligible_as_write_target": false
+  },
+  "license_summary": {
+    "recorded_state_after_attempt": "Stopped",
+    "start_attempt_succeeded": false,
+    "current_state_live_checked": false,
+    "dogserver_started": false
+  },
+  "evidence_refs": [
+    {
+      "path": "docs/research/r2-local-evidence/typelib-write-candidates.json",
+      "sha256": "37224fd1d13df74dc3058c695f0d36bdbccedd12d961664ff64242b4f6809e29"
+    },
+    {
+      "path": "docs/research/r2-local-evidence/write-candidate-review.json",
+      "sha256": "3a134545b0d51c2a031a4640b4f6fde31765eb88eb689bd05f9b4701d2165266"
+    },
+    {
+      "path": "docs/research/r2-local-evidence/typelib-save-contract-evidence.json",
+      "sha256": "09f26f729ff4347a288c3212fa24743e58853334b19768f04d8fbc637f9e6db5"
+    },
+    {
+      "path": "docs/research/r2-local-evidence/x86-pywin32-signature-crosscheck.json",
+      "sha256": "55166b9927e7f2bb3242194940e19a8628a7c92c817394e915a4186934407f85"
+    },
+    {
+      "path": "docs/research/r2-local-evidence/typelib-implemented-types-msft-rerun2-20261202.json",
+      "sha256": "4a7fae2e9285a6823a2c2ff9035bafe44dd4a9c6db375058e84234d2cf81cfa4"
+    },
+    {
+      "path": "docs/research/r2-local-evidence/x86-runtime-inventory.json",
+      "sha256": "e6b2e0d935f03411df08d9fb730b68bba96d2a164674fe9d2b45667985394091"
+    },
+    {
+      "path": "docs/research/r2-local-evidence/x86-worker-self-check.json",
+      "sha256": "1d5d48fa3ab21ed378e1d352b228e89da114d4f11420da7f4559f7e746ae8a08"
+    },
+    {
+      "path": "docs/research/r2-local-evidence/sample-clone-verification-infra.json",
+      "sha256": "46ba68ac0a00267fc7cbf596450327560edacb5c4d8a6443fd5e7cea6daa4196"
+    },
+    {
+      "path": "docs/research/r2-local-evidence/interactive-session-readiness.json",
+      "sha256": "72a44221ba793bd210544fbabf6a9d4ddb6132a3a41686fd124524ff31d3505d"
+    },
+    {
+      "path": "docs/research/r2-local-evidence/interactive-session-readiness-rerun.json",
+      "sha256": "76ebb6d54eb06daba4f318435708e5d0783e44a82a1f8ba608c41a9cc8e57be5"
+    },
+    {
+      "path": "docs/research/licence-service-check-2026-12-02.json",
+      "sha256": "1801fa1ea9875a74980b051d5c2a37ec2538a5b0a9878517746d20e4e96b3b7e"
+    }
+  ],
+  "safety": {
+    "sample_accessed_by_gate": false,
+    "sample_created_or_modified_by_gate": false,
+    "native_component_loaded_or_called": false,
+    "service_worker_gui_or_dogserver_started": false
+  },
+  "unblock_requirements": [
+    "Owner-approved, complete x86 save call contract with CLSID/IID binding, parameter/default/ownership/lifetime/error semantics, and validated invocation route.",
+    "A real x86 Worker implementation with independently verified Active Console session, STA serialization, enforced timeout/termination, and a real modal-dialog watchdog.",
+    "A clone produced by a traceable authorized copy procedure with source/clone paths and matching hashes; never use the provenance-unknown clone as write target.",
+    "A successful, owner-authorized Licence Service verification without further retries unless separately authorized.",
+    "One authorized clone-only write, independent pymapgis readback, and MapGIS GUI content agreement before any GO decision."
+  ],
+  "evidence_scope": "Archived machine JSON only; no live queries or side effects were performed by this gate run.",
+  "script_sha256": "b087682b13eeb478b70c3944e18a1637ef61d9402dd744ca79235e97b1189a74",
+  "invocation": {
+    "executable": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv\\Scripts\\python.exe",
+    "argv": [
+      "scripts/check_r2_write_gate.py"
+    ],
+    "output_path": "docs/research/r2-local-evidence/write-gate-blocked.json",
+    "exit_code": 0
+  }
+}

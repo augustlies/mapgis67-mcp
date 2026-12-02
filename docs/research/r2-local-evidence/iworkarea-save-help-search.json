@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_help_raw_byte_search_for_iworkarea_save_contract",
+  "evidence_status": "observed_search_results_not_method_documentation",
+  "source": {
+    "authorized_install_root": "D:\\AI Playground\\GIS\\mapgis67",
+    "directory_scope": "program top-level only",
+    "file_count": 24,
+    "file_types": [".hlp", ".chm"],
+    "file_policy": "regular non-symlink files only",
+    "search_script": "%LOCALAPPDATA%/Temp/r2_help_signature_search.py",
+    "search_command": "python \"C:/Users/ASUS/AppData/Local/Temp/r2_help_signature_search.py\"",
+    "script_was_temporary": true,
+    "search_was_not_repeated_for_this_record": true
+  },
+  "method": {
+    "type": "raw-byte substring scan",
+    "encodings_checked": ["ASCII", "UTF-16LE"],
+    "terms": ["IWorkArea", "Save", "SaveAs", "fName", "szDSN", "szLOG", "szPSW"],
+    "unpacked_or_decompressed": false,
+    "decoded_help_text": false,
+    "limitations": [
+      "HLP and CHM compressed content may not be represented as directly searchable raw strings; absence of a raw-byte hit does not establish that a term is absent from the help document.",
+      "Raw string matches do not establish that the string documents IWorkArea.Save or IWorkArea.SaveAs.",
+      "Offsets are byte offsets in the original files and are not topic/page offsets or semantic context."
+    ]
+  },
+  "matches": [
+    {
+      "file": "Gisbb.hlp",
+      "terms": [
+        {"term": "Save", "encoding": "ASCII", "count": 2, "byte_offsets_first_20": [80655, 80680]},
+        {"term": "SaveAs", "encoding": "ASCII", "count": 1, "byte_offsets_first_20": [80655]}
+      ],
+      "association_with_IWorkArea": "unknown"
+    },
+    {
+      "file": "Msimgdb.hlp",
+      "terms": [
+        {"term": "Save", "encoding": "ASCII", "count": 4, "byte_offsets_first_20": [139650, 139860, 146744, 146757]},
+        {"term": "SaveAs", "encoding": "ASCII", "count": 2, "byte_offsets_first_20": [139860, 146757]}
+      ],
+      "association_with_IWorkArea": "unknown"
+    },
+    {
+      "file": "Netanaly.chm",
+      "terms": [
+        {"term": "Save", "encoding": "ASCII", "count": 10, "byte_offsets_first_20": [7193, 7215, 7235, 7256, 7277, 11289, 11311, 11331, 11352, 11373]},
+        {"term": "SaveAs", "encoding": "ASCII", "count": 2, "byte_offsets_first_20": [7193, 11289]}
+      ],
+      "association_with_IWorkArea": "unknown"
+    }
+  ],
+  "unmatched_terms": ["IWorkArea", "fName", "szDSN", "szLOG", "szPSW"],
+  "contract_assessment": {
+    "callable_contract_sufficient": false,
+    "attempted": false,
+    "call_permitted": false,
+    "unresolved": [
+      "The raw Save/SaveAs strings cannot be attributed to IWorkArea methods.",
+      "No help search hit was observed for IWorkArea or the parameter names fName, szDSN, szLOG, szPSW; compressed help content was not fully indexed.",
+      "Optional-parameter default values remain unverified.",
+      "BSTR ownership and lifecycle semantics remain unverified.",
+      "Save/SaveAs path and target-file semantics remain unverified.",
+      "Failure behavior and HRESULT/application error mapping remain unverified."
+    ],
+    "decision": "blocked_no_COM_call"
+  },
+  "safety": {
+    "installation_path_read_only": true,
+    "files_unpacked": false,
+    "components_loaded_or_called": false,
+    "COM_used": false,
+    "samples_accessed_or_modified": false,
+    "services_or_GUI_started": false
+  },
+  "raw_command_result": "SEARCH_COMPLETE raw byte matching only; compressed CHM/HLP content may be missed",
+  "raw_command_exit_code": 0
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-02T09:53:03.196206+00:00",
+  "method": "read-only readiness inspection; no service/GUI/Worker launch and no sample writes",
+  "python": {
+    "current_interpreter": {
+      "executable": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv\\Scripts\\python.exe",
+      "version": "3.14.2",
+      "bits": 64
+    },
+    "launcher": {
+      "command": [
+        "py.exe",
+        "-0p"
+      ],
+      "returncode": 0,
+      "stdout": "-V:3.14          C:\\Program Language\\Python-3.14.0-amd64\\python.exe\n -V:3.14[-64] *   C:\\Users\\ASUS\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "stderr": ""
+    },
+    "x86_python_available": false
+  },
+  "interactive_session": {
+    "query_ok": true,
+    "session_id": 3,
+    "interactive_session_gt_zero": true
+  },
+  "worker_harness_file_candidates": [],
+  "sample_readiness": {
+    "path": "D:\\AI Playground\\mapgis67-mcp\\sdk\\samples\\01_图列.WT",
+    "exists": true,
+    "reader_status": "success",
+    "feature_count": 113,
+    "shape_type": "POINT",
+    "fields": [
+      "ID"
+    ]
+  },
+  "clone_isolation": {
+    "proposed_clone_root": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\write-probe",
+    "root_exists": false,
+    "clone_created": false
+  },
+  "mapgis_gui_candidates": [
+    {
+      "path": "D:\\AI Playground\\GIS\\mapgis67\\program\\MapSee6x.exe",
+      "exists": true,
+      "launched": false
+    },
+    {
+      "path": "D:\\GIS\\mapgis67\\program\\MapSee6x.exe",
+      "exists": true,
+      "launched": false
+    }
+  ],
+  "licence_service_attempt": {
+    "path": "docs/research/licence-service-check-2026-12-02.json",
+    "sha256": "1801fa1ea9875a74980b051d5c2a37ec2538a5b0a9878517746d20e4e96b3b7e",
+    "recorded_attempt_at": "2026-12-02T16:53:21.7961644+08:00",
+    "attempt_succeeded": false,
+    "before_state": "Stopped",
+    "after_state": "Stopped",
+    "error": "无法启动服务“MAPGIS Licence Service (zdLccSvc)”。",
+    "retry_performed": false
+  },
+  "licence_service_current_query": {
+    "command": [
+      "sc.exe",
+      "queryex",
+      "zdLccSvc"
+    ],
+    "returncode": 0,
+    "stdout": "SERVICE_NAME: zdLccSvc \n        TYPE               : 110  WIN32_OWN_PROCESS  (interactive)\n        STATE              : 1  STOPPED \n        WIN32_EXIT_CODE    : 0  (0x0)\n        SERVICE_EXIT_CODE  : 0  (0x0)\n        CHECKPOINT         : 0x0\n        WAIT_HINT          : 0x0\n        PID                : 0\n        FLAGS              :",
+    "stderr": ""
+  },
+  "r2_write_gate": {
+    "decision_document_exists": true,
+    "decision": "NO-GO / BLOCKED"
+  },
+  "safety": {
+    "dll_or_com_called": false,
+    "service_started": false,
+    "service_configuration_changed": false,
+    "sample_modified": false,
+    "clone_created": false,
+    "worker_started": false,
+    "gui_started": false,
+    "native_write_attempted": false
+  }
+}

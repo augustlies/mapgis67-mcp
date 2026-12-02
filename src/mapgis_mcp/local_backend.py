@@ -19,6 +19,7 @@ from shapely import affinity
 from shapely.geometry import box, mapping
 
 from .errors import MapGISError
+from .native_writer import update_native_attributes
 
 
 _EXPORT_DRIVERS: dict[str, tuple[str, str]] = {
@@ -34,7 +35,6 @@ _SUFFIX_TO_FORMAT: dict[str, str] = {
 }
 
 _UNSUPPORTED_LOCAL_WRITE_METHODS: frozenset[str] = frozenset({
-    "mapgis.update_attributes",
     "mapgis.append_features",
     "mapgis.delete_features",
     "mapgis.topology_check",
@@ -504,6 +504,22 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
                 "control_points": [],
                 "output_path": str(out_path),
             },
+        }
+
+    if method == "mapgis.update_attributes":
+        in_path = Path(str(params["path"]))
+        out_path = Path(str(params.get("output_path") or in_path))
+        result_data = update_native_attributes(
+            in_path,
+            out_path,
+            list(params.get("updates") or []),
+            dry_run=bool(params.get("dry_run", True)),
+        )
+        return {
+            "simulated": False,
+            "status": "succeeded",
+            "backend": "pymapgis_native",
+            "data": result_data,
         }
 
     raise MapGISError("ERR_INVALID_ARGUMENT", f"Unknown method '{method}'")

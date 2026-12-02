@@ -1,0 +1,850 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "offline_static_save_contract_evidence",
+  "generated_at_utc": "2026-12-02T10:45:37Z",
+  "operation": "offline_json_analysis_plus_read_only_registry_search",
+  "reproduction_command": "python scripts/build_typelib_save_contract_evidence.py",
+  "safety": {
+    "dll_or_ocx_loaded": false,
+    "registration_attempted": false,
+    "com_instantiated": false,
+    "dll_or_com_called": false,
+    "samples_accessed": false,
+    "live_registry_queried_read_only": true
+  },
+  "inputs": [
+    {
+      "path": "docs/research/r2-local-evidence/typelib-decoded-msft.json",
+      "sha256": "95b7063ec8643116867d08f9e7a90316d799b80f161b7276132819f4c6bfeb9e"
+    },
+    {
+      "path": "docs/research/r2-local-evidence/typelib-write-candidates.json",
+      "sha256": "37224fd1d13df74dc3058c695f0d36bdbccedd12d961664ff64242b4f6809e29"
+    },
+    {
+      "path": "docs/research/reg-scan-mapgis-2026-11-30.log",
+      "sha256": "55bbb7efa0b0aa9b7635e716563d7a5d34f4e608cda315de2996d03844bbe274"
+    }
+  ],
+  "candidate_filter": {
+    "selected": "IWorkArea.Save and IWorkArea.SaveAs exact names",
+    "candidate_rows": 6,
+    "heuristic_context": true
+  },
+  "most_plausible_static_candidate": "IWorkArea.Save / SaveAs",
+  "candidates": [
+    {
+      "component_source_path": "program/AttCom.dll",
+      "component_sha256": "28238214d883764c4958b23a6553cf47a51b8891db0b27ae790a326346e04629",
+      "typelib_resource_sha256": "6e930c6ecaa9bbc9896520f7922e6d1412bd429402ddc43acd8b731c734610fb",
+      "interface": {
+        "name": "IWorkArea",
+        "kind": "dispatch",
+        "iid": "11257910-7e9c-4b29-8d35-4e2613c732c9",
+        "guid_role": "interface IID from TypeInfo; not a coclass CLSID"
+      },
+      "coclass": {
+        "clsid": null,
+        "implemented_interface_relation": "unknown_not_encoded_by_decoder",
+        "note": "No coclass-to-interface implementation links are present in decoded output; do not infer a coclass from co-location or names."
+      },
+      "method": {
+        "index": 20,
+        "memid": 10016,
+        "name": "Save",
+        "name_raw_hex": "53617665",
+        "invkind": "func",
+        "invkind_raw": 1,
+        "callconv": "stdcall",
+        "callconv_raw": 4,
+        "funckind": 1,
+        "flags": 0,
+        "vtable_offset_raw": 108,
+        "optional_parameter_count": 0,
+        "return_type": {
+          "raw": -2145845223,
+          "vt": 25,
+          "base_vt": 25,
+          "name": "HRESULT",
+          "encoding": "inline"
+        },
+        "parameters": [
+          {
+            "index": 0,
+            "name": "fName",
+            "name_raw_hex": "664e616d65",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 1,
+            "name": "szDSN",
+            "name_raw_hex": "737a44534e",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 2,
+            "name": "szLOG",
+            "name_raw_hex": "737a4c4f47",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 3,
+            "name": "szPSW",
+            "name_raw_hex": "737a505357",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 4,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 32,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 4,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "retval_parameters": [
+          {
+            "index": 4,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 32,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 4,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "signature_status": "decoded"
+      },
+      "call_shape_assessment": {
+        "type_kind": "dispatch",
+        "invkind": "func",
+        "funckind_raw": 1,
+        "callconv_metadata": "stdcall",
+        "vtable_offset_raw": 108,
+        "interpretation": "TypeLib metadata describes a dispatch-kind IWorkArea type and a function with a recorded vtable offset; this static decoder output does not prove the exact usable vtable/IDispatch invocation route or ABI."
+      },
+      "parameter_semantics": "Names, Automation types, and direction/optional flags are recorded; application meaning, default values, persistence behavior, and file-format effect are not established.",
+      "callable_or_authorized": false
+    },
+    {
+      "component_source_path": "program/AttCom.dll",
+      "component_sha256": "28238214d883764c4958b23a6553cf47a51b8891db0b27ae790a326346e04629",
+      "typelib_resource_sha256": "6e930c6ecaa9bbc9896520f7922e6d1412bd429402ddc43acd8b731c734610fb",
+      "interface": {
+        "name": "IWorkArea",
+        "kind": "dispatch",
+        "iid": "11257910-7e9c-4b29-8d35-4e2613c732c9",
+        "guid_role": "interface IID from TypeInfo; not a coclass CLSID"
+      },
+      "coclass": {
+        "clsid": null,
+        "implemented_interface_relation": "unknown_not_encoded_by_decoder",
+        "note": "No coclass-to-interface implementation links are present in decoded output; do not infer a coclass from co-location or names."
+      },
+      "method": {
+        "index": 21,
+        "memid": 10017,
+        "name": "SaveAs",
+        "name_raw_hex": "536176654173",
+        "invkind": "func",
+        "invkind_raw": 1,
+        "callconv": "stdcall",
+        "callconv_raw": 4,
+        "funckind": 1,
+        "flags": 0,
+        "vtable_offset_raw": 112,
+        "optional_parameter_count": 0,
+        "return_type": {
+          "raw": -2145845223,
+          "vt": 25,
+          "base_vt": 25,
+          "name": "HRESULT",
+          "encoding": "inline"
+        },
+        "parameters": [
+          {
+            "index": 0,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 32,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 4,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "retval_parameters": [
+          {
+            "index": 0,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 32,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 4,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "signature_status": "decoded"
+      },
+      "call_shape_assessment": {
+        "type_kind": "dispatch",
+        "invkind": "func",
+        "funckind_raw": 1,
+        "callconv_metadata": "stdcall",
+        "vtable_offset_raw": 112,
+        "interpretation": "TypeLib metadata describes a dispatch-kind IWorkArea type and a function with a recorded vtable offset; this static decoder output does not prove the exact usable vtable/IDispatch invocation route or ABI."
+      },
+      "parameter_semantics": "Names, Automation types, and direction/optional flags are recorded; application meaning, default values, persistence behavior, and file-format effect are not established.",
+      "callable_or_authorized": false
+    },
+    {
+      "component_source_path": "program/GisAttEdit.ocx",
+      "component_sha256": "1c3b0d59e90001b9cf3d025650b27df124d74fd6b89496a9349c4bdb9eefd738",
+      "typelib_resource_sha256": "64561c090361132acd92f6de54026e83f5a7b39ff5629fb586650793fcfae979",
+      "interface": {
+        "name": "IWorkArea",
+        "kind": "dispatch",
+        "iid": "11257910-7e9c-4b29-8d35-4e2613c732c9",
+        "guid_role": "interface IID from TypeInfo; not a coclass CLSID"
+      },
+      "coclass": {
+        "clsid": null,
+        "implemented_interface_relation": "unknown_not_encoded_by_decoder",
+        "note": "No coclass-to-interface implementation links are present in decoded output; do not infer a coclass from co-location or names."
+      },
+      "method": {
+        "index": 20,
+        "memid": 10016,
+        "name": "Save",
+        "name_raw_hex": "53617665",
+        "invkind": "func",
+        "invkind_raw": 1,
+        "callconv": "stdcall",
+        "callconv_raw": 4,
+        "funckind": 1,
+        "flags": 0,
+        "vtable_offset_raw": 108,
+        "optional_parameter_count": 0,
+        "return_type": {
+          "raw": -2145845223,
+          "vt": 25,
+          "base_vt": 25,
+          "name": "HRESULT",
+          "encoding": "inline"
+        },
+        "parameters": [
+          {
+            "index": 0,
+            "name": "fName",
+            "name_raw_hex": "664e616d65",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 1,
+            "name": "szDSN",
+            "name_raw_hex": "737a44534e",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 2,
+            "name": "szLOG",
+            "name_raw_hex": "737a4c4f47",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 3,
+            "name": "szPSW",
+            "name_raw_hex": "737a505357",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 4,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 24,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 3,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "retval_parameters": [
+          {
+            "index": 4,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 24,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 3,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "signature_status": "decoded"
+      },
+      "call_shape_assessment": {
+        "type_kind": "dispatch",
+        "invkind": "func",
+        "funckind_raw": 1,
+        "callconv_metadata": "stdcall",
+        "vtable_offset_raw": 108,
+        "interpretation": "TypeLib metadata describes a dispatch-kind IWorkArea type and a function with a recorded vtable offset; this static decoder output does not prove the exact usable vtable/IDispatch invocation route or ABI."
+      },
+      "parameter_semantics": "Names, Automation types, and direction/optional flags are recorded; application meaning, default values, persistence behavior, and file-format effect are not established.",
+      "callable_or_authorized": false
+    },
+    {
+      "component_source_path": "program/GisAttEdit.ocx",
+      "component_sha256": "1c3b0d59e90001b9cf3d025650b27df124d74fd6b89496a9349c4bdb9eefd738",
+      "typelib_resource_sha256": "64561c090361132acd92f6de54026e83f5a7b39ff5629fb586650793fcfae979",
+      "interface": {
+        "name": "IWorkArea",
+        "kind": "dispatch",
+        "iid": "11257910-7e9c-4b29-8d35-4e2613c732c9",
+        "guid_role": "interface IID from TypeInfo; not a coclass CLSID"
+      },
+      "coclass": {
+        "clsid": null,
+        "implemented_interface_relation": "unknown_not_encoded_by_decoder",
+        "note": "No coclass-to-interface implementation links are present in decoded output; do not infer a coclass from co-location or names."
+      },
+      "method": {
+        "index": 21,
+        "memid": 10017,
+        "name": "SaveAs",
+        "name_raw_hex": "536176654173",
+        "invkind": "func",
+        "invkind_raw": 1,
+        "callconv": "stdcall",
+        "callconv_raw": 4,
+        "funckind": 1,
+        "flags": 0,
+        "vtable_offset_raw": 112,
+        "optional_parameter_count": 0,
+        "return_type": {
+          "raw": -2145845223,
+          "vt": 25,
+          "base_vt": 25,
+          "name": "HRESULT",
+          "encoding": "inline"
+        },
+        "parameters": [
+          {
+            "index": 0,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 24,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 3,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "retval_parameters": [
+          {
+            "index": 0,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 24,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 3,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "signature_status": "decoded"
+      },
+      "call_shape_assessment": {
+        "type_kind": "dispatch",
+        "invkind": "func",
+        "funckind_raw": 1,
+        "callconv_metadata": "stdcall",
+        "vtable_offset_raw": 112,
+        "interpretation": "TypeLib metadata describes a dispatch-kind IWorkArea type and a function with a recorded vtable offset; this static decoder output does not prove the exact usable vtable/IDispatch invocation route or ABI."
+      },
+      "parameter_semantics": "Names, Automation types, and direction/optional flags are recorded; application meaning, default values, persistence behavior, and file-format effect are not established.",
+      "callable_or_authorized": false
+    },
+    {
+      "component_source_path": "program/MapGisBasCom1.dll",
+      "component_sha256": "dbad827ed7e1586d358a8d56ec8873be3f3a7ab005797c3c57460636747077d2",
+      "typelib_resource_sha256": "ef4b2dd46f5f5ee3c7408d8e2d58f2290a49d334caed3fd8911f7017f2905a1c",
+      "interface": {
+        "name": "IWorkArea",
+        "kind": "dispatch",
+        "iid": "11257910-7e9c-4b29-8d35-4e2613c732c9",
+        "guid_role": "interface IID from TypeInfo; not a coclass CLSID"
+      },
+      "coclass": {
+        "clsid": null,
+        "implemented_interface_relation": "unknown_not_encoded_by_decoder",
+        "note": "No coclass-to-interface implementation links are present in decoded output; do not infer a coclass from co-location or names."
+      },
+      "method": {
+        "index": 20,
+        "memid": 10016,
+        "name": "Save",
+        "name_raw_hex": "53617665",
+        "invkind": "func",
+        "invkind_raw": 1,
+        "callconv": "stdcall",
+        "callconv_raw": 4,
+        "funckind": 1,
+        "flags": 0,
+        "vtable_offset_raw": 108,
+        "optional_parameter_count": 0,
+        "return_type": {
+          "raw": -2145845223,
+          "vt": 25,
+          "base_vt": 25,
+          "name": "HRESULT",
+          "encoding": "inline"
+        },
+        "parameters": [
+          {
+            "index": 0,
+            "name": "fName",
+            "name_raw_hex": "664e616d65",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 1,
+            "name": "szDSN",
+            "name_raw_hex": "737a44534e",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 2,
+            "name": "szLOG",
+            "name_raw_hex": "737a4c4f47",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 3,
+            "name": "szPSW",
+            "name_raw_hex": "737a505357",
+            "type": {
+              "raw": -2146959352,
+              "vt": 8,
+              "base_vt": 8,
+              "name": "BSTR",
+              "encoding": "inline"
+            },
+            "flags": 49,
+            "flag_names": [
+              "in",
+              "optional",
+              "has_default"
+            ]
+          },
+          {
+            "index": 4,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 80,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 10,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "retval_parameters": [
+          {
+            "index": 4,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 80,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 10,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "signature_status": "decoded"
+      },
+      "call_shape_assessment": {
+        "type_kind": "dispatch",
+        "invkind": "func",
+        "funckind_raw": 1,
+        "callconv_metadata": "stdcall",
+        "vtable_offset_raw": 108,
+        "interpretation": "TypeLib metadata describes a dispatch-kind IWorkArea type and a function with a recorded vtable offset; this static decoder output does not prove the exact usable vtable/IDispatch invocation route or ABI."
+      },
+      "parameter_semantics": "Names, Automation types, and direction/optional flags are recorded; application meaning, default values, persistence behavior, and file-format effect are not established.",
+      "callable_or_authorized": false
+    },
+    {
+      "component_source_path": "program/MapGisBasCom1.dll",
+      "component_sha256": "dbad827ed7e1586d358a8d56ec8873be3f3a7ab005797c3c57460636747077d2",
+      "typelib_resource_sha256": "ef4b2dd46f5f5ee3c7408d8e2d58f2290a49d334caed3fd8911f7017f2905a1c",
+      "interface": {
+        "name": "IWorkArea",
+        "kind": "dispatch",
+        "iid": "11257910-7e9c-4b29-8d35-4e2613c732c9",
+        "guid_role": "interface IID from TypeInfo; not a coclass CLSID"
+      },
+      "coclass": {
+        "clsid": null,
+        "implemented_interface_relation": "unknown_not_encoded_by_decoder",
+        "note": "No coclass-to-interface implementation links are present in decoded output; do not infer a coclass from co-location or names."
+      },
+      "method": {
+        "index": 21,
+        "memid": 10017,
+        "name": "SaveAs",
+        "name_raw_hex": "536176654173",
+        "invkind": "func",
+        "invkind_raw": 1,
+        "callconv": "stdcall",
+        "callconv_raw": 4,
+        "funckind": 1,
+        "flags": 0,
+        "vtable_offset_raw": 112,
+        "optional_parameter_count": 0,
+        "return_type": {
+          "raw": -2145845223,
+          "vt": 25,
+          "base_vt": 25,
+          "name": "HRESULT",
+          "encoding": "inline"
+        },
+        "parameters": [
+          {
+            "index": 0,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 80,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 10,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "retval_parameters": [
+          {
+            "index": 0,
+            "name": "rtl",
+            "name_raw_hex": "72746c",
+            "type": {
+              "raw": 80,
+              "vt": 11,
+              "base_vt": 11,
+              "name": "BOOL",
+              "encoding": "typedesc_table",
+              "table_index": 10,
+              "union_raw": 1074462746,
+              "entry_hex": "1a000b400b000b80"
+            },
+            "flags": 10,
+            "flag_names": [
+              "out",
+              "retval"
+            ]
+          }
+        ],
+        "signature_status": "decoded"
+      },
+      "call_shape_assessment": {
+        "type_kind": "dispatch",
+        "invkind": "func",
+        "funckind_raw": 1,
+        "callconv_metadata": "stdcall",
+        "vtable_offset_raw": 112,
+        "interpretation": "TypeLib metadata describes a dispatch-kind IWorkArea type and a function with a recorded vtable offset; this static decoder output does not prove the exact usable vtable/IDispatch invocation route or ABI."
+      },
+      "parameter_semantics": "Names, Automation types, and direction/optional flags are recorded; application meaning, default values, persistence behavior, and file-format effect are not established.",
+      "callable_or_authorized": false
+    }
+  ],
+  "registration_evidence": {
+    "source": "docs/research/reg-scan-mapgis-2026-11-30.log",
+    "evidence_date": "2026-11-30 (historical read-only scan)",
+    "recorded_typelib_match_count": 9,
+    "recorded_clsid_match_count": 0,
+    "recorded_hits_include_mapgis_write_candidate_registration": false,
+    "historical_log": "Historical log records nine TypeLib matches and zero CLSID matches; docs/environment.md records installer regsvr32 /u evidence and no valid MapGIS CLSID/TypeLib.",
+    "current_search_scope": "reg.exe query HKLM\\SOFTWARE\\Classes\\TypeLib/CLSID and HKCU\\Software\\Classes\\TypeLib/CLSID recursively, filtered by data string MapGIS; key headings counted from output.",
+    "current_read_only_searches": {
+      "HKLM\\TypeLib": {
+        "command": "reg.exe query HKLM\\SOFTWARE\\Classes\\TypeLib /s /f MapGIS /d",
+        "exit_code": 0,
+        "matched_registry_key_count": 9,
+        "output": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{4C1DF003-D3FF-11CE-84BA-484F4DF914E6}\\3.3\\0\\win32\r\n    (默认)    REG_SZ    D:\\AI Playground\\GIS\\mapgis67\\program\\Dtbl32.ocx\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{4C1DF003-D3FF-11CE-84BA-484F4DF914E6}\\3.3\\HELPDIR\r\n    (默认)    REG_SZ    C:\\Tools\\mapgis67\\program\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{5E9E78A0-531B-11CF-91F6-C2863C385E30}\\1.0\\0\\win32\r\n    (默认)    REG_SZ    D:\\AI Playground\\GIS\\mapgis67\\program\\Msflxgrd.ocx\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}\\2.0\\0\\win32\r\n    (默认)    REG_SZ    D:\\AI Playground\\GIS\\mapgis67\\program\\Mscomctl.ocx\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{B8C8CCF1-A700-47E0-A6B0-153C7ED98871}\\1.0\\0\\win32\r\n    (默认)    REG_SZ    C:\\Tools\\mapgis67\\program\\MapTree.ocx\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{B8C8CCF1-A700-47E0-A6B0-153C7ED98871}\\1.0\\HELPDIR\r\n    (默认)    REG_SZ    C:\\Tools\\mapgis67\\program\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{CA749950-1B76-48B7-B01E-6D1330E34D3B}\\1.0\\0\\win32\r\n    (默认)    REG_SZ    C:\\Tools\\mapgis67\\program\\ssc.dll\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{CA749950-1B76-48B7-B01E-6D1330E34D3B}\\1.0\\HELPDIR\r\n    (默认)    REG_SZ    C:\\Tools\\mapgis67\\program\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{F9043C88-F6F2-101A-A3C9-08002B2F49FB}\\1.2\\0\\win32\r\n    (默认)    REG_SZ    D:\\AI Playground\\GIS\\mapgis67\\program\\Comdlg32.ocx\r\n\r\n搜索结束: 找到 9 匹配。"
+      },
+      "HKLM\\CLSID": {
+        "command": "reg.exe query HKLM\\SOFTWARE\\Classes\\CLSID /s /f MapGIS /d",
+        "exit_code": 1,
+        "matched_registry_key_count": 0,
+        "output": "搜索结束: 找到 0 匹配。"
+      },
+      "HKCU\\TypeLib": {
+        "command": "reg.exe query HKCU\\Software\\Classes\\TypeLib /s /f MapGIS /d",
+        "exit_code": 1,
+        "matched_registry_key_count": 0,
+        "output": "搜索结束: 找到 0 匹配。"
+      },
+      "HKCU\\CLSID": {
+        "command": "reg.exe query HKCU\\Software\\Classes\\CLSID /s /f MapGIS /d",
+        "exit_code": 1,
+        "matched_registry_key_count": 0,
+        "output": "搜索结束: 找到 0 匹配。"
+      }
+    },
+    "interpretation": "Current HKLM/HKCU searches for registry data containing the string MapGIS returned 9 HKLM TypeLib key headings and no CLSID/HKCU key headings. The nine TypeLib hits are not proof of registration of IWorkArea or its implementing coclass; they include Dtbl32, common controls, and a MapTree path. Search was string-filtered, not an exhaustive GUID-by-GUID activation test.",
+    "registered_or_activatable": "not_established; current evidence does not show registration of the IWorkArea implementing coclass"
+  },
+  "conclusion": {
+    "interface_identity": "IWorkArea IID is statically identified as 11257910-7e9c-4b29-8d35-4e2613c732c9 in decoded TypeLib metadata.",
+    "coclass_identity": "not established; no CLSID can be joined to IWorkArea from these decoded artifacts.",
+    "invocation_route": "partially described only; dispatch type and function/vtable metadata exist, but exact callable route and ABI are not verified.",
+    "parameter_meaning": "direction and Automation type flags can be reported; semantic meaning/default values and persistence effects cannot be concluded from current evidence.",
+    "native_save_contract": "unverified_not_callable",
+    "write_gate": "Do not invoke Save/SaveAs or any other write interface until traceable callable contract, ownership/lifetime/error semantics, authorization, owner-approved scenario and clone-only three-way behavior acceptance prerequisites are met."
+  }
+}

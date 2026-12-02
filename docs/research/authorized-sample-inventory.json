@@ -1,0 +1,3249 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-02T07:21:15.339790+00:00",
+  "method": "filesystem metadata only; no sample content reads or hashes",
+  "symlink_and_reparse_policy": "skip; never traverse",
+  "native_extensions_counted": [
+    ".WT",
+    ".WL",
+    ".WP"
+  ],
+  "customer_sample": {
+    "status": "pending",
+    "reason": "customer sample path has not been provided"
+  },
+  "roots": [
+    {
+      "label": "project_shared_samples",
+      "root": "D:\\AI Playground\\mapgis67-mcp\\sdk\\samples",
+      "status": "ok",
+      "files": [
+        {
+          "relative_path": "00_图列.WL",
+          "extension": ".WL",
+          "size_bytes": 19270,
+          "mtime_utc": "2026-12-01T10:46:02.362801+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "01_图列.WT",
+          "extension": ".WT",
+          "size_bytes": 17256,
+          "mtime_utc": "2026-12-01T10:46:02.363358+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "02_PM.WL",
+          "extension": ".WL",
+          "size_bytes": 15834,
+          "mtime_utc": "2026-12-01T10:46:02.364363+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "03_PM.WT",
+          "extension": ".WT",
+          "size_bytes": 6262,
+          "mtime_utc": "2026-12-01T10:46:02.364363+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "04_TC.WL",
+          "extension": ".WL",
+          "size_bytes": 31206,
+          "mtime_utc": "2026-12-01T10:46:02.364868+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "05_TC.WT",
+          "extension": ".WT",
+          "size_bytes": 9042,
+          "mtime_utc": "2026-12-01T10:46:02.364868+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "06_ZK.WL",
+          "extension": ".WL",
+          "size_bytes": 48220,
+          "mtime_utc": "2026-12-01T10:46:02.365873+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "07_ZK.WT",
+          "extension": ".WT",
+          "size_bytes": 9236,
+          "mtime_utc": "2026-12-01T10:46:02.366873+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "08_倾角.WT",
+          "extension": ".WT",
+          "size_bytes": 6344,
+          "mtime_utc": "2026-12-01T10:46:02.366873+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "09_其他标注.WL",
+          "extension": ".WL",
+          "size_bytes": 12814,
+          "mtime_utc": "2026-12-01T10:46:02.367873+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "10_其他标注.WT",
+          "extension": ".WT",
+          "size_bytes": 8472,
+          "mtime_utc": "2026-12-01T10:46:02.367873+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "11_剖面图.WL",
+          "extension": ".WL",
+          "size_bytes": 158864,
+          "mtime_utc": "2026-12-01T10:46:02.368874+00:00",
+          "is_mapgis_native_sample": true
+        }
+      ],
+      "skipped_links": 0,
+      "errors": [],
+      "file_count": 12,
+      "native_sample_count": 12
+    },
+    {
+      "label": "daily_install_samples",
+      "root": "D:\\GIS\\mapgis67\\sample",
+      "status": "ok",
+      "files": [
+        {
+          "relative_path": "analysis/C1.2dm",
+          "extension": ".2dm",
+          "size_bytes": 186918,
+          "mtime_utc": "1995-09-14T14:47:38+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/C2.2dm",
+          "extension": ".2dm",
+          "size_bytes": 186918,
+          "mtime_utc": "1995-09-14T14:47:46+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/C3.2dm",
+          "extension": ".2dm",
+          "size_bytes": 186918,
+          "mtime_utc": "1995-09-14T14:47:54+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/Cud_150.wp",
+          "extension": ".wp",
+          "size_bytes": 51146,
+          "mtime_utc": "1997-05-28T13:43:44+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Cud_240.wp",
+          "extension": ".wp",
+          "size_bytes": 36176,
+          "mtime_utc": "1997-05-28T13:43:12+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Cud_90.wp",
+          "extension": ".wp",
+          "size_bytes": 68418,
+          "mtime_utc": "1997-05-28T13:43:46+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Demo3d.dat",
+          "extension": ".dat",
+          "size_bytes": 116684,
+          "mtime_utc": "1995-07-10T04:50:18+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/Dsg1.wl",
+          "extension": ".wl",
+          "size_bytes": 64705,
+          "mtime_utc": "1997-05-28T13:40:10+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsg1.wp",
+          "extension": ".wp",
+          "size_bytes": 76311,
+          "mtime_utc": "1997-05-28T13:43:54+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsg1.wt",
+          "extension": ".wt",
+          "size_bytes": 11046,
+          "mtime_utc": "1997-05-28T13:38:38+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsmt1.wl",
+          "extension": ".wl",
+          "size_bytes": 52137,
+          "mtime_utc": "1997-05-28T13:40:16+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsmt1.wp",
+          "extension": ".wp",
+          "size_bytes": 61624,
+          "mtime_utc": "1997-05-28T13:43:50+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsmt1.wt",
+          "extension": ".wt",
+          "size_bytes": 11414,
+          "mtime_utc": "1997-05-28T13:38:40+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsse1.wl",
+          "extension": ".wl",
+          "size_bytes": 66293,
+          "mtime_utc": "1997-05-28T13:40:14+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsse1.wp",
+          "extension": ".wp",
+          "size_bytes": 76679,
+          "mtime_utc": "1997-05-28T13:43:58+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsse1.wt",
+          "extension": ".wt",
+          "size_bytes": 11138,
+          "mtime_utc": "1997-05-28T13:38:42+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Fault.wl",
+          "extension": ".wl",
+          "size_bytes": 175273,
+          "mtime_utc": "1997-05-28T13:40:08+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Lar.wp",
+          "extension": ".wp",
+          "size_bytes": 428178,
+          "mtime_utc": "1997-05-28T13:43:40+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Tong.wt",
+          "extension": ".wt",
+          "size_bytes": 15574,
+          "mtime_utc": "1997-05-28T13:38:38+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Tz_1000.3bn",
+          "extension": ".3bn",
+          "size_bytes": 30240,
+          "mtime_utc": "1995-08-29T23:47:02+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/Tz_1000.3dm",
+          "extension": ".3dm",
+          "size_bytes": 557018,
+          "mtime_utc": "1995-08-30T00:01:44+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/Tz_log0.3dm",
+          "extension": ".3dm",
+          "size_bytes": 557018,
+          "mtime_utc": "1995-08-30T07:44:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "bird.wav",
+          "extension": ".wav",
+          "size_bytes": 7790,
+          "mtime_utc": "1998-06-19T12:01:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Clients.dbf",
+          "extension": ".dbf",
+          "size_bytes": 18782,
+          "mtime_utc": "1997-09-25T08:58:12+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Demo.suv",
+          "extension": ".suv",
+          "size_bytes": 132973,
+          "mtime_utc": "2002-04-04T02:09:42+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "exa3/区.WP",
+          "extension": ".WP",
+          "size_bytes": 2288,
+          "mtime_utc": "2025-10-16T11:08:28.495809+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "exa3/点.WT",
+          "extension": ".WT",
+          "size_bytes": 3092,
+          "mtime_utc": "2025-10-16T11:51:38.353435+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "exa3/点.WT~",
+          "extension": ".WT~",
+          "size_bytes": 1304,
+          "mtime_utc": "2025-10-16T11:08:18.225033+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "exa3/点文.WT",
+          "extension": ".WT",
+          "size_bytes": 1304,
+          "mtime_utc": "2025-10-16T11:58:53.633928+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "exa3/线.WL",
+          "extension": ".WL",
+          "size_bytes": 1762,
+          "mtime_utc": "2025-10-16T11:08:24.327717+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "Field.bmp",
+          "extension": ".bmp",
+          "size_bytes": 34526,
+          "mtime_utc": "1998-06-19T12:01:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Forest.bmp",
+          "extension": ".bmp",
+          "size_bytes": 36878,
+          "mtime_utc": "1998-12-18T01:40:14+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "FRAM 1000.WL",
+          "extension": ".WL",
+          "size_bytes": 12788,
+          "mtime_utc": "2025-10-14T11:31:52.668600+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "FRAM 1000.WL~",
+          "extension": ".WL~",
+          "size_bytes": 12788,
+          "mtime_utc": "2025-10-14T11:28:00.164821+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "FRAM 1000.WP",
+          "extension": ".WP",
+          "size_bytes": 2913,
+          "mtime_utc": "2025-10-14T11:27:08.243305+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "FRAM 1000.WP~",
+          "extension": ".WP~",
+          "size_bytes": 2913,
+          "mtime_utc": "2025-10-14T11:20:34.524437+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "FRAM 1000.WT",
+          "extension": ".WT",
+          "size_bytes": 20246,
+          "mtime_utc": "2025-10-14T11:27:08.226281+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "FRAM 1000.WT~",
+          "extension": ".WT~",
+          "size_bytes": 20246,
+          "mtime_utc": "2025-10-14T11:20:34.507913+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "FRAM_1.WL",
+          "extension": ".WL",
+          "size_bytes": 21170,
+          "mtime_utc": "2025-11-10T11:13:07.395848+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "FRAM_1.WT",
+          "extension": ".WT",
+          "size_bytes": 17043,
+          "mtime_utc": "2025-11-10T11:13:07.388844+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "G0.tif",
+          "extension": ".tif",
+          "size_bytes": 36245,
+          "mtime_utc": "1996-04-15T09:58:56+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "G1.tif",
+          "extension": ".tif",
+          "size_bytes": 73529,
+          "mtime_utc": "1997-05-28T16:18:42+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "G2.tif",
+          "extension": ".tif",
+          "size_bytes": 184600,
+          "mtime_utc": "1997-05-28T16:31:34+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "g3.tif",
+          "extension": ".tif",
+          "size_bytes": 83328,
+          "mtime_utc": "2000-03-14T08:38:52+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "G4.tif",
+          "extension": ".tif",
+          "size_bytes": 1813500,
+          "mtime_utc": "2001-05-12T00:32:02+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Ku10.DBS",
+          "extension": ".DBS",
+          "size_bytes": 66623,
+          "mtime_utc": "2001-05-28T05:52:34+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Ku6_1.wl",
+          "extension": ".wl",
+          "size_bytes": 524498,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "Ku6_2.wl",
+          "extension": ".wl",
+          "size_bytes": 617371,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "Ku6_3.wl",
+          "extension": ".wl",
+          "size_bytes": 436492,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "Laser.wav",
+          "extension": ".wav",
+          "size_bytes": 1837,
+          "mtime_utc": "1997-03-31T16:00:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "N_lin60.wb",
+          "extension": ".wb",
+          "size_bytes": 7954,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "N_samp60.wn",
+          "extension": ".wn",
+          "size_bytes": 21737,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "N_xyz60.wb",
+          "extension": ".wb",
+          "size_bytes": 1445,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "NEWLIN.WL",
+          "extension": ".WL",
+          "size_bytes": 23450,
+          "mtime_utc": "2025-11-10T11:23:36.978015+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "NEWLIN.WL~",
+          "extension": ".WL~",
+          "size_bytes": 23450,
+          "mtime_utc": "2025-11-10T11:23:35.129463+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "nononono.CLN",
+          "extension": ".CLN",
+          "size_bytes": 2551,
+          "mtime_utc": "2025-10-10T12:36:13.597445+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "nononono.CLN~",
+          "extension": ".CLN~",
+          "size_bytes": 2551,
+          "mtime_utc": "2025-10-10T12:28:27.031943+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "O11.det",
+          "extension": ".det",
+          "size_bytes": 896,
+          "mtime_utc": "1998-01-06T01:43:50+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Orders.dbf",
+          "extension": ".dbf",
+          "size_bytes": 5634,
+          "mtime_utc": "1994-08-01T21:00:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Prv60.wn",
+          "extension": ".wn",
+          "size_bytes": 84860,
+          "mtime_utc": "2000-04-06T01:40:14+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "search.avi",
+          "extension": ".avi",
+          "size_bytes": 21020,
+          "mtime_utc": "1998-06-09T02:47:36+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "sec.msi",
+          "extension": ".msi",
+          "size_bytes": 188254557,
+          "mtime_utc": "2025-10-15T14:36:48.146840+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "yathei.mid",
+          "extension": ".mid",
+          "size_bytes": 20942,
+          "mtime_utc": "1998-03-13T08:04:26+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "什么.CLN",
+          "extension": ".CLN",
+          "size_bytes": 2719,
+          "mtime_utc": "2025-10-16T12:21:44.093982+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "什么.CLN~",
+          "extension": ".CLN~",
+          "size_bytes": 2719,
+          "mtime_utc": "2025-10-16T12:21:44.093982+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "双连接角.txt",
+          "extension": ".txt",
+          "size_bytes": 331,
+          "mtime_utc": "2004-08-16T05:48:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "双连接角类型导线起算数据.txt",
+          "extension": ".txt",
+          "size_bytes": 168,
+          "mtime_utc": "2004-08-16T05:48:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "地图库演示数据/其他/3-4.wl",
+          "extension": ".wl",
+          "size_bytes": 97840,
+          "mtime_utc": "2000-04-10T06:17:58+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/其他/4-4.wl",
+          "extension": ".wl",
+          "size_bytes": 161828,
+          "mtime_utc": "2000-04-10T06:17:52+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/地图库演示数据说明.doc",
+          "extension": ".doc",
+          "size_bytes": 38400,
+          "mtime_utc": "2000-04-10T06:56:46+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "地图库演示数据/地图库演示数据说明.txt",
+          "extension": ".txt",
+          "size_bytes": 38,
+          "mtime_utc": "2000-04-01T01:52:14+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "地图库演示数据/地图库管理.dbs",
+          "extension": ".dbs",
+          "size_bytes": 13833,
+          "mtime_utc": "2000-03-31T02:14:28+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "地图库演示数据/居民地线/3-2.wl",
+          "extension": ".wl",
+          "size_bytes": 319160,
+          "mtime_utc": "2000-04-10T06:17:44+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/居民地线/4-2.wl",
+          "extension": ".wl",
+          "size_bytes": 450780,
+          "mtime_utc": "2000-04-10T06:17:36+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/居民地面/3-2.wp",
+          "extension": ".wp",
+          "size_bytes": 3264,
+          "mtime_utc": "2000-04-10T06:17:30+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/居民地面/4-2.wp",
+          "extension": ".wp",
+          "size_bytes": 3397,
+          "mtime_utc": "2000-04-10T06:17:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/植被面/3-1.wp",
+          "extension": ".wp",
+          "size_bytes": 5011,
+          "mtime_utc": "2000-04-10T06:18:52+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/植被面/4-1.wp",
+          "extension": ".wp",
+          "size_bytes": 4035,
+          "mtime_utc": "2000-04-10T06:18:36+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/水系线/3-3.wl",
+          "extension": ".wl",
+          "size_bytes": 3386,
+          "mtime_utc": "2000-04-10T06:18:30+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/水系线/4-3.wl",
+          "extension": ".wl",
+          "size_bytes": 2138,
+          "mtime_utc": "2000-04-10T06:18:24+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/水系面/3-3.wp",
+          "extension": ".wp",
+          "size_bytes": 3441,
+          "mtime_utc": "2000-04-10T06:18:16+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/水系面/4-3.wp",
+          "extension": ".wp",
+          "size_bytes": 2817,
+          "mtime_utc": "2000-04-10T06:18:08+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/道路/3-1.wl",
+          "extension": ".wl",
+          "size_bytes": 262760,
+          "mtime_utc": "2000-04-10T06:16:54+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/道路/4-1.wl",
+          "extension": ".wl",
+          "size_bytes": 55466,
+          "mtime_utc": "2000-04-10T06:16:48+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验3.1.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 2777,
+          "mtime_utc": "2025-10-16T12:42:03.555798+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/111.WP",
+          "extension": ".WP",
+          "size_bytes": 2683,
+          "mtime_utc": "2025-11-06T07:02:35.522875+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/111.WP~",
+          "extension": ".WP~",
+          "size_bytes": 2288,
+          "mtime_utc": "2025-11-06T07:02:15.388412+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/20244210188 董勤恩 拓扑建区工程裁剪.zip",
+          "extension": ".zip",
+          "size_bytes": 236998,
+          "mtime_utc": "2025-11-06T12:05:24.040893+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/20244210188 董勤恩 拓扑建区工程裁剪/拓扑.WP",
+          "extension": ".WP",
+          "size_bytes": 21411,
+          "mtime_utc": "2025-11-05T14:47:00.556342+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/20244210188 董勤恩 拓扑建区工程裁剪/等高线.WL",
+          "extension": ".WL",
+          "size_bytes": 23107,
+          "mtime_utc": "2025-11-05T12:34:28.682513+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/20244210188 董勤恩 拓扑建区工程裁剪/董勤恩 2024210188.JPG",
+          "extension": ".JPG",
+          "size_bytes": 348889,
+          "mtime_utc": "2025-11-05T15:01:45.211879+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/20244210188 董勤恩 拓扑建区工程裁剪/走向.WL",
+          "extension": ".WL",
+          "size_bytes": 18984,
+          "mtime_utc": "2025-11-05T13:32:24.321411+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/222.WP",
+          "extension": ".WP",
+          "size_bytes": 2699,
+          "mtime_utc": "2025-11-06T07:05:36.053648+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/222.WP~",
+          "extension": ".WP~",
+          "size_bytes": 2699,
+          "mtime_utc": "2025-11-06T07:04:28.442382+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/JCK.WP",
+          "extension": ".WP",
+          "size_bytes": 2699,
+          "mtime_utc": "2025-11-05T14:52:22.770318+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/JCK.WP~",
+          "extension": ".WP~",
+          "size_bytes": 2699,
+          "mtime_utc": "2025-11-05T14:52:22.556882+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/凌河.msi",
+          "extension": ".msi",
+          "size_bytes": 3262317,
+          "mtime_utc": "2025-10-21T11:30:50.253582+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/111.WP",
+          "extension": ".WP",
+          "size_bytes": 2360,
+          "mtime_utc": "2025-11-05T14:37:37.346063+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/111.WP~",
+          "extension": ".WP~",
+          "size_bytes": 2288,
+          "mtime_utc": "2025-11-05T14:28:42.677487+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/333.WP",
+          "extension": ".WP",
+          "size_bytes": 2699,
+          "mtime_utc": "2025-11-05T14:37:51.938329+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/333.WP~",
+          "extension": ".WP~",
+          "size_bytes": 2699,
+          "mtime_utc": "2025-11-05T14:37:45.956991+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/CJJJC.WP",
+          "extension": ".WP",
+          "size_bytes": 2288,
+          "mtime_utc": "2025-11-05T14:30:12.654533+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/CJK.WP",
+          "extension": ".WP",
+          "size_bytes": 3119,
+          "mtime_utc": "2025-11-05T14:20:11.509683+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/CJK.WP~",
+          "extension": ".WP~",
+          "size_bytes": 2288,
+          "mtime_utc": "2025-11-05T14:17:50.777763+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/NON.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 4377,
+          "mtime_utc": "2025-11-05T13:41:02.422909+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/NONAME.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 3577,
+          "mtime_utc": "2025-11-03T12:40:49.433131+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/NONAME2.WP",
+          "extension": ".WP",
+          "size_bytes": 21411,
+          "mtime_utc": "2025-11-05T13:32:41.627620+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/NONAME999.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 4377,
+          "mtime_utc": "2025-11-05T13:43:10.268671+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/凌河.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 3577,
+          "mtime_utc": "2025-11-05T12:36:24.340750+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/凌河2.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 4777,
+          "mtime_utc": "2025-11-05T13:32:51.142376+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/区.WP",
+          "extension": ".WP",
+          "size_bytes": 2288,
+          "mtime_utc": "2025-10-21T11:10:06.557805+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/区111.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 3977,
+          "mtime_utc": "2025-11-05T14:04:49.787850+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/区111.WP",
+          "extension": ".WP",
+          "size_bytes": 2699,
+          "mtime_utc": "2025-11-05T14:03:36.209161+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/区111.WP~",
+          "extension": ".WP~",
+          "size_bytes": 2288,
+          "mtime_utc": "2025-11-05T14:02:53.431822+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/拓扑区.WP",
+          "extension": ".WP",
+          "size_bytes": 17261,
+          "mtime_utc": "2025-11-05T14:30:51.808010+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/拓扑区.WP~",
+          "extension": ".WP~",
+          "size_bytes": 17075,
+          "mtime_utc": "2025-11-05T13:32:38.033636+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/拓扑区22.WP",
+          "extension": ".WP",
+          "size_bytes": 2288,
+          "mtime_utc": "2025-11-05T14:45:16.147295+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/蛆.WP",
+          "extension": ".WP",
+          "size_bytes": 2699,
+          "mtime_utc": "2025-11-05T13:57:50.315604+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/蛆.WP~",
+          "extension": ".WP~",
+          "size_bytes": 2288,
+          "mtime_utc": "2025-11-05T13:56:10.574459+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/裁剪.WP",
+          "extension": ".WP",
+          "size_bytes": 2699,
+          "mtime_utc": "2025-11-05T13:38:55.031401+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/裁剪.WP~",
+          "extension": ".WP~",
+          "size_bytes": 2288,
+          "mtime_utc": "2025-11-05T13:37:54.346824+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/垃圾/走势.WL",
+          "extension": ".WL",
+          "size_bytes": 20234,
+          "mtime_utc": "2025-11-03T11:54:29.568990+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/垃圾/走势.WL~",
+          "extension": ".WL~",
+          "size_bytes": 9502,
+          "mtime_utc": "2025-11-03T11:46:47.054863+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/实际.WT",
+          "extension": ".WT",
+          "size_bytes": 3095,
+          "mtime_utc": "2025-11-06T09:54:43.507968+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/实际.WT~",
+          "extension": ".WT~",
+          "size_bytes": 1304,
+          "mtime_utc": "2025-11-06T09:48:27.982365+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/拓扑.WP",
+          "extension": ".WP",
+          "size_bytes": 21411,
+          "mtime_utc": "2025-11-05T14:47:00.556342+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/拓扑.WP~",
+          "extension": ".WP~",
+          "size_bytes": 19008,
+          "mtime_utc": "2025-11-05T14:46:28.201426+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/方里网.WT",
+          "extension": ".WT",
+          "size_bytes": 1304,
+          "mtime_utc": "2025-11-06T06:59:53.255703+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/点.WT",
+          "extension": ".WT",
+          "size_bytes": 1304,
+          "mtime_utc": "2025-10-21T11:10:00.897142+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/理论.WT",
+          "extension": ".WT",
+          "size_bytes": 2555,
+          "mtime_utc": "2025-11-06T10:02:24.811321+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/理论.WT~",
+          "extension": ".WT~",
+          "size_bytes": 2420,
+          "mtime_utc": "2025-11-06T09:55:55.736103+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/等高线.WL",
+          "extension": ".WL",
+          "size_bytes": 23107,
+          "mtime_utc": "2025-11-05T12:34:28.682513+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/等高线.WL~",
+          "extension": ".WL~",
+          "size_bytes": 23107,
+          "mtime_utc": "2025-11-05T12:20:17.722298+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/董勤恩 2024210188.JPG",
+          "extension": ".JPG",
+          "size_bytes": 348889,
+          "mtime_utc": "2025-11-05T15:01:45.211879+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验4/走向.WL",
+          "extension": ".WL",
+          "size_bytes": 18984,
+          "mtime_utc": "2025-11-05T13:32:24.321411+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验4/走向.WL~",
+          "extension": ".WL~",
+          "size_bytes": 25684,
+          "mtime_utc": "2025-11-05T13:30:08.101671+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验8/1.WL",
+          "extension": ".WL",
+          "size_bytes": 274914,
+          "mtime_utc": "2025-11-07T12:25:02.680681+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/1.WP",
+          "extension": ".WP",
+          "size_bytes": 292583,
+          "mtime_utc": "2025-11-07T12:25:05.910221+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/1.WT",
+          "extension": ".WT",
+          "size_bytes": 13628,
+          "mtime_utc": "2025-11-07T12:25:00.043324+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/2024210188 董勤恩 实验8.zip",
+          "extension": ".zip",
+          "size_bytes": 191551,
+          "mtime_utc": "2025-11-10T10:48:53.435948+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验8/2024210188 董勤恩.WL",
+          "extension": ".WL",
+          "size_bytes": 417152,
+          "mtime_utc": "2025-11-07T12:24:51.463378+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/2024210188 董勤恩.WP",
+          "extension": ".WP",
+          "size_bytes": 170652,
+          "mtime_utc": "2025-11-07T12:24:55.000129+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/2024210188 董勤恩.WT",
+          "extension": ".WT",
+          "size_bytes": 5517,
+          "mtime_utc": "2025-11-07T12:24:44.956981+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/NONAME0.WL",
+          "extension": ".WL",
+          "size_bytes": 325790,
+          "mtime_utc": "2025-11-07T12:23:01.028761+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/NONAME0.WL~",
+          "extension": ".WL~",
+          "size_bytes": 306008,
+          "mtime_utc": "2025-11-07T11:55:32.470880+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验8/NONAME0.WT",
+          "extension": ".WT",
+          "size_bytes": 3995,
+          "mtime_utc": "2025-11-07T12:22:57.626959+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/NONAME0.WT~",
+          "extension": ".WT~",
+          "size_bytes": 4557,
+          "mtime_utc": "2025-11-07T11:55:29.875638+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验8/NONAME1.WL",
+          "extension": ".WL",
+          "size_bytes": 306008,
+          "mtime_utc": "2025-11-07T11:58:33.885870+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/NONAME1.WT",
+          "extension": ".WT",
+          "size_bytes": 4557,
+          "mtime_utc": "2025-11-07T11:58:23.835416+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/NONAME3.WL",
+          "extension": ".WL",
+          "size_bytes": 470260,
+          "mtime_utc": "2025-11-07T12:07:51.359704+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/NONAME3.WT",
+          "extension": ".WT",
+          "size_bytes": 7843,
+          "mtime_utc": "2025-11-07T12:07:49.341689+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/NONAME4.WT",
+          "extension": ".WT",
+          "size_bytes": 30243,
+          "mtime_utc": "2025-11-07T12:07:54.845630+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/NONAME5.WP",
+          "extension": ".WP",
+          "size_bytes": 313677,
+          "mtime_utc": "2025-11-07T12:07:53.059485+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/TmpGrid.GRD",
+          "extension": ".GRD",
+          "size_bytes": 33992,
+          "mtime_utc": "2025-11-07T11:53:26.243064+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验8/先新鲜.GRD",
+          "extension": ".GRD",
+          "size_bytes": 34800,
+          "mtime_utc": "2025-11-07T12:22:20.598617+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验8/先新鲜221.TIN",
+          "extension": ".TIN",
+          "size_bytes": 71118,
+          "mtime_utc": "2025-11-07T12:25:17.138184+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验8/咸咸咸.WL",
+          "extension": ".WL",
+          "size_bytes": 12869,
+          "mtime_utc": "2025-11-07T12:17:23.169732+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/咸咸咸.WL~",
+          "extension": ".WL~",
+          "size_bytes": 12770,
+          "mtime_utc": "2025-11-07T12:13:51.326001+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验8/咸咸咸322.TIN",
+          "extension": ".TIN",
+          "size_bytes": 14606,
+          "mtime_utc": "2025-11-07T12:25:22.502683+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验8/素材/7、空间分析/2.WP",
+          "extension": ".WP",
+          "size_bytes": 7699,
+          "mtime_utc": "2025-11-07T11:11:59.823937+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/素材/7、空间分析/3.WP",
+          "extension": ".WP",
+          "size_bytes": 6895,
+          "mtime_utc": "2025-11-07T11:12:18.445507+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/素材/7、空间分析/4.WP",
+          "extension": ".WP",
+          "size_bytes": 7699,
+          "mtime_utc": "2025-11-07T11:12:36.523187+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/素材/7、空间分析/CU.WP",
+          "extension": ".WP",
+          "size_bytes": 3193,
+          "mtime_utc": "2023-07-29T07:24:14+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/素材/7、空间分析/FE.WP",
+          "extension": ".WP",
+          "size_bytes": 3863,
+          "mtime_utc": "2023-07-29T07:24:16+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/素材/7、空间分析/NONAME1.WP",
+          "extension": ".WP",
+          "size_bytes": 7699,
+          "mtime_utc": "2025-11-07T11:11:20.413729+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/素材/7、空间分析/公路缓冲区分析.WL",
+          "extension": ".WL",
+          "size_bytes": 3552,
+          "mtime_utc": "2023-07-29T07:24:36+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/素材/7、空间分析/线缓冲.WP",
+          "extension": ".WP",
+          "size_bytes": 10918,
+          "mtime_utc": "2025-11-07T11:16:38.969991+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/素材/8、DTM分析/KU6_3.WL",
+          "extension": ".WL",
+          "size_bytes": 438123,
+          "mtime_utc": "2023-07-29T07:24:48+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验8/素材/第8讲 空间分析、缓冲区分析、DTM分析.pptx",
+          "extension": ".pptx",
+          "size_bytes": 4500055,
+          "mtime_utc": "2025-11-07T10:56:45.747641+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验9/2、接边处理(1).zip",
+          "extension": ".zip",
+          "size_bytes": 746678,
+          "mtime_utc": "2025-11-17T11:33:23.538410+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验9/2、接边处理(1)/2、接边处理/KU10.DB@",
+          "extension": ".DB@",
+          "size_bytes": 66623,
+          "mtime_utc": "2023-07-29T07:37:44+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验9/2、接边处理(1)/2、接边处理/KU10.DBS",
+          "extension": ".DBS",
+          "size_bytes": 66847,
+          "mtime_utc": "2024-10-27T10:29:38+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验9/2、接边处理(1)/2、接边处理/Ku6_1.wl",
+          "extension": ".wl",
+          "size_bytes": 524762,
+          "mtime_utc": "2023-07-29T07:37:46+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验9/2、接边处理(1)/2、接边处理/Ku6_2.wl",
+          "extension": ".wl",
+          "size_bytes": 617635,
+          "mtime_utc": "2023-07-29T07:37:58+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验9/2、接边处理(1)/2、接边处理/Ku6_3.wl",
+          "extension": ".wl",
+          "size_bytes": 436492,
+          "mtime_utc": "2023-07-29T07:38:00+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验9/DbsAutoCreatDb.txt",
+          "extension": ".txt",
+          "size_bytes": 324,
+          "mtime_utc": "2025-11-17T11:31:47.646269+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验9/FRAM_5.WL",
+          "extension": ".WL",
+          "size_bytes": 38854,
+          "mtime_utc": "2025-11-10T11:32:28.889711+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验9/FRAM_5.WL~",
+          "extension": ".WL~",
+          "size_bytes": 38854,
+          "mtime_utc": "2025-11-10T11:31:29.869651+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验9/FRAM_5.WP",
+          "extension": ".WP",
+          "size_bytes": 5276,
+          "mtime_utc": "2025-11-10T11:32:28.902833+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验9/FRAM_5.WP~",
+          "extension": ".WP~",
+          "size_bytes": 5276,
+          "mtime_utc": "2025-11-10T11:31:29.878214+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验9/FRAM_5.WT",
+          "extension": ".WT",
+          "size_bytes": 17611,
+          "mtime_utc": "2025-11-10T11:32:28.894037+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验9/FRAM_5.WT~",
+          "extension": ".WT~",
+          "size_bytes": 17611,
+          "mtime_utc": "2025-11-10T11:31:29.863908+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验9/KU10.DB@",
+          "extension": ".DB@",
+          "size_bytes": 66623,
+          "mtime_utc": "2023-07-29T07:37:44+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验9/KU10.DBS",
+          "extension": ".DBS",
+          "size_bytes": 66847,
+          "mtime_utc": "2024-10-27T10:29:38+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验9/Ku6_1.wl",
+          "extension": ".wl",
+          "size_bytes": 524762,
+          "mtime_utc": "2023-07-29T07:37:46+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验9/Ku6_2.wl",
+          "extension": ".wl",
+          "size_bytes": 617635,
+          "mtime_utc": "2023-07-29T07:37:58+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验9/Ku6_3.wl",
+          "extension": ".wl",
+          "size_bytes": 436492,
+          "mtime_utc": "2023-07-29T07:38:00+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验9/NEWLIN.WL",
+          "extension": ".WL",
+          "size_bytes": 43102,
+          "mtime_utc": "2025-11-10T12:04:39.754755+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验9/NEWLIN.WL~",
+          "extension": ".WL~",
+          "size_bytes": 43102,
+          "mtime_utc": "2025-11-10T12:02:10.319328+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "实验9/河流.WL",
+          "extension": ".WL",
+          "size_bytes": 3659,
+          "mtime_utc": "2025-11-17T10:51:05.901275+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "实验9/河流属性.WB",
+          "extension": ".WB",
+          "size_bytes": 3968,
+          "mtime_utc": "2025-11-17T10:51:07.650686+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "校正演示数据/1.pnt",
+          "extension": ".pnt",
+          "size_bytes": 2279,
+          "mtime_utc": "2000-04-10T02:01:50+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "校正演示数据/地貌.wl",
+          "extension": ".wl",
+          "size_bytes": 1720,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/居民地.wl",
+          "extension": ".wl",
+          "size_bytes": 1768,
+          "mtime_utc": "2000-03-31T03:10:46+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/居民地.wp",
+          "extension": ".wp",
+          "size_bytes": 2895,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/居民地.wt",
+          "extension": ".wt",
+          "size_bytes": 1218,
+          "mtime_utc": "2000-03-31T03:17:54+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/方里网.wt",
+          "extension": ".wt",
+          "size_bytes": 5936,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/标准.wl",
+          "extension": ".wl",
+          "size_bytes": 11680,
+          "mtime_utc": "2000-03-31T03:29:22+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/校正演示数据.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 7177,
+          "mtime_utc": "2000-03-31T03:28:02+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "校正演示数据/校正演示数据说明.txt",
+          "extension": ".txt",
+          "size_bytes": 28,
+          "mtime_utc": "2000-04-01T01:53:46+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "校正演示数据/水系.wl",
+          "extension": ".wl",
+          "size_bytes": 6096,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/水系.wt",
+          "extension": ".wt",
+          "size_bytes": 1040,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/独立地物.wl",
+          "extension": ".wl",
+          "size_bytes": 1498,
+          "mtime_utc": "2000-03-31T02:39:02+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/独立地物.wt",
+          "extension": ".wt",
+          "size_bytes": 1618,
+          "mtime_utc": "2000-03-31T03:13:06+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/等高线.wl",
+          "extension": ".wl",
+          "size_bytes": 22708,
+          "mtime_utc": "2000-03-31T02:39:02+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/等高线.wt",
+          "extension": ".wt",
+          "size_bytes": 1040,
+          "mtime_utc": "2000-03-31T02:39:02+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/综合.wl",
+          "extension": ".wl",
+          "size_bytes": 41178,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/综合.wp",
+          "extension": ".wp",
+          "size_bytes": 2895,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/综合.wt",
+          "extension": ".wt",
+          "size_bytes": 6897,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/道路.wl",
+          "extension": ".wl",
+          "size_bytes": 13576,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/道路.wt",
+          "extension": ".wt",
+          "size_bytes": 1488,
+          "mtime_utc": "2000-03-31T03:16:12+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/0.WL",
+          "extension": ".WL",
+          "size_bytes": 102934,
+          "mtime_utc": "2025-12-01T11:51:26.972863+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/0.WP",
+          "extension": ".WP",
+          "size_bytes": 43941,
+          "mtime_utc": "2025-12-01T11:51:27.823858+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/1.WT",
+          "extension": ".WT",
+          "size_bytes": 8399,
+          "mtime_utc": "2025-12-21T08:42:17.566048+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/1.WT~",
+          "extension": ".WT~",
+          "size_bytes": 7674,
+          "mtime_utc": "2025-12-01T11:51:26.108710+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅.zip",
+          "extension": ".zip",
+          "size_bytes": 16285138,
+          "mtime_utc": "2025-12-31T11:08:26.910943+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/0.WL",
+          "extension": ".WL",
+          "size_bytes": 102934,
+          "mtime_utc": "2025-12-01T11:51:26.972863+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/0.WP",
+          "extension": ".WP",
+          "size_bytes": 43941,
+          "mtime_utc": "2025-12-01T11:51:27.823858+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/1.WT",
+          "extension": ".WT",
+          "size_bytes": 8399,
+          "mtime_utc": "2025-12-21T08:42:17.566048+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/1.WT~",
+          "extension": ".WT~",
+          "size_bytes": 7674,
+          "mtime_utc": "2025-12-01T11:51:26.108710+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/22.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1070393,
+          "mtime_utc": "2025-11-22T08:14:10+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/22！.msi",
+          "extension": ".msi",
+          "size_bytes": 13584296,
+          "mtime_utc": "2025-11-28T11:23:21.369136+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/3.JPG",
+          "extension": ".JPG",
+          "size_bytes": 894446,
+          "mtime_utc": "2025-12-31T08:57:52.019271+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/3.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 8777,
+          "mtime_utc": "2025-12-31T08:57:27.268433+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/公路.WL",
+          "extension": ".WL",
+          "size_bytes": 7050,
+          "mtime_utc": "2025-12-31T08:06:04.179637+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/公路.WL~",
+          "extension": ".WL~",
+          "size_bytes": 7050,
+          "mtime_utc": "2025-12-21T09:02:56.098868+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/其它.WL",
+          "extension": ".WL",
+          "size_bytes": 10150,
+          "mtime_utc": "2025-12-31T08:53:36.297806+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/其它.WL~",
+          "extension": ".WL~",
+          "size_bytes": 10150,
+          "mtime_utc": "2025-12-31T08:13:51.587408+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/区3.WP~",
+          "extension": ".WP~",
+          "size_bytes": 21421,
+          "mtime_utc": "2025-12-21T08:10:10.240419+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/图例.png",
+          "extension": ".png",
+          "size_bytes": 660074,
+          "mtime_utc": "2025-11-24T11:28:13.774907+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/图例.WP",
+          "extension": ".WP",
+          "size_bytes": 6035,
+          "mtime_utc": "2025-12-28T06:51:36.895363+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/图例.WP~",
+          "extension": ".WP~",
+          "size_bytes": 4964,
+          "mtime_utc": "2025-12-28T06:50:27.967422+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/图例.WT",
+          "extension": ".WT",
+          "size_bytes": 2312,
+          "mtime_utc": "2025-12-28T07:03:30.807854+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/图例.WT~",
+          "extension": ".WT~",
+          "size_bytes": 2165,
+          "mtime_utc": "2025-12-28T06:55:31.488544+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/地名.WT",
+          "extension": ".WT",
+          "size_bytes": 2886,
+          "mtime_utc": "2025-12-21T09:10:32.478890+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/地名.WT~",
+          "extension": ".WT~",
+          "size_bytes": 1304,
+          "mtime_utc": "2025-12-21T09:06:16.664641+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/地层名.WT",
+          "extension": ".WT",
+          "size_bytes": 4469,
+          "mtime_utc": "2025-12-21T09:30:17.688234+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/地层名.WT~",
+          "extension": ".WT~",
+          "size_bytes": 4331,
+          "mtime_utc": "2025-12-21T09:05:16.547001+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/地质界限.WP",
+          "extension": ".WP",
+          "size_bytes": 21421,
+          "mtime_utc": "2025-12-21T08:52:02.124398+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/学生信息.WT",
+          "extension": ".WT",
+          "size_bytes": 2081,
+          "mtime_utc": "2025-12-31T08:18:47.156548+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/学生信息.WT~",
+          "extension": ".WT~",
+          "size_bytes": 2067,
+          "mtime_utc": "2025-12-28T07:14:18.021574+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/工程图例.CLN",
+          "extension": ".CLN",
+          "size_bytes": 8437,
+          "mtime_utc": "2025-12-21T08:25:14.197412+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/工程图例.CLN~",
+          "extension": ".CLN~",
+          "size_bytes": 8437,
+          "mtime_utc": "2025-12-21T08:25:14.197412+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/断层.WL",
+          "extension": ".WL",
+          "size_bytes": 3248,
+          "mtime_utc": "2025-12-31T08:15:09.590084+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/断层.WL~",
+          "extension": ".WL~",
+          "size_bytes": 2558,
+          "mtime_utc": "2025-12-21T09:00:38.614298+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/早期韧性.WL",
+          "extension": ".WL",
+          "size_bytes": 9526,
+          "mtime_utc": "2025-12-21T09:41:45.994973+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/早期韧性.WL~",
+          "extension": ".WL~",
+          "size_bytes": 1762,
+          "mtime_utc": "2025-12-21T09:34:01.406339+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/晚期韧性.WL",
+          "extension": ".WL",
+          "size_bytes": 8560,
+          "mtime_utc": "2025-12-23T05:53:25.411935+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/晚期韧性.WL~",
+          "extension": ".WL~",
+          "size_bytes": 8146,
+          "mtime_utc": "2025-12-23T05:50:40.379245+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/河区.WP",
+          "extension": ".WP",
+          "size_bytes": 7083,
+          "mtime_utc": "2025-12-28T07:07:47.199962+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/河区.WP~",
+          "extension": ".WP~",
+          "size_bytes": 7083,
+          "mtime_utc": "2025-12-21T09:20:15.262528+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/溪水.WL",
+          "extension": ".WL",
+          "size_bytes": 4178,
+          "mtime_utc": "2025-12-21T09:27:12.028521+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/溪水.WL~",
+          "extension": ".WL~",
+          "size_bytes": 1762,
+          "mtime_utc": "2025-12-21T09:22:40.643480+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/等高线.WL",
+          "extension": ".WL",
+          "size_bytes": 41694,
+          "mtime_utc": "2025-12-31T08:57:16.666593+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/2024210188 董勤恩 综合实验图22幅/等高线.WL~",
+          "extension": ".WL~",
+          "size_bytes": 41694,
+          "mtime_utc": "2025-12-31T08:02:02.936211+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/22.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1070393,
+          "mtime_utc": "2025-11-22T08:14:10+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/22！.msi",
+          "extension": ".msi",
+          "size_bytes": 13584296,
+          "mtime_utc": "2025-11-28T11:23:21.369136+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/3.JPG",
+          "extension": ".JPG",
+          "size_bytes": 832577,
+          "mtime_utc": "2025-12-31T08:19:07.781664+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/3.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 8777,
+          "mtime_utc": "2025-12-31T08:18:49.498755+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/otherr/0.WT",
+          "extension": ".WT",
+          "size_bytes": 7469,
+          "mtime_utc": "2025-12-01T11:51:29.130476+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/otherr/22.msi",
+          "extension": ".msi",
+          "size_bytes": 3480804,
+          "mtime_utc": "2025-11-28T11:23:23.505748+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/otherr/作业一.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 7177,
+          "mtime_utc": "2025-12-23T05:56:23.836728+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/otherr/作业一.NV1",
+          "extension": ".NV1",
+          "size_bytes": 364178,
+          "mtime_utc": "2025-12-23T06:01:57.029826+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/otherr/作业一.NV2",
+          "extension": ".NV2",
+          "size_bytes": 154562,
+          "mtime_utc": "2025-12-23T06:01:57.029826+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/otherr/作业一.NV3",
+          "extension": ".NV3",
+          "size_bytes": 244424,
+          "mtime_utc": "2025-12-23T06:01:57.029826+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/otherr/作业一.NV4",
+          "extension": ".NV4",
+          "size_bytes": 483870,
+          "mtime_utc": "2025-12-23T06:01:57.029826+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/otherr/地质区2.WP",
+          "extension": ".WP",
+          "size_bytes": 19451,
+          "mtime_utc": "2025-12-21T07:59:48.034188+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/otherr/地质区2.WP~",
+          "extension": ".WP~",
+          "size_bytes": 17362,
+          "mtime_utc": "2025-12-21T07:52:23.671363+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/otherr/地质界线.WL",
+          "extension": ".WL",
+          "size_bytes": 18560,
+          "mtime_utc": "2025-12-21T08:04:57.463171+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/otherr/地质界线.WL~",
+          "extension": ".WL~",
+          "size_bytes": 16836,
+          "mtime_utc": "2025-12-21T07:59:56.045199+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/otherr/地质界线（区）.WP",
+          "extension": ".WP",
+          "size_bytes": 18480,
+          "mtime_utc": "2025-12-21T07:48:47.974125+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/otherr/地质界线（区）.WP~",
+          "extension": ".WP~",
+          "size_bytes": 18480,
+          "mtime_utc": "2025-12-21T07:43:18.494170+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/otherr/河.WL",
+          "extension": ".WL",
+          "size_bytes": 5996,
+          "mtime_utc": "2025-12-21T09:18:33.433886+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/otherr/河.WL~",
+          "extension": ".WL~",
+          "size_bytes": 1762,
+          "mtime_utc": "2025-12-21T09:11:12.876441+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/otherr/等高线（区）.WP",
+          "extension": ".WP",
+          "size_bytes": 45681,
+          "mtime_utc": "2025-12-21T07:40:09.147653+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/otherr/等高线（区）.WP~",
+          "extension": ".WP~",
+          "size_bytes": 41994,
+          "mtime_utc": "2025-12-21T07:37:59.886229+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/作业一.JPG",
+          "extension": ".JPG",
+          "size_bytes": 749934,
+          "mtime_utc": "2025-12-23T06:02:46.555273+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/公路.WL",
+          "extension": ".WL",
+          "size_bytes": 7050,
+          "mtime_utc": "2025-12-31T08:06:04.179637+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/公路.WL~",
+          "extension": ".WL~",
+          "size_bytes": 7050,
+          "mtime_utc": "2025-12-21T09:02:56.098868+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/其它.WL",
+          "extension": ".WL",
+          "size_bytes": 10150,
+          "mtime_utc": "2025-12-31T08:13:51.587408+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/其它.WL~",
+          "extension": ".WL~",
+          "size_bytes": 1762,
+          "mtime_utc": "2025-12-31T08:08:37.228337+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/区3.WP~",
+          "extension": ".WP~",
+          "size_bytes": 21421,
+          "mtime_utc": "2025-12-21T08:10:10.240419+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/图例.png",
+          "extension": ".png",
+          "size_bytes": 660074,
+          "mtime_utc": "2025-11-24T11:28:13.774907+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/图例.WP",
+          "extension": ".WP",
+          "size_bytes": 6035,
+          "mtime_utc": "2025-12-28T06:51:36.895363+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/图例.WP~",
+          "extension": ".WP~",
+          "size_bytes": 4964,
+          "mtime_utc": "2025-12-28T06:50:27.967422+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/图例.WT",
+          "extension": ".WT",
+          "size_bytes": 2312,
+          "mtime_utc": "2025-12-28T07:03:30.807854+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/图例.WT~",
+          "extension": ".WT~",
+          "size_bytes": 2165,
+          "mtime_utc": "2025-12-28T06:55:31.488544+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/地名.WT",
+          "extension": ".WT",
+          "size_bytes": 2886,
+          "mtime_utc": "2025-12-21T09:10:32.478890+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/地名.WT~",
+          "extension": ".WT~",
+          "size_bytes": 1304,
+          "mtime_utc": "2025-12-21T09:06:16.664641+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/地层名.WT",
+          "extension": ".WT",
+          "size_bytes": 4469,
+          "mtime_utc": "2025-12-21T09:30:17.688234+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/地层名.WT~",
+          "extension": ".WT~",
+          "size_bytes": 4331,
+          "mtime_utc": "2025-12-21T09:05:16.547001+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/地质界限.WP",
+          "extension": ".WP",
+          "size_bytes": 21421,
+          "mtime_utc": "2025-12-21T08:52:02.124398+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/学生信息.WT",
+          "extension": ".WT",
+          "size_bytes": 2081,
+          "mtime_utc": "2025-12-31T08:18:47.156548+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/学生信息.WT~",
+          "extension": ".WT~",
+          "size_bytes": 2067,
+          "mtime_utc": "2025-12-28T07:14:18.021574+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/工程图例.CLN",
+          "extension": ".CLN",
+          "size_bytes": 8437,
+          "mtime_utc": "2025-12-21T08:25:14.197412+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/工程图例.CLN~",
+          "extension": ".CLN~",
+          "size_bytes": 8437,
+          "mtime_utc": "2025-12-21T08:25:14.197412+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/报告模板.docx",
+          "extension": ".docx",
+          "size_bytes": 16757,
+          "mtime_utc": "2025-12-21T05:58:03.682851+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/断层.WL",
+          "extension": ".WL",
+          "size_bytes": 3248,
+          "mtime_utc": "2025-12-31T08:15:09.590084+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/断层.WL~",
+          "extension": ".WL~",
+          "size_bytes": 2558,
+          "mtime_utc": "2025-12-21T09:00:38.614298+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/早期韧性.WL",
+          "extension": ".WL",
+          "size_bytes": 9526,
+          "mtime_utc": "2025-12-21T09:41:45.994973+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/早期韧性.WL~",
+          "extension": ".WL~",
+          "size_bytes": 1762,
+          "mtime_utc": "2025-12-21T09:34:01.406339+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/晚期韧性.WL",
+          "extension": ".WL",
+          "size_bytes": 8560,
+          "mtime_utc": "2025-12-23T05:53:25.411935+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/晚期韧性.WL~",
+          "extension": ".WL~",
+          "size_bytes": 8146,
+          "mtime_utc": "2025-12-23T05:50:40.379245+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/河区.WP",
+          "extension": ".WP",
+          "size_bytes": 7083,
+          "mtime_utc": "2025-12-28T07:07:47.199962+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/河区.WP~",
+          "extension": ".WP~",
+          "size_bytes": 7083,
+          "mtime_utc": "2025-12-21T09:20:15.262528+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/溪水.WL",
+          "extension": ".WL",
+          "size_bytes": 4178,
+          "mtime_utc": "2025-12-21T09:27:12.028521+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/溪水.WL~",
+          "extension": ".WL~",
+          "size_bytes": 1762,
+          "mtime_utc": "2025-12-21T09:22:40.643480+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/等高线.WL",
+          "extension": ".WL",
+          "size_bytes": 41694,
+          "mtime_utc": "2025-12-31T08:02:02.936211+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "综合作业/等高线.WL~",
+          "extension": ".WL~",
+          "size_bytes": 41694,
+          "mtime_utc": "2025-12-21T07:36:33.767243+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/01.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1088281,
+          "mtime_utc": "2025-11-22T07:53:38+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/02.jpg",
+          "extension": ".jpg",
+          "size_bytes": 990647,
+          "mtime_utc": "2025-11-22T07:55:18+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/03.jpg",
+          "extension": ".jpg",
+          "size_bytes": 997878,
+          "mtime_utc": "2025-11-22T07:56:04+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/04.jpg",
+          "extension": ".jpg",
+          "size_bytes": 993563,
+          "mtime_utc": "2025-11-22T07:56:52+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/05.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1059298,
+          "mtime_utc": "2025-11-22T07:58:10+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/06.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1076098,
+          "mtime_utc": "2025-11-22T07:59:16+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/07.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1000967,
+          "mtime_utc": "2025-11-22T08:00:12+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/08.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1041019,
+          "mtime_utc": "2025-11-22T08:26:30+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/09.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1076614,
+          "mtime_utc": "2025-11-22T08:27:20+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/12.jpg",
+          "extension": ".jpg",
+          "size_bytes": 870507,
+          "mtime_utc": "2025-11-22T08:29:18+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/13.jpg",
+          "extension": ".jpg",
+          "size_bytes": 909460,
+          "mtime_utc": "2025-11-22T08:32:24+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/14.jpg",
+          "extension": ".jpg",
+          "size_bytes": 992135,
+          "mtime_utc": "2025-11-22T08:33:10+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/15.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1106600,
+          "mtime_utc": "2025-11-22T08:08:12+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/16.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1022392,
+          "mtime_utc": "2025-11-22T08:42:54+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/17.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1024239,
+          "mtime_utc": "2025-11-22T08:45:28+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/18.jpg",
+          "extension": ".jpg",
+          "size_bytes": 931544,
+          "mtime_utc": "2025-11-22T08:46:06+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/20.jpg",
+          "extension": ".jpg",
+          "size_bytes": 824986,
+          "mtime_utc": "2025-11-22T08:47:24+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/21.jpg",
+          "extension": ".jpg",
+          "size_bytes": 930895,
+          "mtime_utc": "2025-11-22T08:48:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/23.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1112914,
+          "mtime_utc": "2025-11-22T08:14:56+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/24.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1118645,
+          "mtime_utc": "2025-11-22T08:15:42+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/25.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1061202,
+          "mtime_utc": "2025-11-22T08:16:32+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/26.jpg",
+          "extension": ".jpg",
+          "size_bytes": 921097,
+          "mtime_utc": "2025-11-22T08:17:16+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/27.jpg",
+          "extension": ".jpg",
+          "size_bytes": 977965,
+          "mtime_utc": "2025-11-22T08:18:04+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/28.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1004431,
+          "mtime_utc": "2025-11-22T08:18:42+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/29.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1034069,
+          "mtime_utc": "2025-11-22T08:19:34+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/30.jpg",
+          "extension": ".jpg",
+          "size_bytes": 998411,
+          "mtime_utc": "2025-11-22T08:20:34+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/31.jpg",
+          "extension": ".jpg",
+          "size_bytes": 972064,
+          "mtime_utc": "2025-11-22T08:21:30+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/32.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1066055,
+          "mtime_utc": "2025-11-22T08:22:18+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/33.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1104342,
+          "mtime_utc": "2025-11-22T08:23:14+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/34.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1053537,
+          "mtime_utc": "2025-11-22T08:24:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "综合作业/综合作业/35.jpg",
+          "extension": ".jpg",
+          "size_bytes": 990896,
+          "mtime_utc": "2025-11-22T08:24:40+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "误差校正/2024210188 董勤恩 误差校正.WL",
+          "extension": ".WL",
+          "size_bytes": 62222,
+          "mtime_utc": "2025-11-06T11:33:08.138958+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "误差校正/中国地图.jpg",
+          "extension": ".jpg",
+          "size_bytes": 1607272,
+          "mtime_utc": "2013-06-05T15:51:10+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "误差校正/中国地图（校正）.msi",
+          "extension": ".msi",
+          "size_bytes": 17963033,
+          "mtime_utc": "2025-11-04T02:35:26+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "误差校正/中国行政区（待校正）.WL",
+          "extension": ".WL",
+          "size_bytes": 62222,
+          "mtime_utc": "2025-11-06T11:26:09.043363+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "误差校正/中国行政区（待校正）.WL~",
+          "extension": ".WL~",
+          "size_bytes": 62222,
+          "mtime_utc": "2025-11-05T11:24:48.644311+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "误差校正/中国（图框）.WL",
+          "extension": ".WL",
+          "size_bytes": 9021836,
+          "mtime_utc": "2025-10-28T03:08:20+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "误差校正/中国（图框）.WP",
+          "extension": ".WP",
+          "size_bytes": 2424741,
+          "mtime_utc": "2025-10-28T03:08:20+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "误差校正/中国（图框）.WT",
+          "extension": ".WT",
+          "size_bytes": 9635,
+          "mtime_utc": "2025-10-28T03:08:20+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "误差校正/实际.WT",
+          "extension": ".WT",
+          "size_bytes": 3095,
+          "mtime_utc": "2025-11-06T09:54:43.507968+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "误差校正/实际.WT~",
+          "extension": ".WT~",
+          "size_bytes": 1304,
+          "mtime_utc": "2025-11-06T09:48:27.982365+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "误差校正/实际1.WT",
+          "extension": ".WT",
+          "size_bytes": 1880,
+          "mtime_utc": "2025-11-06T10:50:03.350013+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "误差校正/实际1.WT~",
+          "extension": ".WT~",
+          "size_bytes": 1304,
+          "mtime_utc": "2025-11-06T10:47:51.182594+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "误差校正/实际3.WT",
+          "extension": ".WT",
+          "size_bytes": 1880,
+          "mtime_utc": "2025-11-06T11:28:11.969651+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "误差校正/实际3.WT~",
+          "extension": ".WT~",
+          "size_bytes": 1304,
+          "mtime_utc": "2025-11-06T11:26:31.791800+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "误差校正/理论.WT",
+          "extension": ".WT",
+          "size_bytes": 2420,
+          "mtime_utc": "2025-11-06T09:55:55.736103+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "误差校正/理论.WT~",
+          "extension": ".WT~",
+          "size_bytes": 1304,
+          "mtime_utc": "2025-11-06T09:49:00.664859+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "误差校正/理论1.WT",
+          "extension": ".WT",
+          "size_bytes": 2015,
+          "mtime_utc": "2025-11-06T10:56:55.932386+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "误差校正/理论1.WT~",
+          "extension": ".WT~",
+          "size_bytes": 1880,
+          "mtime_utc": "2025-11-06T10:51:45.158214+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "误差校正/理论3.WT",
+          "extension": ".WT",
+          "size_bytes": 2015,
+          "mtime_utc": "2025-11-06T11:33:24.846240+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "误差校正/理论3.WT~",
+          "extension": ".WT~",
+          "size_bytes": 1880,
+          "mtime_utc": "2025-11-06T11:31:04.140637+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "误差校正/误差校正.pptx",
+          "extension": ".pptx",
+          "size_bytes": 3120328,
+          "mtime_utc": "2025-11-05T11:44:08.559082+00:00",
+          "is_mapgis_native_sample": false
+        }
+      ],
+      "skipped_links": 0,
+      "errors": [],
+      "file_count": 361,
+      "native_sample_count": 170
+    },
+    {
+      "label": "secondary_install_samples",
+      "root": "D:\\AI Playground\\GIS\\mapgis67\\sample",
+      "status": "ok",
+      "files": [
+        {
+          "relative_path": "analysis/C1.2dm",
+          "extension": ".2dm",
+          "size_bytes": 186918,
+          "mtime_utc": "1995-09-14T14:47:38+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/C2.2dm",
+          "extension": ".2dm",
+          "size_bytes": 186918,
+          "mtime_utc": "1995-09-14T14:47:46+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/C3.2dm",
+          "extension": ".2dm",
+          "size_bytes": 186918,
+          "mtime_utc": "1995-09-14T14:47:54+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/Cud_150.wp",
+          "extension": ".wp",
+          "size_bytes": 51146,
+          "mtime_utc": "1997-05-28T13:43:44+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Cud_240.wp",
+          "extension": ".wp",
+          "size_bytes": 36176,
+          "mtime_utc": "1997-05-28T13:43:12+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Cud_90.wp",
+          "extension": ".wp",
+          "size_bytes": 68418,
+          "mtime_utc": "1997-05-28T13:43:46+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Demo3d.dat",
+          "extension": ".dat",
+          "size_bytes": 116684,
+          "mtime_utc": "1995-07-10T04:50:18+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/Dsg1.wl",
+          "extension": ".wl",
+          "size_bytes": 64705,
+          "mtime_utc": "1997-05-28T13:40:10+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsg1.wp",
+          "extension": ".wp",
+          "size_bytes": 76311,
+          "mtime_utc": "1997-05-28T13:43:54+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsg1.wt",
+          "extension": ".wt",
+          "size_bytes": 11046,
+          "mtime_utc": "1997-05-28T13:38:38+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsmt1.wl",
+          "extension": ".wl",
+          "size_bytes": 52137,
+          "mtime_utc": "1997-05-28T13:40:16+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsmt1.wp",
+          "extension": ".wp",
+          "size_bytes": 61624,
+          "mtime_utc": "1997-05-28T13:43:50+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsmt1.wt",
+          "extension": ".wt",
+          "size_bytes": 11414,
+          "mtime_utc": "1997-05-28T13:38:40+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsse1.wl",
+          "extension": ".wl",
+          "size_bytes": 66293,
+          "mtime_utc": "1997-05-28T13:40:14+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsse1.wp",
+          "extension": ".wp",
+          "size_bytes": 76679,
+          "mtime_utc": "1997-05-28T13:43:58+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Dsse1.wt",
+          "extension": ".wt",
+          "size_bytes": 11138,
+          "mtime_utc": "1997-05-28T13:38:42+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Fault.wl",
+          "extension": ".wl",
+          "size_bytes": 175273,
+          "mtime_utc": "1997-05-28T13:40:08+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Lar.wp",
+          "extension": ".wp",
+          "size_bytes": 428178,
+          "mtime_utc": "1997-05-28T13:43:40+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Tong.wt",
+          "extension": ".wt",
+          "size_bytes": 15574,
+          "mtime_utc": "1997-05-28T13:38:38+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "analysis/Tz_1000.3bn",
+          "extension": ".3bn",
+          "size_bytes": 30240,
+          "mtime_utc": "1995-08-29T23:47:02+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/Tz_1000.3dm",
+          "extension": ".3dm",
+          "size_bytes": 557018,
+          "mtime_utc": "1995-08-30T00:01:44+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "analysis/Tz_log0.3dm",
+          "extension": ".3dm",
+          "size_bytes": 557018,
+          "mtime_utc": "1995-08-30T07:44:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "bird.wav",
+          "extension": ".wav",
+          "size_bytes": 7790,
+          "mtime_utc": "1998-06-19T12:01:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Clients.dbf",
+          "extension": ".dbf",
+          "size_bytes": 18782,
+          "mtime_utc": "1997-09-25T08:58:12+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Demo.suv",
+          "extension": ".suv",
+          "size_bytes": 132973,
+          "mtime_utc": "2002-04-04T02:09:42+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Field.bmp",
+          "extension": ".bmp",
+          "size_bytes": 34526,
+          "mtime_utc": "1998-06-19T12:01:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Forest.bmp",
+          "extension": ".bmp",
+          "size_bytes": 36878,
+          "mtime_utc": "1998-12-18T01:40:14+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "G0.tif",
+          "extension": ".tif",
+          "size_bytes": 36245,
+          "mtime_utc": "1996-04-15T09:58:56+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "G1.tif",
+          "extension": ".tif",
+          "size_bytes": 73529,
+          "mtime_utc": "1997-05-28T16:18:42+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "G2.tif",
+          "extension": ".tif",
+          "size_bytes": 184600,
+          "mtime_utc": "1997-05-28T16:31:34+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "g3.tif",
+          "extension": ".tif",
+          "size_bytes": 83328,
+          "mtime_utc": "2000-03-14T08:38:52+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "G4.tif",
+          "extension": ".tif",
+          "size_bytes": 1813500,
+          "mtime_utc": "2001-05-12T00:32:02+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Ku10.DBS",
+          "extension": ".DBS",
+          "size_bytes": 66623,
+          "mtime_utc": "2001-05-28T05:52:34+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Ku6_1.wl",
+          "extension": ".wl",
+          "size_bytes": 524498,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "Ku6_2.wl",
+          "extension": ".wl",
+          "size_bytes": 617371,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "Ku6_3.wl",
+          "extension": ".wl",
+          "size_bytes": 436492,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "Laser.wav",
+          "extension": ".wav",
+          "size_bytes": 1837,
+          "mtime_utc": "1997-03-31T16:00:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "N_lin60.wb",
+          "extension": ".wb",
+          "size_bytes": 7954,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "N_samp60.wn",
+          "extension": ".wn",
+          "size_bytes": 21737,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "N_xyz60.wb",
+          "extension": ".wb",
+          "size_bytes": 1445,
+          "mtime_utc": "2000-04-06T01:40:12+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "O11.det",
+          "extension": ".det",
+          "size_bytes": 896,
+          "mtime_utc": "1998-01-06T01:43:50+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Orders.dbf",
+          "extension": ".dbf",
+          "size_bytes": 5634,
+          "mtime_utc": "1994-08-01T21:00:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "Prv60.wn",
+          "extension": ".wn",
+          "size_bytes": 84860,
+          "mtime_utc": "2000-04-06T01:40:14+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "search.avi",
+          "extension": ".avi",
+          "size_bytes": 21020,
+          "mtime_utc": "1998-06-09T02:47:36+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "yathei.mid",
+          "extension": ".mid",
+          "size_bytes": 20942,
+          "mtime_utc": "1998-03-13T08:04:26+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "双连接角.txt",
+          "extension": ".txt",
+          "size_bytes": 331,
+          "mtime_utc": "2004-08-16T05:48:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "双连接角类型导线起算数据.txt",
+          "extension": ".txt",
+          "size_bytes": 168,
+          "mtime_utc": "2004-08-16T05:48:00+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "地图库演示数据/其他/3-4.wl",
+          "extension": ".wl",
+          "size_bytes": 97840,
+          "mtime_utc": "2000-04-10T06:17:58+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/其他/4-4.wl",
+          "extension": ".wl",
+          "size_bytes": 161828,
+          "mtime_utc": "2000-04-10T06:17:52+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/地图库演示数据说明.doc",
+          "extension": ".doc",
+          "size_bytes": 38400,
+          "mtime_utc": "2000-04-10T06:56:46+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "地图库演示数据/地图库演示数据说明.txt",
+          "extension": ".txt",
+          "size_bytes": 38,
+          "mtime_utc": "2000-04-01T01:52:14+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "地图库演示数据/地图库管理.dbs",
+          "extension": ".dbs",
+          "size_bytes": 13833,
+          "mtime_utc": "2000-03-31T02:14:28+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "地图库演示数据/居民地线/3-2.wl",
+          "extension": ".wl",
+          "size_bytes": 319160,
+          "mtime_utc": "2000-04-10T06:17:44+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/居民地线/4-2.wl",
+          "extension": ".wl",
+          "size_bytes": 450780,
+          "mtime_utc": "2000-04-10T06:17:36+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/居民地面/3-2.wp",
+          "extension": ".wp",
+          "size_bytes": 3264,
+          "mtime_utc": "2000-04-10T06:17:30+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/居民地面/4-2.wp",
+          "extension": ".wp",
+          "size_bytes": 3397,
+          "mtime_utc": "2000-04-10T06:17:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/植被面/3-1.wp",
+          "extension": ".wp",
+          "size_bytes": 5011,
+          "mtime_utc": "2000-04-10T06:18:52+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/植被面/4-1.wp",
+          "extension": ".wp",
+          "size_bytes": 4035,
+          "mtime_utc": "2000-04-10T06:18:36+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/水系线/3-3.wl",
+          "extension": ".wl",
+          "size_bytes": 3386,
+          "mtime_utc": "2000-04-10T06:18:30+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/水系线/4-3.wl",
+          "extension": ".wl",
+          "size_bytes": 2138,
+          "mtime_utc": "2000-04-10T06:18:24+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/水系面/3-3.wp",
+          "extension": ".wp",
+          "size_bytes": 3441,
+          "mtime_utc": "2000-04-10T06:18:16+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/水系面/4-3.wp",
+          "extension": ".wp",
+          "size_bytes": 2817,
+          "mtime_utc": "2000-04-10T06:18:08+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/道路/3-1.wl",
+          "extension": ".wl",
+          "size_bytes": 262760,
+          "mtime_utc": "2000-04-10T06:16:54+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "地图库演示数据/道路/4-1.wl",
+          "extension": ".wl",
+          "size_bytes": 55466,
+          "mtime_utc": "2000-04-10T06:16:48+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/1.pnt",
+          "extension": ".pnt",
+          "size_bytes": 2279,
+          "mtime_utc": "2000-04-10T02:01:50+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "校正演示数据/地貌.wl",
+          "extension": ".wl",
+          "size_bytes": 1720,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/居民地.wl",
+          "extension": ".wl",
+          "size_bytes": 1768,
+          "mtime_utc": "2000-03-31T03:10:46+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/居民地.wp",
+          "extension": ".wp",
+          "size_bytes": 2895,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/居民地.wt",
+          "extension": ".wt",
+          "size_bytes": 1218,
+          "mtime_utc": "2000-03-31T03:17:54+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/方里网.wt",
+          "extension": ".wt",
+          "size_bytes": 5936,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/标准.wl",
+          "extension": ".wl",
+          "size_bytes": 11680,
+          "mtime_utc": "2000-03-31T03:29:22+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/校正演示数据.MPJ",
+          "extension": ".MPJ",
+          "size_bytes": 7177,
+          "mtime_utc": "2000-03-31T03:28:02+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "校正演示数据/校正演示数据说明.txt",
+          "extension": ".txt",
+          "size_bytes": 28,
+          "mtime_utc": "2000-04-01T01:53:46+00:00",
+          "is_mapgis_native_sample": false
+        },
+        {
+          "relative_path": "校正演示数据/水系.wl",
+          "extension": ".wl",
+          "size_bytes": 6096,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/水系.wt",
+          "extension": ".wt",
+          "size_bytes": 1040,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/独立地物.wl",
+          "extension": ".wl",
+          "size_bytes": 1498,
+          "mtime_utc": "2000-03-31T02:39:02+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/独立地物.wt",
+          "extension": ".wt",
+          "size_bytes": 1618,
+          "mtime_utc": "2000-03-31T03:13:06+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/等高线.wl",
+          "extension": ".wl",
+          "size_bytes": 22708,
+          "mtime_utc": "2000-03-31T02:39:02+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/等高线.wt",
+          "extension": ".wt",
+          "size_bytes": 1040,
+          "mtime_utc": "2000-03-31T02:39:02+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/综合.wl",
+          "extension": ".wl",
+          "size_bytes": 41178,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/综合.wp",
+          "extension": ".wp",
+          "size_bytes": 2895,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/综合.wt",
+          "extension": ".wt",
+          "size_bytes": 6897,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/道路.wl",
+          "extension": ".wl",
+          "size_bytes": 13576,
+          "mtime_utc": "2000-03-31T02:39:04+00:00",
+          "is_mapgis_native_sample": true
+        },
+        {
+          "relative_path": "校正演示数据/道路.wt",
+          "extension": ".wt",
+          "size_bytes": 1488,
+          "mtime_utc": "2000-03-31T03:16:12+00:00",
+          "is_mapgis_native_sample": true
+        }
+      ],
+      "skipped_links": 0,
+      "errors": [],
+      "file_count": 84,
+      "native_sample_count": 49
+    }
+  ]
+}

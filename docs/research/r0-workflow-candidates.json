@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02",
+  "artifact_kind": "requirements_candidates_not_confirmed_workflows",
+  "project_goal": {
+    "status": "owner_confirmed",
+    "facts": [
+      "目标客户只能使用 MapGIS，希望像调用 QGIS MCP 一样通过 MCP 调用 MapGIS。",
+      "必须返回原生 MapGIS 文件。",
+      "项目所有者本人不使用 MapGIS。",
+      "客户样本路径目前未知。"
+    ],
+    "sample_path_status": "pending",
+    "scope_note": "已确认的是总体产品目标；具体场景、输入样本、输出约束和验收方式尚未确认。以下条目均为候选，不是已确认需求。"
+  },
+  "current_capability_evidence": {
+    "backend": "in-process pymapgis, MAPGIS_BACKEND=local by default",
+    "verified_read_tools": [
+      "mapgis_diagnose",
+      "mapgis_inspect_layer",
+      "mapgis_query_features",
+      "mapgis_get_crs"
+    ],
+    "verified_standard_format_output_tools": [
+      "mapgis_export_standard",
+      "mapgis_reproject_layer"
+    ],
+    "native_write_status": "not_implemented_pending_R2_route_decision",
+    "native_formats": [".wt", ".wl", ".wp"],
+    "evidence_reference": "docs/research/r1-local-mvp-evidence.json",
+    "evidence_boundary": "R1 validates real local pymapgis read/query and standard-format export; it does not establish native MapGIS write-back."
+  },
+  "workflow_candidates": [
+    {
+      "id": "C1",
+      "name": "查询筛选图层并交付结果",
+      "candidate_only": true,
+      "related_tools": ["mapgis_inspect_layer", "mapgis_query_features", "mapgis_export_standard"],
+      "input_candidates": [".wt", ".wl", ".wp"],
+      "desired_native_output": "待确认；若必须交付可继续编辑的原生图层，需要生成 .wt/.wl/.wp 副本。",
+      "current_implementation": "读取与查询已由 pymapgis 验证；导出工具当前输出 GPKG、GeoJSON 或 SHP，不是原生 MapGIS 格式。",
+      "native_output_currently_supported": false,
+      "owner_confirmation_needed": [
+        "查询结果是否必须保存为原生 MapGIS 文件，还是可返回要素结果/标准格式文件？",
+        "查询条件、字段和空间过滤规则是什么？"
+      ],
+      "sample_path": "pending"
+    },
+    {
+      "id": "C2",
+      "name": "批量更新图层属性并交付原生副本",
+      "candidate_only": true,
+      "related_tools": ["mapgis_update_attributes", "mapgis_inspect_layer"],
+      "input_candidates": [".wt", ".wl", ".wp"],
+      "desired_native_output": "更新后的原生格式副本（具体扩展名随输入图层类型）。",
+      "current_implementation": "MCP 工具入口存在；local pymapgis 后端尚不支持原生写入，R2 判定前拒绝执行。",
+      "native_output_currently_supported": false,
+      "owner_confirmation_needed": [
+        "是否需要按实体 ID 更新属性？",
+        "哪些字段允许更新，更新规则与失败回滚要求是什么？",
+        "是否只允许输出新副本而绝不覆盖输入？"
+      ],
+      "sample_path": "pending"
+    },
+    {
+      "id": "C3",
+      "name": "追加点、线或区要素并交付原生副本",
+      "candidate_only": true,
+      "related_tools": ["mapgis_append_features", "mapgis_inspect_layer"],
+      "input_candidates": [".wt", ".wl", ".wp"],
+      "desired_native_output": "追加要素后的原生格式副本。",
+      "current_implementation": "MCP 工具入口存在；local pymapgis 后端尚不支持原生写入，R2 判定前拒绝执行。",
+      "native_output_currently_supported": false,
+      "owner_confirmation_needed": [
+        "是否需要追加要素？",
+        "要素由客户提供、由 AI 生成，还是从其他图层复制？",
+        "几何、字段映射和坐标参考规则是什么？"
+      ],
+      "sample_path": "pending"
+    },
+    {
+      "id": "C4",
+      "name": "按实体 ID 删除要素并交付原生副本",
+      "candidate_only": true,
+      "related_tools": ["mapgis_delete_features", "mapgis_inspect_layer"],
+      "input_candidates": [".wt", ".wl", ".wp"],
+      "desired_native_output": "删除目标要素后的原生格式副本。",
+      "current_implementation": "MCP 工具入口存在；local pymapgis 后端尚不支持原生写入，R2 判定前拒绝执行。",
+      "native_output_currently_supported": false,
+      "owner_confirmation_needed": [
+        "是否需要删除要素？",
+        "删除应采用软删除还是压缩重建？",
+        "客户如何确认目标实体 ID 与删除范围？"
+      ],
+      "sample_path": "pending"
+    },
+    {
+      "id": "C5",
+      "name": "从线图层构建区图层并交付原生 WP",
+      "candidate_only": true,
+      "related_tools": ["mapgis_topology_check", "mapgis_topology_build_regions", "mapgis_get_job_status"],
+      "input_candidates": [".wl"],
+      "desired_native_output": "新建原生 .wp 区图层。",
+      "current_implementation": "MCP 工具入口存在；local pymapgis 后端不支持拓扑构建及原生写入，R2 判定前拒绝执行。",
+      "native_output_currently_supported": false,
+      "owner_confirmation_needed": [
+        "是否需要从线构面/构建区？",
+        "自动裁剪、最小线长、容差和悬挂线处理规则是什么？",
+        "如何判断输出区图层内容正确？"
+      ],
+      "sample_path": "pending"
+    }
+  ],
+  "acceptance_notes": {
+    "requirements_status": "owner_confirmation_pending",
+    "native_write_route": "R2 decision pending; do not claim support before route decision and behavior verification.",
+    "required_native_write_behavioral_acceptance": [
+      "在原始输入的副本上写入",
+      "由 pymapgis 独立读回并核对内容一致",
+      "由 MapGIS GUI 打开并确认内容一致"
+    ],
+    "r0_exit_condition": "项目所有者确认 3-5 个具体工作流、各自授权样本路径、原生输出要求和验收标准。"
+  }
+}

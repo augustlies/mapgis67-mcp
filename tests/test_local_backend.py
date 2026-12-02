@@ -175,14 +175,53 @@ async def test_local_stdio_diagnose_inspect_query_crs_and_export(tmp_path: Path)
             assert reproj_native.structured_content["status"] == "failed"
             assert reproj_native.structured_content["error"]["code"] == "ERR_INVALID_ARGUMENT"
 
-            # Unsupported write/topology tools fail honestly with simulated=False
-            upd = await session.call_tool(
+            # Native attribute update (dry_run=True and dry_run=False -> new .WL)
+            upd_dry = await session.call_tool(
                 "mapgis_update_attributes",
-                {"path": str(wl_src), "updates": [{"ent_id": 1, "fields": {"ID": 99}}]},
+                {"path": str(wl_src), "updates": [{"ent_id": 1, "fields": {"ID": 999}}], "dry_run": True},
             )
-            assert upd.structured_content["simulated"] is False
-            assert upd.structured_content["status"] == "failed"
-            assert upd.structured_content["error"]["code"] == "ERR_INVALID_ARGUMENT"
+            assert upd_dry.structured_content["simulated"] is False
+            assert upd_dry.structured_content["status"] == "succeeded"
+            assert upd_dry.structured_content["data"]["dry_run"] is True
+            assert upd_dry.structured_content["data"]["updated"] == 1
+
+            wl_out = tmp_path / "00_图列_updated.WL"
+            upd_real = await session.call_tool(
+                "mapgis_update_attributes",
+                {"path": str(wl_src), "output_path": str(wl_out), "updates": [{"ent_id": 1, "fields": {"ID": 999}}], "dry_run": False},
+            )
+            assert upd_real.structured_content["simulated"] is False
+            assert upd_real.structured_content["status"] == "succeeded"
+            assert upd_real.structured_content["data"]["dry_run"] is False
+            assert upd_real.structured_content["data"]["updated"] == 1
+
+            recheck = await session.call_tool(
+                "mapgis_query_features",
+                {"path": str(wl_out), "limit": 1, "offset": 0},
+            )
+            assert recheck.structured_content["data"]["features"][0]["attributes"]["ID"] == 999
+
+            # Native attribute update on .WT (point) and .WP (polygon)
+            wt_out = tmp_path / "01_图列_updated.WT"
+            upd_wt = await session.call_tool(
+                "mapgis_update_attributes",
+                {"path": str(wt_src), "output_path": str(wt_out), "updates": [{"ent_id": 1, "fields": {"ID": 777}}], "dry_run": False},
+            )
+            assert upd_wt.structured_content["status"] == "succeeded"
+            assert upd_wt.structured_content["data"]["updated"] == 1
+            wt_recheck = await session.call_tool("mapgis_query_features", {"path": str(wt_out), "limit": 1, "offset": 0})
+            assert wt_recheck.structured_content["data"]["features"][0]["attributes"]["ID"] == 777
+
+            wp_out = tmp_path / "LDZOFBB002_updated.WP"
+            upd_wp = await session.call_tool(
+                "mapgis_update_attributes",
+                {"path": str(wp_src), "output_path": str(wp_out), "updates": [{"ent_id": 1, "fields": {"ID": 555, "NAME": "测试区"}}], "dry_run": False},
+            )
+            assert upd_wp.structured_content["status"] == "succeeded"
+            assert upd_wp.structured_content["data"]["updated"] == 1
+            wp_recheck = await session.call_tool("mapgis_query_features", {"path": str(wp_out), "limit": 1, "offset": 0})
+            assert wp_recheck.structured_content["data"]["features"][0]["attributes"]["ID"] == 555
+            assert wp_recheck.structured_content["data"]["features"][0]["attributes"]["NAME"] == "测试区"
 
             topo = await session.call_tool(
                 "mapgis_topology_check",

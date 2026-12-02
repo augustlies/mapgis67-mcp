@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-02T11:02:14.714798+00:00",
+  "method": "read-only Windows API calls in the current process; no external process launch, GUI, Worker, service, sample or registry access",
+  "current_process": {
+    "pid": 142932,
+    "session_query_ok": true,
+    "session_id": 3
+  },
+  "wts_connect_state": {
+    "ok": true,
+    "value": 0
+  },
+  "wts_connect_state_name": "Active",
+  "wts_winstation_name": {
+    "ok": true,
+    "value": "Console"
+  },
+  "explorer_in_same_session": {
+    "query_ok": true,
+    "present": true,
+    "pids": [
+      85160,
+      129060
+    ]
+  },
+  "current_control_process_interactive_session_ready": true,
+  "future_worker_session_inheritance": "unknown/not tested; no Worker was started",
+  "worker_sta_watchdog_timeout": "unknown/not tested; no Worker exists/was started by this probe",
+  "safety": {
+    "processes_started_by_probe": false,
+    "service_or_gui_started": false,
+    "sample_accessed": false,
+    "registry_accessed": false,
+    "dll_or_com_called": false,
+    "files_modified_except_output": false
+  }
+}
