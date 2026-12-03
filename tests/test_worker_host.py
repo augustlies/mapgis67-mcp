@@ -256,7 +256,7 @@ def test_empty_x86_worker_real_subprocess_noop():
         check = proc.call("self_check", {})
         noop = proc.call("noop", {})
         assert check["bits"] == 32
-        assert check["session_id"] == PARENT["session_id"]
+        assert check["session_id"] == windows_session_context()["session_id"]
         assert check["native_calls"] == 0
         assert noop == {"status": "noop", "native_calls": 0, "accepted": True}
         assert proc.ready["native_capabilities"] == []
