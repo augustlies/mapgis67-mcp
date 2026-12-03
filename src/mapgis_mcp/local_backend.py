@@ -19,7 +19,8 @@ from shapely import affinity
 from shapely.geometry import box, mapping
 
 from .errors import MapGISError
-from .native_writer import update_native_attributes
+from .native_writer import append_features, delete_features, update_native_attributes
+from .topology import build_regions_preview, check_topology
 
 
 _EXPORT_DRIVERS: dict[str, tuple[str, str]] = {
@@ -35,10 +36,6 @@ _SUFFIX_TO_FORMAT: dict[str, str] = {
 }
 
 _UNSUPPORTED_LOCAL_WRITE_METHODS: frozenset[str] = frozenset({
-    "mapgis.append_features",
-    "mapgis.delete_features",
-    "mapgis.topology_check",
-    "mapgis.topology_build_regions",
     "mapgis.get_job_status",
 })
 
@@ -520,6 +517,73 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
             "status": "succeeded",
             "backend": "pymapgis_native",
             "data": result_data,
+        }
+
+    if method == "mapgis.append_features":
+        in_path = Path(str(params["path"]))
+        out_path = Path(str(params.get("output_path") or in_path))
+        result_data = append_features(
+            in_path,
+            out_path,
+            list(params.get("features") or []),
+            create_if_missing=bool(params.get("create_if_missing", False)),
+        )
+        return {
+            "simulated": False,
+            "status": "succeeded",
+            "backend": "pymapgis_native",
+            "data": result_data,
+        }
+
+    if method == "mapgis.delete_features":
+        in_path = Path(str(params["path"]))
+        out_path = Path(str(params.get("output_path") or in_path))
+        result_data = delete_features(
+            in_path,
+            out_path,
+            list(params.get("ent_ids") or []),
+            compact=bool(params.get("compact", True)),
+        )
+        return {
+            "simulated": False,
+            "status": "succeeded",
+            "backend": "pymapgis_native",
+            "data": result_data,
+        }
+
+    if method == "mapgis.topology_check":
+        try:
+            result = check_topology(str(params["path"]), rules=params.get("rules"), tolerance=float(params.get("tolerance", 1e-6)))
+        except ValueError as exc:
+            raise MapGISError("ERR_INVALID_ARGUMENT", str(exc)) from exc
+        return {
+            "simulated": False,
+            "status": "succeeded",
+            "backend": "pymapgis",
+            "data": {
+                "errors": [{"code": e.code, "ent_ids": e.ent_ids, "coordinate": e.coordinate} for e in result.errors],
+                "checked_rules": result.checked_rules,
+                "job_id": None,
+                "status": "succeeded",
+            },
+        }
+
+    if method == "mapgis.topology_build_regions":
+        try:
+            preview = build_regions_preview(str(params["input_wl_path"]), auto_clip=bool(params.get("auto_clip", True)), min_line_length=float(params.get("min_line_length", 0.0)))
+        except ValueError as exc:
+            raise MapGISError("ERR_INVALID_ARGUMENT", str(exc)) from exc
+        return {
+            "simulated": False,
+            "status": "succeeded",
+            "backend": "pymapgis",
+            "data": {
+                "job_id": None,
+                "status": "preview_only",
+                "regions_created": preview.regions_created,
+                "unclosed_residuals": [{"code": e.code, "ent_ids": e.ent_ids, "coordinate": e.coordinate} for e in preview.unclosed_residuals],
+                "output_wp_path": None,
+            },
         }
 
     raise MapGISError("ERR_INVALID_ARGUMENT", f"Unknown method '{method}'")

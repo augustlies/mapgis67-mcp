@@ -228,8 +228,9 @@ async def test_local_stdio_diagnose_inspect_query_crs_and_export(tmp_path: Path)
                 {"path": str(wl_src), "rules": ["dangles"]},
             )
             assert topo.structured_content["simulated"] is False
-            assert topo.structured_content["status"] == "failed"
-            assert topo.structured_content["error"]["code"] == "ERR_INVALID_ARGUMENT"
+            assert topo.structured_content["status"] == "succeeded"
+            assert topo.structured_content["data"]["checked_rules"] == ["dangles"]
+            assert isinstance(topo.structured_content["data"]["errors"], list)
 
             # Path outside workspace rejected with simulated=False
             outside = tmp_path.parent / f"{tmp_path.name}-outside.wl"
@@ -241,3 +242,46 @@ async def test_local_stdio_diagnose_inspect_query_crs_and_export(tmp_path: Path)
 
     after_hashes = {p.name: _sha256(p) for p in (wl_src, wt_src, wp_src)}
     assert after_hashes == before_hashes
+
+
+@pytest.mark.asyncio
+async def test_local_stdio_delete_features_route(tmp_path: Path) -> None:
+    sample = SAMPLES_DIR / "01_图列.WT"
+    sample_hash_before = _sha256(sample)
+    wt_del = tmp_path / "01_图列_del.WT"
+    shutil.copy2(sample, wt_del)
+
+    params = StdioServerParameters(
+        command=sys.executable,
+        args=["-m", "mapgis_mcp.server", "--transport", "stdio"],
+        env=_local_env([tmp_path]),
+        cwd=ROOT,
+    )
+    async with stdio_client(params) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            before = await session.call_tool("mapgis_inspect_layer", {"path": str(wt_del)})
+            before_count = before.structured_content["data"]["logical_feature_count"]
+            assert before_count == 113
+
+            deleted = await session.call_tool(
+                "mapgis_delete_features",
+                {"path": str(wt_del), "ent_ids": [1], "compact": True},
+            )
+            content = deleted.structured_content
+            assert content["simulated"] is False
+            assert content["status"] == "succeeded"
+            assert content["backend"] == "pymapgis_native"
+            assert content["data"]["deleted"] == 1
+            assert content["data"]["skipped"] == 0
+            assert content["data"]["compacted"] is True
+
+            after = await session.call_tool("mapgis_inspect_layer", {"path": str(wt_del)})
+            assert after.structured_content["data"]["logical_feature_count"] == before_count - 1
+
+            status = await session.call_tool("mapgis_get_job_status", {"job_id": "nonexistent"})
+            assert status.structured_content["simulated"] is False
+            assert status.structured_content["status"] == "failed"
+            assert status.structured_content["error"]["code"] == "ERR_INVALID_ARGUMENT"
+
+    assert _sha256(sample) == sample_hash_before

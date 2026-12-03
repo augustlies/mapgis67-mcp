@@ -71,6 +71,455 @@ def _encode_field_value(value: Any, field_meta: dict[str, Any]) -> bytes:
     return struct.pack(f"<{fmt}", coerced)
 
 
+def _rebuild_and_publish(
+    raw: bytes,
+    output_path: Path,
+    data_start: int,
+    entries: list[tuple[int, int]],
+    sections: dict[int, bytes],
+) -> None:
+    max_end = max((start + size for start, size in entries if size), default=data_start + 160)
+    tail = raw[max_end:]
+    out = bytearray(raw[:data_start])
+    index_bytes = bytearray()
+    body = bytearray()
+    cursor = data_start + _HEADER_COUNT_PHYSICAL * 10
+    ordered = sorted(sections, key=lambda i: (entries[i][0], i))
+    starts: dict[int, int] = {}
+    for index in ordered:
+        starts[index] = cursor
+        body.extend(sections[index])
+        cursor += len(sections[index])
+    for index, (_start, _size) in enumerate(entries):
+        if index in sections:
+            index_bytes.extend(
+                struct.pack("<2i", starts[index], len(sections[index]))
+                + raw[data_start + index * 10 + 8:data_start + index * 10 + 10]
+            )
+        else:
+            index_bytes.extend(raw[data_start + index * 10:data_start + index * 10 + 10])
+    out.extend(index_bytes)
+    out.extend(body)
+    out.extend(tail)
+    tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp"
+    try:
+        tmp_file.write_bytes(out)
+        os.replace(tmp_file, output_path)
+    finally:
+        if tmp_file.exists():
+            try:
+                tmp_file.unlink()
+            except OSError:
+                pass
+
+
+def append_features(
+    input_path: Path,
+    output_path: Path | None = None,
+    features: list[dict[str, Any]] | None = None,
+    *,
+    create_if_missing: bool = False,
+) -> dict[str, Any]:
+    """Append features to a native point/line layer and atomically publish it."""
+    input_path = Path(input_path)
+    output_path = Path(output_path) if output_path is not None else input_path
+    features = features or []
+    if not input_path.exists() and not features:
+        return {"appended": 0, "ent_ids": [], "created": False}
+    if not input_path.exists():
+        if not create_if_missing:
+            raise MapGISError("ERR_INVALID_ARGUMENT", f"Layer not found: {input_path}")
+        suffix = output_path.suffix.lower()
+        from geopandas import GeoDataFrame
+        from shapely.geometry import shape
+        from pymapgis.writer import write
+
+        shape_type = {".wt": "Point", ".wl": "LineString", ".wp": "Polygon"}.get(suffix)
+        if shape_type is None:
+            raise MapGISError("ERR_INVALID_ARGUMENT", f"Unsupported native layer suffix: {suffix}")
+        geometries = [shape(item["geometry_geojson"]) for item in features]
+        if shape_type == "Polygon" and any(g.geom_type not in ("Polygon", "MultiPolygon") for g in geometries):
+            raise MapGISError("ERR_INVALID_ARGUMENT", "POLYGON layer requires Polygon or MultiPolygon geometry")
+        gdf = GeoDataFrame(
+            [{**(item.get("attributes") or {})} for item in features],
+            geometry=geometries,
+        )
+        if suffix == ".wp":
+            tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp.wp"
+            try:
+                write(gdf, tmp_file, preserve_utm=True)
+                os.replace(tmp_file, output_path)
+            finally:
+                try:
+                    tmp_file.unlink()
+                except OSError:
+                    pass
+        else:
+            write(gdf, output_path, **({"preserve_utm": True} if shape_type == "Polygon" else {}))
+        return {"appended": len(features), "ent_ids": list(range(1, len(features) + 1)), "created": True}
+
+    raw = input_path.read_bytes()
+    magic = raw[:8]
+    if magic not in _GEOMETRY_TYPE_MAP:
+        raise MapGISError("ERR_INVALID_ARGUMENT", "Unrecognized MapGIS file magic")
+    shape_type = _GEOMETRY_TYPE_MAP[magic]
+    if shape_type == "POLYGON":
+        if not features:
+            return {"appended": 0, "ent_ids": [], "created": False}
+        import geopandas as gpd
+        import pandas as pd
+        from shapely.geometry import shape
+        from pymapgis.writer import write
+
+        with Reader(input_path, read_graphic_params=True) as reader:
+            gdf = reader.geodataframe.copy()
+            field_meta = reader._field_meta
+            fields_by_name = {item["name"]: item for item in field_meta.get("fields", [])}
+        for item in features:
+            try:
+                geom = shape(item["geometry_geojson"])
+            except Exception as exc:
+                raise MapGISError("ERR_INVALID_ARGUMENT", "POLYGON layer requires Polygon or MultiPolygon geometry") from exc
+            if geom.geom_type not in ("Polygon", "MultiPolygon"):
+                raise MapGISError("ERR_INVALID_ARGUMENT", "POLYGON layer requires Polygon or MultiPolygon geometry")
+            for name, value in (item.get("attributes") or {}).items():
+                if name not in fields_by_name:
+                    raise MapGISError("ERR_INVALID_ARGUMENT", f"Unknown attribute field '{name}'")
+                _encode_field_value(value, fields_by_name[name])
+        original_count = len(gdf)
+        rows = [{name: (item.get("attributes") or {}).get(name) for name in gdf.columns if name != gdf.geometry.name}
+                for item in features]
+        new_gdf = gpd.GeoDataFrame(pd.DataFrame(rows), geometry=[shape(item["geometry_geojson"]) for item in features], crs=gdf.crs)
+        combined = gpd.GeoDataFrame(pd.concat([gdf, new_gdf], ignore_index=True), geometry="geometry", crs=gdf.crs)
+        for column in gdf.columns:
+            if column != gdf.geometry.name:
+                combined[column] = combined[column].astype(object)
+        combined.attrs["mapgis_field_meta"] = field_meta
+        tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp.wp"
+        try:
+            write(combined, tmp_file, preserve_utm=True)
+            os.replace(tmp_file, output_path)
+        finally:
+            try:
+                tmp_file.unlink()
+            except OSError:
+                pass
+        return {"appended": len(features), "ent_ids": list(range(original_count + 1, original_count + len(features) + 1)), "created": False}
+    data_start = struct.unpack_from("<i", raw, 12)[0]
+    if data_start < 0 or data_start + _HEADER_COUNT_PHYSICAL * 10 > len(raw):
+        raise MapGISError("ERR_INVALID_ARGUMENT", "Invalid MapGIS section index")
+    with input_path.open("rb") as fh:
+        entries = _read_header_entries(fh, data_start, _HEADER_COUNT_PHYSICAL)
+    entries = list(entries)
+    attr_index = _ATTR_HEADER_INDEX[shape_type]
+    attr_start, attr_size = entries[attr_index]
+    if not attr_size:
+        raise MapGISError("ERR_INVALID_ARGUMENT", "Layer has no writable attribute table")
+    fields_by_name: dict[str, dict[str, Any]]
+    with Reader(input_path) as reader:
+        fields_by_name = {item["name"]: item for item in reader._field_meta.get("fields", [])}
+        record_length = int(reader._field_meta.get("record_length", 0))
+        count = len(reader.geodataframe)
+        factor = float(reader.coordinate_scale_factor)
+        scale = 1.0 / factor if factor else 1.0
+    if record_length <= 0:
+        raise MapGISError("ERR_INVALID_ARGUMENT", "Layer has no writable attribute table")
+    encoded_rows: list[bytes] = []
+    for item in features:
+        record = bytearray(record_length)
+        for name, value in (item.get("attributes") or {}).items():
+            if name not in fields_by_name:
+                raise MapGISError(
+                    "ERR_INVALID_ARGUMENT", f"Unknown attribute field '{name}'",
+                    f"Available fields: {', '.join(sorted(fields_by_name))}",
+                )
+            field = fields_by_name[name]
+            encoded = _encode_field_value(value, field)
+            offset = int(field["offset"])
+            if offset + len(encoded) > record_length:
+                raise MapGISError("ERR_INVALID_ARGUMENT", f"Attribute field '{name}' exceeds record length")
+            record[offset:offset + len(encoded)] = encoded
+        encoded_rows.append(bytes(record))
+
+    point_count = (entries[0][1] // 93 - 1) if shape_type == "POINT" else 0
+    if shape_type == "POINT" and (entries[0][1] % 93 or entries[0][1] < 93):
+        raise MapGISError("ERR_INVALID_ARGUMENT", "Malformed point record section")
+    if shape_type == "LINE" and (entries[0][1] % 57 or entries[0][1] < 57):
+        raise MapGISError("ERR_INVALID_ARGUMENT", "Malformed line record section")
+
+    additions: dict[int, bytes] = {}
+    if shape_type == "POINT":
+        from pymapgis.writer import (
+            _DEFAULT_POINT_COLOR, _DEFAULT_POINT_PEN_WIDTH, _DEFAULT_POINT_SIZE,
+            _DEFAULT_POINT_TYPE, POINT_TYPE_SYMBOL,
+        )
+        points = bytearray()
+        boxes = bytearray()
+        flags = bytearray()
+        for item in features:
+            geom = item["geometry_geojson"]
+            coords = geom["coordinates"]
+            x, y = float(coords[0]) * scale, float(coords[1]) * scale
+            points_rec = bytearray(93)
+            points_rec[0] = 1
+            struct.pack_into("<2d", points_rec, 7, x, y)
+            points_rec[31] = _DEFAULT_POINT_TYPE
+            struct.pack_into("<h", points_rec, 33, 1)
+            struct.pack_into("<2f", points_rec, 37, _DEFAULT_POINT_SIZE, _DEFAULT_POINT_SIZE)
+            struct.pack_into("<f", points_rec, 45, 0.0)
+            struct.pack_into("<f", points_rec, 49, _DEFAULT_POINT_PEN_WIDTH)
+            struct.pack_into("<B", points_rec, 75, _DEFAULT_POINT_COLOR)
+            struct.pack_into("<B", points_rec, 83, 0)
+            points.extend(points_rec)
+            hx = hy = _DEFAULT_POINT_SIZE * scale
+            boxes.extend(struct.pack("<4d", x - hx, y - hy, x + hx, y + hy))
+            flags.extend(struct.pack("<i", 65536))
+        additions[0] = bytes(points)
+        for index, payload in ((3, bytes(boxes)), (4, bytes(flags))):
+            start, size = entries[index]
+            expected = (32 + 32 * point_count) if index == 3 else (4 + 4 * point_count)
+            if size == expected:
+                additions[index] = payload
+    else:
+        from pymapgis.writer import (
+            _DEFAULT_AUX_FLAG, _DEFAULT_AUX_LINETYPE, _DEFAULT_LINE_COLOR,
+            _DEFAULT_LINE_COEF, _DEFAULT_LINE_WIDTH, _DEFAULT_LINETYPE,
+        )
+        line_records = bytearray()
+        coords_append = bytearray()
+        coord_start, coord_size = entries[1]
+        coords_current = raw[coord_start:coord_start + coord_size]
+        if len(coords_current) < 2:
+            raise MapGISError("ERR_INVALID_ARGUMENT", "Malformed line coordinate section")
+        for item in features:
+            coords = item["geometry_geojson"]["coordinates"]
+            offset = len(coords_current) + len(coords_append)
+            for x, y, *_ in coords:
+                coords_append.extend(struct.pack("<2d", float(x) * scale, float(y) * scale))
+            rec = bytearray(57)
+            rec[0:2] = b"\x01\x02"
+            struct.pack_into("<i", rec, 10, len(coords))
+            struct.pack_into("<i", rec, 14, offset)
+            struct.pack_into("<h", rec, 22, _DEFAULT_LINETYPE)
+            struct.pack_into("<B", rec, 24, _DEFAULT_AUX_LINETYPE)
+            struct.pack_into("<B", rec, 25, _DEFAULT_AUX_FLAG)
+            struct.pack_into("<h", rec, 26, _DEFAULT_LINE_COLOR)
+            struct.pack_into("<f", rec, 30, _DEFAULT_LINE_WIDTH)
+            struct.pack_into("<2f", rec, 35, _DEFAULT_LINE_COEF, _DEFAULT_LINE_COEF)
+            line_records.extend(rec)
+        additions[0] = bytes(line_records)
+        additions[1] = bytes(coords_append)
+
+    additions[attr_index] = b"".join(encoded_rows)
+    attr_section = bytearray(raw[attr_start:attr_start + attr_size])
+    struct.pack_into("<i", attr_section, 324, struct.unpack_from("<i", attr_section, 324)[0] + len(features))
+    # Attribute section records begin after descriptors and the reserved empty row.
+    field_count = struct.unpack_from("<h", attr_section, 322)[0]
+    records_base = 348 + field_count * _FIELD_DESCRIPTOR_STRUCT.size
+    existing_end = records_base + record_length * (count + 1)
+    if existing_end > len(attr_section):
+        raise MapGISError("ERR_INVALID_ARGUMENT", "Malformed attribute record section")
+    additions[attr_index] = (
+        bytes(attr_section[:existing_end]) + b"".join(encoded_rows)
+        + bytes(attr_section[existing_end:])
+    )
+
+    sections = {i: raw[s:s + v] for i, (s, v) in enumerate(entries) if v}
+    for index, extra in additions.items():
+        if index == attr_index:
+            sections[index] = extra
+        else:
+            sections[index] = sections.get(index, b"") + extra
+    _rebuild_and_publish(raw, output_path, data_start, entries, sections)
+    return {"appended": len(features), "ent_ids": list(range(count + 1, count + len(features) + 1)), "created": False}
+
+
+def delete_features(
+    input_path: Path,
+    output_path: Path | None = None,
+    ent_ids: list[int] | None = None,
+    *,
+    compact: bool = True,
+) -> dict[str, Any]:
+    """Delete native point/line features by entity ID and atomically publish."""
+    input_path = Path(input_path)
+    output_path = Path(output_path) if output_path is not None else input_path
+    ent_ids = ent_ids or []
+    if not input_path.exists():
+        raise MapGISError("ERR_INVALID_ARGUMENT", f"Layer not found: {input_path}")
+    if not ent_ids or any(not isinstance(value, int) or isinstance(value, bool) or value <= 0 for value in ent_ids):
+        raise MapGISError("ERR_INVALID_ARGUMENT", "ent_ids must be non-empty positive integers")
+    raw = input_path.read_bytes()
+    if raw[:8] not in _GEOMETRY_TYPE_MAP:
+        raise MapGISError("ERR_INVALID_ARGUMENT", "Unrecognized MapGIS file magic")
+    shape_type = _GEOMETRY_TYPE_MAP[raw[:8]]
+    if shape_type == "POLYGON":
+        with Reader(input_path) as reader:
+            gdf = reader.geodataframe
+            active_ids = list(reader._polygon_active_ids)
+            field_meta = reader._field_meta
+        id_to_row: dict[int, int] = {}
+        for row_idx in range(len(gdf)):
+            id_to_row[row_idx + 1] = row_idx
+            if "ID" in gdf.columns:
+                try:
+                    value = gdf.iloc[row_idx]["ID"]
+                    if value is not None and int(value) >= 0:
+                        id_to_row.setdefault(int(value), row_idx)
+                except (TypeError, ValueError, OverflowError):
+                    pass
+        rows: set[int] = set()
+        skipped = 0
+        for ent_id in ent_ids:
+            row_idx = id_to_row.get(ent_id)
+            if row_idx is None:
+                skipped += 1
+            else:
+                rows.add(row_idx)
+        deleted = len(rows)
+        if not deleted:
+            return {"deleted": 0, "skipped": skipped, "compacted": False}
+        if compact and deleted == len(gdf):
+            raise MapGISError("ERR_INVALID_ARGUMENT", "Cannot compact-delete all polygons from a .wp layer")
+        data_start = struct.unpack_from("<i", raw, 12)[0]
+        with input_path.open("rb") as fh:
+            entries = list(_read_header_entries(fh, data_start, _HEADER_COUNT_PHYSICAL))
+        if not compact:
+            changed = bytearray(raw)
+            topo_start, topo_size = entries[3]
+            target_pids = {active_ids[row] for row in rows}
+            for i in range(1, topo_size // 24):
+                pos = topo_start + i * 24 + 8
+                left, right = struct.unpack_from("<2i", changed, pos)
+                struct.pack_into("<i", changed, pos, 0 if left in target_pids else left)
+                struct.pack_into("<i", changed, pos + 4, 0 if right in target_pids else right)
+            tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp"
+            try:
+                tmp_file.write_bytes(changed)
+                os.replace(tmp_file, output_path)
+            finally:
+                try:
+                    tmp_file.unlink()
+                except OSError:
+                    pass
+            return {"deleted": deleted, "skipped": skipped, "compacted": False}
+        import geopandas as gpd
+        from pymapgis.writer import write
+        with Reader(input_path, read_graphic_params=True) as reader:
+            source = reader.geodataframe.copy()
+            field_meta = reader._field_meta
+        kept_gdf = gpd.GeoDataFrame(source.drop(index=sorted(rows)).reset_index(drop=True), geometry="geometry", crs=source.crs)
+        kept_gdf.attrs["mapgis_field_meta"] = field_meta
+        tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp.wp"
+        try:
+            write(kept_gdf, tmp_file, preserve_utm=True)
+            os.replace(tmp_file, output_path)
+        finally:
+            try:
+                tmp_file.unlink()
+            except OSError:
+                pass
+        return {"deleted": deleted, "skipped": skipped, "compacted": True}
+
+    with Reader(input_path) as reader:
+        gdf = reader.geodataframe
+        meta = reader._field_meta
+    id_to_row: dict[int, int] = {}
+    for row_idx in range(len(gdf)):
+        id_to_row[row_idx + 1] = row_idx
+        if "ID" in gdf.columns:
+            try:
+                value = gdf.iloc[row_idx]["ID"]
+                if value is not None and int(value) >= 0:
+                    id_to_row.setdefault(int(value), row_idx)
+            except (TypeError, ValueError, OverflowError):
+                pass
+    rows: set[int] = set()
+    skipped = 0
+    for ent_id in ent_ids:
+        row_idx = id_to_row.get(ent_id)
+        if row_idx is None:
+            skipped += 1
+        else:
+            rows.add(row_idx)
+    deleted = len(rows)
+    if not deleted:
+        return {"deleted": 0, "skipped": skipped, "compacted": False}
+
+    data_start = struct.unpack_from("<i", raw, 12)[0]
+    with input_path.open("rb") as fh:
+        entries = list(_read_header_entries(fh, data_start, _HEADER_COUNT_PHYSICAL))
+    record_size = 93 if shape_type == "POINT" else 57
+    if not compact:
+        changed = bytearray(raw)
+        for row_idx in rows:
+            pos = entries[0][0] + (row_idx + 1) * record_size
+            if pos >= entries[0][0] + entries[0][1]:
+                raise MapGISError("ERR_INVALID_ARGUMENT", "Malformed geometry record section")
+            changed[pos] = 0
+        tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp"
+        try:
+            tmp_file.write_bytes(changed)
+            os.replace(tmp_file, output_path)
+        finally:
+            if tmp_file.exists():
+                try:
+                    tmp_file.unlink()
+                except OSError:
+                    pass
+        return {"deleted": deleted, "skipped": skipped, "compacted": False}
+
+    attr_index = _ATTR_HEADER_INDEX[shape_type]
+    attr_start, attr_size = entries[attr_index]
+    record_length = int(meta.get("record_length", 0))
+    attr = bytearray(raw[attr_start:attr_start + attr_size])
+    field_count = struct.unpack_from("<h", attr, 322)[0]
+    records_base = 348 + field_count * _FIELD_DESCRIPTOR_STRUCT.size
+    stored_count = struct.unpack_from("<i", attr, 324)[0]
+    expected_end = records_base + record_length * stored_count
+    if record_length <= 0 or expected_end > len(attr):
+        raise MapGISError("ERR_INVALID_ARGUMENT", "Malformed attribute record section")
+    struct.pack_into("<i", attr, 324, stored_count - deleted)
+    kept_attr = [bytes(attr[records_base + (row + 1) * record_length:records_base + (row + 2) * record_length])
+                 for row in range(stored_count - 1) if row not in rows]
+    sections = {i: raw[start:start + size] for i, (start, size) in enumerate(entries) if size}
+    if shape_type == "POINT":
+        point_count = entries[0][1] // 93 - 1
+        sections[0] = raw[entries[0][0]:entries[0][0] + 93] + b"".join(
+            raw[entries[0][0] + (row + 1) * 93:entries[0][0] + (row + 2) * 93]
+            for row in range(point_count) if row not in rows
+        )
+        for index, stride, prefix in ((3, 32, 32), (4, 4, 4)):
+            start, size = entries[index]
+            if size == prefix + stride * point_count:
+                sections[index] = raw[start:start + prefix] + b"".join(
+                    raw[start + prefix + row * stride:start + prefix + (row + 1) * stride]
+                    for row in range(point_count) if row not in rows
+                )
+    else:
+        line_count = entries[0][1] // 57 - 1
+        lines = bytearray(raw[entries[0][0]:entries[0][0] + 57])
+        coord_start, coord_size = entries[1]
+        coords = raw[coord_start:coord_start + coord_size]
+        new_coords = bytearray(coords[:2])
+        for row in range(line_count):
+            if row in rows:
+                continue
+            rec = bytearray(raw[entries[0][0] + (row + 1) * 57:entries[0][0] + (row + 2) * 57])
+            vertex_count = struct.unpack_from("<i", rec, 10)[0]
+            old_offset = struct.unpack_from("<i", rec, 14)[0]
+            byte_count = vertex_count * 16
+            if old_offset < 2 or old_offset + byte_count > len(coords):
+                raise MapGISError("ERR_INVALID_ARGUMENT", "Malformed line coordinate section")
+            struct.pack_into("<i", rec, 14, len(new_coords))
+            new_coords.extend(coords[old_offset:old_offset + byte_count])
+            lines.extend(rec)
+        sections[0], sections[1] = bytes(lines), bytes(new_coords)
+    sections[attr_index] = bytes(attr[:records_base + record_length]) + b"".join(kept_attr) + bytes(attr[expected_end:])
+    _rebuild_and_publish(raw, output_path, data_start, entries, sections)
+    return {"deleted": deleted, "skipped": skipped, "compacted": True}
+
+
 def update_native_attributes(
     input_path: Path,
     output_path: Path,
@@ -88,7 +537,6 @@ def update_native_attributes(
     if record_length <= 0 or not fields_by_name:
         raise MapGISError("ERR_INVALID_ARGUMENT", "Layer has no writable attribute table")
 
-    # Map ent_id -> 0-based row index in gdf (prefer integer ID column if present, else 1-based index)
     id_to_row: dict[int, int] = {}
     has_id_col = "ID" in gdf.columns
     for row_idx in range(len(gdf)):
