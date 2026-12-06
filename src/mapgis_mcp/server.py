@@ -16,6 +16,7 @@ from .errors import ERRORS, MapGISError
 from .local_backend import call_local
 from .models import (
     AppendData, AttributeUpdate, Backend, CRSData, DiagnoseData, DeleteData, ExportData,
+    BufferData, OverlayData, ClipData, StatsData, SpatialJoinData,
     ExportFormat, Feature, JobStatusData, LayerInfoData, QueryData, RegionBuildData,
     ReprojectData, ToolResult, TopologyCheckData, TopologyRule, UpdateData,
 )
@@ -39,13 +40,27 @@ OUTPUT = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHi
 
 def _backend_mode() -> str:
     mode = os.environ.get("MAPGIS_BACKEND", "local").strip().lower() or "local"
-    if mode not in {"local", "bridge", "mock"}:
+    if mode not in {"local", "hybrid", "bridge", "mock"}:
         raise MapGISError(
             "ERR_INVALID_ARGUMENT",
             f"Unsupported MAPGIS_BACKEND '{mode}'",
-            "Set MAPGIS_BACKEND to 'local' (default), 'bridge', or 'mock'.",
+            "Set MAPGIS_BACKEND to 'local' (default), 'hybrid', 'bridge', or 'mock'.",
         )
     return mode
+
+
+def _should_use_bridge(mode: str, method: str, params: dict[str, Any]) -> bool:
+    if mode in {"bridge", "mock"}:
+        return True
+    if mode == "local":
+        return False
+    if mode == "hybrid":
+        return (
+            params.get("backend") == "sdk"
+            or (method == "mapgis.diagnose" and bool(params.get("check_dongle", False)))
+            or method == "mapgis.get_job_status"
+        )
+    return False
 
 
 async def execute(
@@ -58,8 +73,10 @@ async def execute(
     must_differ: tuple[str, str] | None = None,
 ) -> ToolResult:
     mode = "local"
+    use_bridge = False
     try:
         mode = _backend_mode()
+        use_bridge = _should_use_bridge(mode, method, params)
         checked = dict(params)
         artifacts = []
         for field in inputs:
@@ -69,10 +86,11 @@ async def execute(
             checked[field] = str(validate_workspace_path(checked[field], output=True))
         if must_differ and checked[must_differ[0]] == checked[must_differ[1]]:
             raise MapGISError("ERR_INVALID_ARGUMENT", "Input and output paths must be different", "Choose a new output path and preserve the original source layer.")
-        if mode == "local":
-            response = await call_local(method, checked, artifacts)
-        else:
+        use_bridge = _should_use_bridge(mode, method, checked)
+        if use_bridge:
             response = await call_bridge(method, checked, artifacts)
+        else:
+            response = await call_local(method, checked, artifacts)
         try:
             data = response.get("data", {})
             status = response.get("status", "succeeded")
@@ -90,7 +108,7 @@ async def execute(
             raise MapGISError("ERR_BRIDGE_PROTOCOL", "Bridge result does not match the tool result contract") from None
     except MapGISError as exc:
         return ToolResult(
-            simulated=(mode != "local"),
+            simulated=use_bridge,
             operation=method,
             status="failed",
             data=output_model(),
@@ -99,7 +117,7 @@ async def execute(
     except (KeyError, TypeError, ValueError) as exc:
         payload = ERRORS["ERR_INVALID_ARGUMENT"]
         return ToolResult(
-            simulated=(mode != "local"),
+            simulated=use_bridge,
             operation=method,
             status="failed",
             data=output_model(),
@@ -142,11 +160,17 @@ async def mapgis_update_attributes(
     path: str,
     updates: list[AttributeUpdate],
     output_path: str | None = None,
+    overwrite: bool = False,
     dry_run: bool = True,
     pack_on_save: bool = True,
 ) -> ToolResult[UpdateData]:
-    params = {"path": path, "updates": [item.model_dump() for item in updates], "output_path": output_path, "dry_run": dry_run, "pack_on_save": pack_on_save}
-    return await execute("mapgis.update_attributes", params, UpdateData, inputs=("path",), outputs=(("output_path",) if output_path else ()))
+    params = {"path": path, "updates": [item.model_dump() for item in updates], "output_path": output_path, "overwrite": overwrite, "dry_run": dry_run, "pack_on_save": pack_on_save}
+    outputs = ()
+    if output_path and not overwrite:
+        outputs = ("output_path",)
+    elif overwrite:
+        outputs = ("path",)
+    return await execute("mapgis.update_attributes", params, UpdateData, inputs=("path",), outputs=outputs, must_differ=(() if overwrite else (("path", "output_path") if output_path else ())))
 
 
 @server.tool(annotations=WRITE, description="Append point, line, or region features to a layer, optionally writing to a separate output.")
@@ -154,19 +178,33 @@ async def mapgis_append_features(
     path: str,
     features: list[Feature],
     output_path: str | None = None,
+    overwrite: bool = False,
     create_if_missing: bool = False,
 ) -> ToolResult[AppendData]:
-    params = {"path": path, "features": [item.model_dump() for item in features], "output_path": output_path, "create_if_missing": create_if_missing}
-    if create_if_missing:
-        if output_path:
-            return await execute("mapgis.append_features", params, AppendData, outputs=("path", "output_path"))
-        return await execute("mapgis.append_features", params, AppendData, outputs=("path",))
-    return await execute("mapgis.append_features", params, AppendData, inputs=("path",), outputs=(("output_path",) if output_path else ()))
+    params = {"path": path, "features": [item.model_dump() for item in features], "output_path": output_path, "overwrite": overwrite, "create_if_missing": create_if_missing}
+    inputs = () if create_if_missing else ("path",)
+    outputs = ("path",) if create_if_missing or overwrite else ()
+    if output_path and not overwrite:
+        outputs += ("output_path",)
+    return await execute("mapgis.append_features", params, AppendData, inputs=inputs, outputs=outputs, must_differ=(() if overwrite else (("path", "output_path") if output_path else ())))
 
 
 @server.tool(annotations=WRITE, description="Soft-delete features by entity ID, optionally compacting the layer.")
-async def mapgis_delete_features(path: str, ent_ids: list[int], compact: bool = True, confirm_token: str | None = None) -> ToolResult[DeleteData]:
-    return await execute("mapgis.delete_features", {"path": path, "ent_ids": ent_ids, "compact": compact, "confirm_token": confirm_token}, DeleteData, inputs=("path",))
+async def mapgis_delete_features(
+    path: str,
+    ent_ids: list[int],
+    compact: bool = True,
+    output_path: str | None = None,
+    overwrite: bool = False,
+    confirm_token: str | None = None,
+) -> ToolResult[DeleteData]:
+    params = {"path": path, "ent_ids": ent_ids, "compact": compact, "output_path": output_path, "overwrite": overwrite, "confirm_token": confirm_token}
+    outputs = ()
+    if output_path and not overwrite:
+        outputs = ("output_path",)
+    elif overwrite:
+        outputs = ("path",)
+    return await execute("mapgis.delete_features", params, DeleteData, inputs=("path",), outputs=outputs, must_differ=(() if overwrite else (("path", "output_path") if output_path else ())))
 
 
 @server.tool(annotations=OUTPUT, description="Reproject to a new output layer. In-place output is rejected by the bridge contract.")
@@ -214,6 +252,70 @@ async def mapgis_export_standard(
     wkid: int | None = None,
 ) -> ToolResult[ExportData]:
     return await execute("mapgis.export_standard", {"input_path": input_path, "output_path": output_path, "format": format, "scale_factor": scale_factor, "wkid": wkid}, ExportData, inputs=("input_path",), outputs=("output_path",))
+
+
+@server.tool(annotations=OUTPUT, description="按距离生成缓冲面并另存新的 .wp 文件，不覆盖原图；负距离对线/面无效。")
+async def mapgis_buffer(
+    input_path: str,
+    output_path: str,
+    distance: float,
+    cap_style: str = "round",
+    join_style: str = "round",
+    resolution: int = 16,
+    dissolve: bool = False,
+    target_crs_params: dict | None = None,
+    overwrite: bool = False,
+) -> ToolResult[BufferData]:
+    return await execute("mapgis.buffer", {"input_path": input_path, "output_path": output_path, "distance": distance, "cap_style": cap_style, "join_style": join_style, "resolution": resolution, "dissolve": dissolve, "target_crs_params": target_crs_params, "overwrite": overwrite}, BufferData, inputs=("input_path",), outputs=("output_path",))
+
+
+@server.tool(annotations=OUTPUT, description="对两个面图层执行叠加分析并另存新的 .wp 文件，不覆盖原图。")
+async def mapgis_overlay(
+    input_path_a: str,
+    input_path_b: str,
+    output_path: str,
+    operation: str,
+    target_crs_params: dict | None = None,
+    overwrite: bool = False,
+) -> ToolResult[OverlayData]:
+    return await execute("mapgis.overlay", {"input_path_a": input_path_a, "input_path_b": input_path_b, "output_path": output_path, "operation": operation, "target_crs_params": target_crs_params, "overwrite": overwrite}, OverlayData, inputs=("input_path_a", "input_path_b"), outputs=("output_path",))
+
+
+@server.tool(annotations=OUTPUT, description="用裁剪面裁剪目标面图层并另存新的 .wp 文件，不覆盖原图。")
+async def mapgis_clip(
+    target_path: str,
+    clip_path: str,
+    output_path: str,
+    target_crs_params: dict | None = None,
+    overwrite: bool = False,
+) -> ToolResult[ClipData]:
+    return await execute("mapgis.clip", {"target_path": target_path, "clip_path": clip_path, "output_path": output_path, "target_crs_params": target_crs_params, "overwrite": overwrite}, ClipData, inputs=("target_path", "clip_path"), outputs=("output_path",))
+
+
+@server.tool(annotations=READ_ONLY, description="只读统计图层要素的面积、长度、质心及指定属性，不写入文件。")
+async def mapgis_stats(
+    input_path: str,
+    fields: list[str] | None = None,
+    area: bool = True,
+    length: bool = True,
+    centroid: bool = True,
+    tolerance: float | None = None,
+) -> ToolResult[StatsData]:
+    return await execute("mapgis.stats", {"input_path": input_path, "fields": fields, "area": area, "length": length, "centroid": centroid, "tolerance": tolerance}, StatsData, inputs=("input_path",))
+
+
+@server.tool(annotations=OUTPUT, description="按空间关系将面属性连接到点并另存新的 .wt 文件，不覆盖原图。")
+async def mapgis_spatial_join(
+    points_path: str,
+    polygons_path: str,
+    output_path: str,
+    predicate: str = "within",
+    how: str = "inner",
+    fields: list[str] | None = None,
+    target_crs_params: dict | None = None,
+    overwrite: bool = False,
+) -> ToolResult[SpatialJoinData]:
+    return await execute("mapgis.spatial_join", {"points_path": points_path, "polygons_path": polygons_path, "output_path": output_path, "predicate": predicate, "how": how, "fields": fields, "target_crs_params": target_crs_params, "overwrite": overwrite}, SpatialJoinData, inputs=("points_path", "polygons_path"), outputs=("output_path",))
 
 
 def main() -> None:

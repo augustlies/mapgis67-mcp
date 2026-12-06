@@ -199,30 +199,68 @@ async def test_unknown_field_rejected_without_output(tmp_path: Path) -> None:
 
 
 @pytest.mark.asyncio
-async def test_inplace_update_without_output_path_succeeds(tmp_path: Path) -> None:
+async def test_default_output_path_saves_as_and_preserves_source(tmp_path: Path) -> None:
     source = _copy_sample("wp", tmp_path)
     source_hash, original_hash = _sha256(source), _sha256(_testdata_path() / source.name)
+    expected = source.with_name(source.stem + "_out" + source.suffix)
     async with _stdio(tmp_path) as session:
-        result = await session.call_tool("mapgis_update_attributes", {"path": str(source), "updates": [{"ent_id": 1, "fields": {"ID": 888, "NAME": "原地更新"}}], "dry_run": False})
-        query = await session.call_tool("mapgis_query_features", {"path": str(source), "limit": 1})
+        result = await session.call_tool("mapgis_update_attributes", {"path": str(source), "updates": [{"ent_id": 1, "fields": {"ID": 888, "NAME": "默认另存"}}], "dry_run": False})
+        query = await session.call_tool("mapgis_query_features", {"path": str(expected), "limit": 1})
     data = result.structured_content
     attrs = query.structured_content["data"]["features"][0]["attributes"]
     assert data["simulated"] is False and data["status"] == "succeeded" and data["data"]["updated"] == 1 and data["data"]["dry_run"] is False
-    assert _sha256(source) != source_hash and attrs["ID"] == 888 and attrs["NAME"] == "原地更新"
+    assert expected.is_file() and _sha256(source) == source_hash
+    assert attrs["ID"] == 888 and attrs["NAME"] == "默认另存"
     assert _sha256(_testdata_path() / source.name) == original_hash
     _assert_no_temps(tmp_path)
 
 
+def test_default_output_collision_uses_numbered_suffix(tmp_path: Path) -> None:
+    from mapgis_mcp.local_backend import _dispatch_sync
+
+    source = _copy_sample("wp", tmp_path)
+    source_hash = _sha256(source)
+    first = source.with_name(source.stem + "_out" + source.suffix)
+    second = source.with_name(source.stem + "_out2" + source.suffix)
+    _dispatch_sync("mapgis.update_attributes", {"path": str(source), "updates": [{"ent_id": 1, "fields": {"ID": 1}}], "dry_run": False})
+    _dispatch_sync("mapgis.update_attributes", {"path": str(source), "updates": [{"ent_id": 1, "fields": {"ID": 2}}], "dry_run": False})
+    assert first.is_file() and second.is_file()
+    assert _sha256(source) == source_hash
+    _assert_no_temps(tmp_path)
+
+
 @pytest.mark.asyncio
-async def test_inplace_update_failure_preserves_source_atomically(tmp_path: Path) -> None:
+async def test_inplace_overwrite_requires_flag_and_writes_backup(tmp_path: Path) -> None:
+    from mapgis_mcp.local_backend import _dispatch_sync
+
+    source = _copy_sample("wl", tmp_path)
+    source_hash = _sha256(source)
+    async with _stdio(tmp_path) as session:
+        refused = await session.call_tool("mapgis_update_attributes", {"path": str(source), "output_path": str(source), "updates": [{"ent_id": 1, "fields": {"ID": 5}}], "dry_run": False})
+    data = refused.structured_content
+    assert data["status"] == "failed" and data["error"]["code"] == "ERR_INVALID_ARGUMENT"
+    assert data["error"]["message"] == "Input and output paths must be different"
+    assert _sha256(source) == source_hash
+    assert not source.with_name(source.name + ".bak").exists()
+
+    _dispatch_sync("mapgis.update_attributes", {"path": str(source), "output_path": str(source), "overwrite": True, "updates": [{"ent_id": 1, "fields": {"ID": 4242}}], "dry_run": False})
+    backup = source.with_name(source.name + ".bak")
+    assert backup.is_file() and _sha256(backup) == source_hash
+    assert _sha256(source) != source_hash
+    _assert_no_temps(tmp_path)
+
+
+@pytest.mark.asyncio
+async def test_default_output_failure_preserves_source_atomically(tmp_path: Path) -> None:
     source = _copy_sample("wp", tmp_path)
     source_hash, original_hash = _sha256(source), _sha256(_testdata_path() / source.name)
+    expected = source.with_name(source.stem + "_out" + source.suffix)
     async with _stdio(tmp_path) as session:
         info = await session.call_tool("mapgis_inspect_layer", {"path": str(source)})
         n = next(f["byte_length"] for f in info.structured_content["data"]["fields"] if f["name"] == "NAME")
-        value = "测" * (n // 2 + 1)
+        value = "满" * (n // 2 + 1)
         result = await session.call_tool("mapgis_update_attributes", {"path": str(source), "updates": [{"ent_id": 1, "fields": {"NAME": value}}], "dry_run": False})
     data = result.structured_content
     assert data["simulated"] is False and data["status"] == "failed" and data["error"]["code"] == "ERR_INVALID_ARGUMENT"
-    assert _sha256(source) == source_hash and _sha256(_testdata_path() / source.name) == original_hash
+    assert not expected.exists() and _sha256(source) == source_hash and _sha256(_testdata_path() / source.name) == original_hash
     _assert_no_temps(tmp_path)

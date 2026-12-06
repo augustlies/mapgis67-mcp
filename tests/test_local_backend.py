@@ -20,6 +20,7 @@ TOOL_NAMES = {
     "mapgis_update_attributes", "mapgis_append_features", "mapgis_delete_features",
     "mapgis_reproject_layer", "mapgis_topology_check", "mapgis_topology_build_regions",
     "mapgis_get_job_status", "mapgis_export_standard",
+    "mapgis_buffer", "mapgis_overlay", "mapgis_clip", "mapgis_stats", "mapgis_spatial_join",
 }
 
 
@@ -157,7 +158,7 @@ async def test_local_stdio_diagnose_inspect_query_crs_and_export(tmp_path: Path)
             assert exp_shp.structured_content["status"] == "succeeded"
             assert len(gpd.read_file(out_shp)) == 113
 
-            # Reproject standard output works; native .wp rejected honestly
+            # Reproject standard output works
             out_4326 = tmp_path / "out_wp_4326.gpkg"
             reproj = await session.call_tool(
                 "mapgis_reproject_layer",
@@ -167,13 +168,21 @@ async def test_local_stdio_diagnose_inspect_query_crs_and_export(tmp_path: Path)
             assert reproj.structured_content["status"] == "succeeded"
             assert len(gpd.read_file(out_4326)) == 9
 
+            # Reproject to native .wp now writes the native format atomically
+            out_native_wp = tmp_path / "out.wp"
             reproj_native = await session.call_tool(
                 "mapgis_reproject_layer",
-                {"input_path": str(wp_src), "output_path": str(tmp_path / "out.wp"), "target_crs_params": {"epsg": 4326}},
+                {"input_path": str(wp_src), "output_path": str(out_native_wp), "target_crs_params": {"epsg": 4326}},
             )
             assert reproj_native.structured_content["simulated"] is False
-            assert reproj_native.structured_content["status"] == "failed"
-            assert reproj_native.structured_content["error"]["code"] == "ERR_INVALID_ARGUMENT"
+            assert reproj_native.structured_content["status"] == "succeeded"
+            assert out_native_wp.is_file()
+            native_header = out_native_wp.read_bytes()[:20]
+            assert native_header[:4] == b"WMAP"
+            assert native_header[4:8] == b"\x60D23"
+            assert int.from_bytes(native_header[8:12], "little") == 2
+            assert int.from_bytes(native_header[12:16], "little") == 657
+            assert int.from_bytes(native_header[16:20], "little") == 16
 
             # Native attribute update (dry_run=True and dry_run=False -> new .WL)
             upd_dry = await session.call_tool(
@@ -276,7 +285,10 @@ async def test_local_stdio_delete_features_route(tmp_path: Path) -> None:
             assert content["data"]["skipped"] == 0
             assert content["data"]["compacted"] is True
 
-            after = await session.call_tool("mapgis_inspect_layer", {"path": str(wt_del)})
+            wt_out = wt_del.with_name(wt_del.stem + "_out" + wt_del.suffix)
+            assert _sha256(wt_del) == _sha256(sample)
+            assert wt_out.is_file()
+            after = await session.call_tool("mapgis_inspect_layer", {"path": str(wt_out)})
             assert after.structured_content["data"]["logical_feature_count"] == before_count - 1
 
             status = await session.call_tool("mapgis_get_job_status", {"job_id": "nonexistent"})

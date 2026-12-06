@@ -14,13 +14,13 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
-from pymapgis import Reader
+from pymapgis import Reader, write as pymapgis_write
 from shapely import affinity
 from shapely.geometry import box, mapping
 
 from .errors import MapGISError
 from .native_writer import append_features, delete_features, update_native_attributes
-from .topology import build_regions_preview, check_topology
+from .topology import build_regions, build_regions_preview, check_topology
 
 
 _EXPORT_DRIVERS: dict[str, tuple[str, str]] = {
@@ -34,6 +34,17 @@ _SUFFIX_TO_FORMAT: dict[str, str] = {
     ".geojson": "geojson",
     ".shp": "shp",
 }
+
+# Native MapGIS suffixes are not geopandas drivers: ``pymapgis.write`` selects
+# its encoder from the suffix, so they are kept in a separate mapping.
+_NATIVE_SUFFIXES: dict[str, str] = {".wt": "point", ".wl": "line", ".wp": "region"}
+_NATIVE_HEADER_SIGNATURES: dict[str, bytes] = {
+    ".wt": b"\x60D22",
+    ".wl": b"\x60D21",
+    ".wp": b"\x60D23",
+}
+_NATIVE_HEADER_KIND_CODES: dict[str, int] = {".wt": 1, ".wl": 0, ".wp": 2}
+_NATIVE_WRITE_TYPES: dict[str, str] = {".wt": "POINT", ".wl": "LINE", ".wp": "POLYGON"}
 
 _UNSUPPORTED_LOCAL_WRITE_METHODS: frozenset[str] = frozenset({
     "mapgis.get_job_status",
@@ -243,6 +254,65 @@ def _safe_gpkg_layer_name(stem: str) -> str:
     return cleaned
 
 
+def _same_file(left: Path, right: Path) -> bool:
+    return os.path.normcase(str(Path(left).resolve())) == os.path.normcase(str(Path(right).resolve()))
+
+
+def _resolve_write_path(in_path: Path, params: dict[str, Any], *, overwrite: bool) -> Path:
+    """Decide the write target, enforcing "save-as by default, never clobber".
+
+    Rules (in order):
+    1) ``params["output_path"]`` is given:
+       - resolves to ``in_path`` -> only allowed with ``overwrite=True`` (the
+         writer then backs the source up to ``.bak`` before publishing);
+         otherwise ``ERR_INVALID_ARGUMENT``.
+       - a distinct path that already exists -> only with ``overwrite=True``.
+    2) no ``output_path``: write ``<stem>_out<suffix>`` next to the source,
+       adding ``_out2``, ``_out3`` ... up to 100 attempts when taken.
+    """
+    in_path = Path(in_path)
+    raw_output = params.get("output_path")
+    if raw_output is None or str(raw_output).strip() == "":
+        for attempt in range(1, 101):
+            stem = f"{in_path.stem}_out" if attempt == 1 else f"{in_path.stem}_out{attempt}"
+            candidate = in_path.with_name(f"{stem}{in_path.suffix}")
+            if candidate.exists():
+                continue
+            if not candidate.parent.is_dir():
+                raise MapGISError(
+                    "ERR_INVALID_ARGUMENT",
+                    f"output_path parent directory does not exist: {candidate.parent}",
+                )
+            return candidate
+        raise MapGISError(
+            "ERR_INVALID_ARGUMENT",
+            f"cannot allocate a unique default output name next to {in_path.name} after 100 attempts",
+            "Pass an explicit output_path instead.",
+        )
+
+    out_path = Path(str(raw_output))
+    if not out_path.parent.is_dir():
+        raise MapGISError(
+            "ERR_INVALID_ARGUMENT",
+            f"output_path parent directory does not exist: {out_path.parent}",
+        )
+    if _same_file(out_path, in_path):
+        if not overwrite:
+            raise MapGISError(
+                "ERR_INVALID_ARGUMENT",
+                "refusing to overwrite source layer in place; pass overwrite=True to backup and replace",
+                "Pass a distinct output_path to keep the source intact.",
+            )
+        return out_path
+    if out_path.exists() and not overwrite:
+        raise MapGISError(
+            "ERR_INVALID_ARGUMENT",
+            f"output_path already exists and overwrite=False: {out_path}",
+            "Pass overwrite=True to replace an existing output file.",
+        )
+    return out_path
+
+
 def _atomic_export_gdf(gdf: Any, output_path: Path, fmt: str) -> None:
     if fmt not in _EXPORT_DRIVERS:
         raise MapGISError("ERR_INVALID_ARGUMENT", f"Unsupported export format: {fmt}")
@@ -285,6 +355,89 @@ def _atomic_export_gdf(gdf: Any, output_path: Path, fmt: str) -> None:
         if tmp_file.exists():
             try:
                 tmp_file.unlink()
+            except OSError:
+                pass
+
+
+def _atomic_write_native(
+    gdf: Any,
+    output_path: Path,
+    *,
+    geometry_type: str | None = None,
+    require_features: bool = True,
+) -> dict[str, Any]:
+    """Atomically write a GeoDataFrame to a native MapGIS ``.wt``/``.wl``/``.wp``.
+
+    ``pymapgis.write`` cannot patch an existing file, so a full encode to a
+    hidden same-directory temporary file is validated (non-empty, 16-byte
+    native header, readable feature count) before ``os.replace`` publishes it.
+    """
+    output_path = Path(output_path)
+    suffix = output_path.suffix.lower()
+    if suffix not in _NATIVE_SUFFIXES:
+        raise MapGISError(
+            "ERR_INVALID_ARGUMENT",
+            f"Unsupported native MapGIS suffix: {suffix or '(none)'}",
+            "Use .wt (point), .wl (line), or .wp (region) for native output.",
+        )
+    if not output_path.parent.is_dir():
+        raise MapGISError(
+            "ERR_INVALID_ARGUMENT",
+            f"output_path parent directory does not exist: {output_path.parent}",
+        )
+
+    tmp_path = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp{output_path.suffix}"
+    try:
+        try:
+            pymapgis_write(
+                gdf,
+                tmp_path,
+                make_valid=True,
+                on_empty="error",
+                geometry_type=(geometry_type or _NATIVE_WRITE_TYPES[suffix]),
+                preserve_utm=True,
+            )
+        except MapGISError:
+            raise
+        except Exception as exc:
+            raise MapGISError("ERR_INTERNAL", f"Native {suffix} write failed: {exc}") from None
+
+        if not tmp_path.is_file() or tmp_path.stat().st_size == 0:
+            raise MapGISError("ERR_INTERNAL", f"Native writer produced an empty {suffix} output")
+        size = int(tmp_path.stat().st_size)
+
+        with tmp_path.open("rb") as stream:
+            header = stream.read(20)
+        header_ok = (
+            len(header) >= 20
+            and header[:4] == b"WMAP"
+            and header[4:8] == _NATIVE_HEADER_SIGNATURES[suffix]
+            and int.from_bytes(header[8:12], "little") == _NATIVE_HEADER_KIND_CODES[suffix]
+            and int.from_bytes(header[12:16], "little") == 657
+            and int.from_bytes(header[16:20], "little") == 16
+        )
+        if not header_ok:
+            raise MapGISError(
+                "ERR_INTERNAL",
+                f"Native writer produced an invalid {suffix} header: {header.hex()}",
+            )
+
+        with Reader(str(tmp_path)) as reader:
+            feature_count = len(reader.geodataframe)
+        if require_features and feature_count == 0:
+            raise MapGISError("ERR_INTERNAL", f"Native writer produced a {suffix} layer with zero features")
+
+        os.replace(tmp_path, output_path)
+        return {
+            "output_path": str(output_path),
+            "size": size,
+            "header_ok": True,
+            "feature_count": feature_count,
+        }
+    finally:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
             except OSError:
                 pass
 
@@ -435,9 +588,9 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
         }
 
     if method == "mapgis.export_standard":
-        _, _, _, gdf = _open_layer(str(params["input_path"]))
-        fmt = str(params["format"]).lower()
+        in_path = Path(str(params["input_path"]))
         out_path = Path(str(params["output_path"]))
+        _, _, _, gdf = _open_layer(str(in_path))
         scale_factor = params.get("scale_factor")
         if scale_factor is not None:
             sf = float(scale_factor)
@@ -451,6 +604,31 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
         wkid = params.get("wkid")
         if wkid is not None and gdf.crs is None:
             gdf = gdf.set_crs(epsg=int(wkid))
+
+        if out_path.suffix.lower() in _NATIVE_SUFFIXES:
+            from .analysis import export_native_layer
+            data = export_native_layer(gdf, out_path, input_path=in_path)
+            return {
+                "simulated": False,
+                "status": "succeeded",
+                "backend": "pymapgis_native",
+                "data": {
+                    "format": out_path.suffix.lower().lstrip("."),
+                    "output_path": data["output_path"],
+                    "feature_count": data["feature_count"],
+                    "header_ok": data["header_ok"],
+                    "size": data["size"],
+                    "converted_from": data["source_geometry_type"],
+                },
+            }
+
+        fmt = str(params.get("format") or _SUFFIX_TO_FORMAT.get(out_path.suffix.lower(), "")).lower()
+        if not fmt:
+            raise MapGISError(
+                "ERR_INVALID_ARGUMENT",
+                f"Unsupported export suffix: {out_path.suffix or '(none)'}",
+                "Use .gpkg, .geojson, .shp, .wt, .wl, or .wp for output_path.",
+            )
         _atomic_export_gdf(gdf, out_path, fmt)
         return {
             "simulated": False,
@@ -464,15 +642,23 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
         }
 
     if method == "mapgis.reproject_layer":
+        in_path = Path(str(params["input_path"]))
         out_path = Path(str(params["output_path"]))
         suffix = out_path.suffix.lower()
-        if suffix not in _SUFFIX_TO_FORMAT:
+        native_output = suffix in _NATIVE_SUFFIXES
+        if not native_output and suffix not in _SUFFIX_TO_FORMAT:
             raise MapGISError(
                 "ERR_INVALID_ARGUMENT",
-                "Local read-only backend cannot write native MapGIS formats (.wt/.wl/.wp); pending R2 write-path decision.",
-                "Use a .gpkg, .shp, or .geojson output_path, or wait for the R2/R3 32-bit write Worker.",
+                f"Unsupported reproject output suffix: {suffix or '(none)'}",
+                "Use .gpkg, .geojson, .shp, .wt, .wl, or .wp for output_path.",
             )
-        _, _, _, gdf = _open_layer(str(params["input_path"]))
+        if os.path.normcase(str(out_path.resolve())) == os.path.normcase(str(in_path.resolve())):
+            raise MapGISError(
+                "ERR_INVALID_ARGUMENT",
+                "output_path must differ from input_path",
+                "Choose a new output path so the source layer is preserved.",
+            )
+        _, _, _, gdf = _open_layer(str(in_path))
         before_bbox = _bounds_list(gdf)
         source_override = params.get("source_crs_override")
         if source_override is not None:
@@ -490,6 +676,26 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
         except Exception as exc:
             raise MapGISError("ERR_INVALID_ARGUMENT", f"Reprojection failed: {exc}") from None
         after_bbox = _bounds_list(reprojected)
+
+        if native_output:
+            from .analysis import export_native_layer
+            data = export_native_layer(reprojected, out_path, input_path=in_path)
+            return {
+                "simulated": False,
+                "status": "succeeded",
+                "backend": "pymapgis_native",
+                "data": {
+                    "before_bbox": before_bbox,
+                    "after_bbox": after_bbox,
+                    "control_points": [],
+                    "output_path": data["output_path"],
+                    "output_format": suffix.lstrip("."),
+                    "size": data["size"],
+                    "header_ok": data["header_ok"],
+                    "feature_count": data["feature_count"],
+                },
+            }
+
         _atomic_export_gdf(reprojected, out_path, _SUFFIX_TO_FORMAT[suffix])
         return {
             "simulated": False,
@@ -505,12 +711,17 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
 
     if method == "mapgis.update_attributes":
         in_path = Path(str(params["path"]))
-        out_path = Path(str(params.get("output_path") or in_path))
+        dry_run = bool(params.get("dry_run", True))
+        if dry_run:
+            # Validation only: no file is written, so no target path is needed.
+            out_path = Path(str(params.get("output_path") or in_path))
+        else:
+            out_path = _resolve_write_path(in_path, params, overwrite=bool(params.get("overwrite", False)))
         result_data = update_native_attributes(
             in_path,
             out_path,
             list(params.get("updates") or []),
-            dry_run=bool(params.get("dry_run", True)),
+            dry_run=dry_run,
         )
         return {
             "simulated": False,
@@ -521,7 +732,7 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
 
     if method == "mapgis.append_features":
         in_path = Path(str(params["path"]))
-        out_path = Path(str(params.get("output_path") or in_path))
+        out_path = _resolve_write_path(in_path, params, overwrite=bool(params.get("overwrite", False)))
         result_data = append_features(
             in_path,
             out_path,
@@ -537,7 +748,7 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
 
     if method == "mapgis.delete_features":
         in_path = Path(str(params["path"]))
-        out_path = Path(str(params.get("output_path") or in_path))
+        out_path = _resolve_write_path(in_path, params, overwrite=bool(params.get("overwrite", False)))
         result_data = delete_features(
             in_path,
             out_path,
@@ -550,6 +761,44 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
             "backend": "pymapgis_native",
             "data": result_data,
         }
+
+    if method == "mapgis.import_layer":
+        from .analysis import import_layer
+        data = import_layer(
+            params["input_path"],
+            params["output_path"],
+            overwrite=bool(params.get("overwrite", False)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis_native", "data": data}
+
+    if method == "mapgis.query_stats":
+        from .analysis import field_statistics
+        data = field_statistics(
+            params["input_path"],
+            fields=params.get("fields"),
+            where=params.get("where"),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
+
+    if method == "mapgis.clean_attributes":
+        from .analysis import clean_attributes
+        data = clean_attributes(
+            params["input_path"],
+            params["output_path"],
+            params.get("rules") or {},
+            overwrite=bool(params.get("overwrite", False)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
+
+    if method == "mapgis.update_geometry":
+        from .analysis import update_geometry
+        data = update_geometry(
+            params["input_path"],
+            params["output_path"],
+            params.get("updates") or [],
+            overwrite=bool(params.get("overwrite", False)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
 
     if method == "mapgis.topology_check":
         try:
@@ -569,8 +818,33 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
         }
 
     if method == "mapgis.topology_build_regions":
+        if not params.get("output_wp_path"):
+            try:
+                preview = build_regions_preview(str(params["input_wl_path"]), auto_clip=bool(params.get("auto_clip", True)), min_line_length=float(params.get("min_line_length", 0.0)))
+            except ValueError as exc:
+                raise MapGISError("ERR_INVALID_ARGUMENT", str(exc)) from exc
+            return {
+                "simulated": False,
+                "status": "succeeded",
+                "backend": "pymapgis",
+                "data": {
+                    "job_id": None,
+                    "status": "preview_only",
+                    "regions_created": preview.regions_created,
+                    "unclosed_residuals": [{"code": e.code, "ent_ids": e.ent_ids, "coordinate": e.coordinate} for e in preview.unclosed_residuals],
+                    "output_wp_path": None,
+                },
+            }
         try:
-            preview = build_regions_preview(str(params["input_wl_path"]), auto_clip=bool(params.get("auto_clip", True)), min_line_length=float(params.get("min_line_length", 0.0)))
+            result = build_regions(
+                str(params["input_wl_path"]),
+                str(params["output_wp_path"]),
+                tolerance=float(params.get("tolerance", 1e-6)),
+                auto_clip=bool(params.get("auto_clip", True)),
+                min_line_length=float(params.get("min_line_length", 0.0)),
+                attr_fields=params.get("attr_fields"),
+                overwrite=bool(params.get("overwrite", False)),
+            )
         except ValueError as exc:
             raise MapGISError("ERR_INVALID_ARGUMENT", str(exc)) from exc
         return {
@@ -579,12 +853,80 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
             "backend": "pymapgis",
             "data": {
                 "job_id": None,
-                "status": "preview_only",
-                "regions_created": preview.regions_created,
-                "unclosed_residuals": [{"code": e.code, "ent_ids": e.ent_ids, "coordinate": e.coordinate} for e in preview.unclosed_residuals],
-                "output_wp_path": None,
+                "status": result["status"],
+                "regions_created": result["region_count"],
+                "unclosed_residuals": result["unclosed_residuals"],
+                "output_wp_path": result["output_wp_path"],
+                "output_size": result["output_size"],
+                "header_ok": result["header_ok"],
+                "attr_attached": result["attr_attached"],
+                "reason": result["reason"],
             },
         }
+
+    if method == "mapgis.buffer":
+        from .analysis import buffer_layer
+        data = buffer_layer(
+            params["input_path"],
+            params["output_path"],
+            params["distance"],
+            cap_style=str(params.get("cap_style", "round")),
+            join_style=str(params.get("join_style", "round")),
+            resolution=int(params.get("resolution", 16)),
+            dissolve=bool(params.get("dissolve", False)),
+            target_crs_params=params.get("target_crs_params"),
+            overwrite=bool(params.get("overwrite", False)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
+
+    if method == "mapgis.overlay":
+        from .analysis import overlay_layers
+        data = overlay_layers(
+            params["input_path_a"],
+            params["input_path_b"],
+            params["output_path"],
+            str(params["operation"]),
+            target_crs_params=params.get("target_crs_params"),
+            overwrite=bool(params.get("overwrite", False)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
+
+    if method == "mapgis.clip":
+        from .analysis import clip_layer
+        data = clip_layer(
+            params["target_path"],
+            params["clip_path"],
+            params["output_path"],
+            target_crs_params=params.get("target_crs_params"),
+            overwrite=bool(params.get("overwrite", False)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
+
+    if method == "mapgis.stats":
+        from .analysis import layer_statistics
+        data = layer_statistics(
+            params["input_path"],
+            fields=params.get("fields"),
+            area=bool(params.get("area", True)),
+            length=bool(params.get("length", True)),
+            centroid=bool(params.get("centroid", True)),
+            tolerance=params.get("tolerance"),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
+
+    if method == "mapgis.spatial_join":
+        from .analysis import spatial_join
+        data = spatial_join(
+            params["points_path"],
+            params["polygons_path"],
+            params["output_path"],
+            predicate=str(params.get("predicate", "within")),
+            how=str(params.get("how", "inner")),
+            fields=params.get("fields"),
+            target_crs_params=params.get("target_crs_params"),
+            overwrite=bool(params.get("overwrite", False)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
 
     raise MapGISError("ERR_INVALID_ARGUMENT", f"Unknown method '{method}'")
 

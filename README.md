@@ -1,48 +1,168 @@
 # MapGIS 6.7 MCP
 
-纯 Python 的 MapGIS MCP 服务，提供本地数据诊断、查询、标准格式导出及 `.wt/.wl/.wp` 编辑与拓扑能力。
+MapGIS 6.7 的 MCP（Model Context Protocol）服务。以 **纯 Python 引擎** 实现 GIS 能力，32 位 MapGIS 6.7 原生内核**只承担读回校验**，不作为生产路径。
 
-## 环境要求
+这意味着：绝大多数操作不需要安装 MapGIS、不需要加密狗、不需要 32 位 Python；只有「用原生内核验证产物是否被 MapGIS 认可」这一个环节需要真机环境。
 
-- Python `>= 3.11`
-- 纯 Python 零原生依赖：无需安装 MapGIS 6.7、加密狗、32 位 Python 或 C++ 编译工具。
+---
 
-## MCP 工具
+## 快速开始
 
-当前支持 **11/12** 项工具：
-
-- **诊断与只读查询**：`mapgis_diagnose`、`mapgis_inspect_layer`、`mapgis_query_features`（`where` / `bbox` 过滤与分页）、`mapgis_get_crs`。
-- **导出与重投影**：`mapgis_export_standard`（`.gpkg` / `.geojson` / `.shp` 原子写入）、`mapgis_reproject_layer`（输出到标准格式）。
-- **原生 `.wt` / `.wl` / `.wp` 读写**：`mapgis_update_attributes`（中文字段与 GB18030 定长校验，支持 `dry_run`、另存或原地原子更新）；`mapgis_append_features`（点/线/区追加与新建）；`mapgis_delete_features`（`compact=True` 压缩删除，`compact=False` 软删除）。
-- **空间拓扑**：`mapgis_topology_check` 只读检查 `dangles`、`self_intersections`、`micro_short_lines`、`overlapping_arcs`；`mapgis_topology_build_regions` 当前只提供只读预览，返回 `status="preview_only"`，统计成区数与未闭合残线，尚未落盘 `.wp`。
-
-### 尚未支持
-
-`mapgis_get_job_status`：本地纯 Python 后端暂不支持异步作业轮询，调用返回 `ERR_INVALID_ARGUMENT`。
-
-## 安装与启动
+### 安装
 
 ```bash
-python -m pip install -e ".[test]"
+pip install -e .
+```
+
+要求 Python `>= 3.11`。
+
+### 启动
+
+```bash
+python -m mapgis_mcp.server --transport stdio
+```
+
+也可以用安装后生成的可执行入口：
+
+```bash
 mapgis-mcp --transport stdio
 ```
 
-可通过 `MAPGIS_MCP_WORKSPACES` 配置可访问工作区，例如 Windows 路径 `D:\\GIS\\mapgis67\\sample`。MCP 客户端 stdio 配置示例：
+### MCP 客户端配置
+
+在 MCP 客户端的配置文件中加入（路径按实际安装位置调整）：
 
 ```json
 {
   "mcpServers": {
     "mapgis67": {
-      "command": "mapgis-mcp",
-      "args": ["--transport", "stdio"],
-      "env": {"MAPGIS_MCP_WORKSPACES": "D:\\GIS\\mapgis67\\sample"}
+      "command": "python",
+      "args": ["-m", "mapgis_mcp.server", "--transport", "stdio"],
+      "cwd": "D:\\AI Playground\\mapgis67-mcp"
     }
   }
 }
 ```
 
-## 运行测试
+Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户端解析到系统 Python。
+
+---
+
+## 工具清单（17 个）
+
+| 工具名 | 作用 | 读/写 |
+|---|---|---|
+| `mapgis_diagnose` | 诊断 MCP 到后端链路、Worker、授权、加密狗、会话与暂存区状态 | 只读 |
+| `mapgis_inspect_layer` | 检查 MapGIS 矢量图层，返回类型、要素数、字段、外包络与 CRS 摘要 | 只读 |
+| `mapgis_query_features` | 按 `where` 表达式或 `bbox` 查询要素，支持分页 | 只读 |
+| `mapgis_get_crs` | 读取图层的原生坐标系参数与 EPSG 提示 | 只读 |
+| `mapgis_update_attributes` | 按稳定实体 ID 更新属性。`dry_run` 默认为真；可写出到独立文件 | 写 |
+| `mapgis_append_features` | 追加点/线/区要素到图层，可写出到独立文件 | 写 |
+| `mapgis_delete_features` | 按实体 ID 软删除要素，可选压缩图层 | 写 |
+| `mapgis_reproject_layer` | 重投影到新图层输出 | 写（新文件） |
+| `mapgis_topology_check` | 检查指定拓扑规则；大作业可能返回 `job_id` 供轮询 | 只读 |
+| `mapgis_topology_build_regions` | 由线图层造区并写出新的 `.wp` | 写（新文件） |
+| `mapgis_get_job_status` | 轮询异步作业的状态、进度、耗时与输出路径 | 只读 |
+| `mapgis_export_standard` | 导出为 GeoPackage / Shapefile / GeoJSON | 写（新文件） |
+| `mapgis_buffer` | 按距离生成缓冲面并另存新的 `.wp`；负距离对线/面无效 | 写（新文件） |
+| `mapgis_overlay` | 对两个面图层执行叠加分析（交/并/差）并另存新的 `.wp` | 写（新文件） |
+| `mapgis_clip` | 用裁剪面裁剪目标面图层并另存新的 `.wp` | 写（新文件） |
+| `mapgis_stats` | 只读统计要素的面积、长度、质心及指定属性，不写入文件 | 只读 |
+| `mapgis_spatial_join` | 按空间关系将面属性连接到点并另存新的 `.wt` | 写（新文件） |
+
+「写（新文件）」表示默认另存新文件，不覆盖原图；显式原地写需要显式授权并自动生成 `.bak` 备份（当前仅部分工具在 MCP 层暴露该能力，见下方「已知限制」）。
+
+---
+
+## 能力边界
+
+### 已支持
+
+- **造区**：`.wl` 线图层 → `.wp` 区文件（纯 Python `shapely.polygonize` 实现，落盘为真实 `.wp`）
+- **缓冲区**：点/线/面按距离生成缓冲面
+- **叠加分析**：交（intersection）/ 并（union）/ 差（difference）
+- **空间裁剪**：用裁剪面几何本身裁剪目标图层
+- **统计量**：面积 / 长度 / 质心
+- **点落面属性挂接**：按空间关系把面属性连到点
+- **属性批量处理**：条件筛选、批量改字段、空值/异常值清洗与汇统，GB18030 定长字段安全
+- **重投影**：基于 `pyproj`（经 `geopandas.to_crs`）的坐标系变换
+- **格式互转**：`.wt` / `.wl` / `.wp` ↔ GeoJSON / GeoPackage / Shapefile 双向互转
+- **矢量增删改**：追加、修改、删除要素，默认另存或备份
+
+### 不支持
+
+- **原生拓扑造区**：`C60_WorkArea` + `Topo60` 的裸内存调用路线走不通（6 组参数组合全部失败：线工作区三组堆损坏 `0xC0000374`，区工作区三组载入超时）。完整止损记录见 [`docs/v2-p1-capi-postmortem.md`](docs/v2-p1-capi-postmortem.md)。造区能力**改由纯 Python 实现提供**。
+- **桌面 GUI 操控**：v1.0 不做窗口自动化，留待 v2.0。
+
+### 已知限制
+
+1. **`pymapgis` 读取器只按 GBK 解码**：生僻字如 `𠮷`（U+20BB7）写入时字节正确（GB18030 四字节），但读回为空串。这是读取器缺陷，不是写入问题。常规中英文字段读写正常。
+2. **MCP 层参数暴露不全**：
+   - `mapgis_update_attributes`、`mapgis_append_features` 有 `output_path` 但**没有 `overwrite`**
+   - `mapgis_delete_features` **既没有 `output_path` 也没有 `overwrite`**
+
+   实际影响：**默认另存机制仍然生效**（不给输出路径时自动生成新文件名），不会破坏原图。但「显式原地写 + 自动备份」这个能力在 MCP 层暂时调不到，需要直接调用 `local_backend`。
+3. **属性写入的定长约束**：超长值会抛 `ERR_INVALID_ARGUMENT` 而不是截断。例如 200 个「中」写入 80 字节定长字段会报 `exceeds fixed byte length 80 (got 400 bytes in GB18030)`。这是刻意的安全设计。
+
+---
+
+## 依赖与环境
+
+### Python 依赖
+
+| 包 | 用途 |
+|---|---|
+| `mcp>=2.3,<3` | MCP 协议实现 |
+| `pydantic>=2,<3` | 参数与返回值校验 |
+| `mapgis2shp>=2.7.3,<3` | 提供 `pymapgis`，负责 `.wt`/`.wl`/`.wp` 原生格式读写 |
+| `geopandas>=1.0` | 图层数据框与格式转换 |
+| `shapely>=2.0` | 几何运算（缓冲、叠加、裁剪、造区） |
+| `pandas>=2.0` | 属性表处理 |
+
+`pyproj` 由 `geopandas` 传递依赖引入，代码中通过 `GeoDataFrame.to_crs()` 间接使用，未直接 `import pyproj`。
+
+测试额外依赖：`pytest>=8,<9`、`pytest-asyncio>=0.24,<2`。
+
+### MapGIS 6.7 环境（仅原生校验需要）
+
+- 安装路径：`D:\GIS\mapgis67`（程序目录 `D:\GIS\mapgis67\Program`）
+- 系统库目录：`D:\GIS\mapgis67\Slib`
+- **授权**：需 `DogServer67.exe` 处于运行状态。启动由使用方在外部完成，服务不会自行拉起授权进程。
+- 原生校验使用 32 位 Python 子进程，须先经 `prepare_nonx_x86_python` 生成非 NX 副本。
+- 若 DogServer 已在外部运行、但进程探测受沙箱限制，可设 `MAPGIS_DOGSERVER_EXTERNAL=1` 跳过探测、直接使用已运行实例。
+
+不做原生校验时，上述环境全部不需要。
+
+---
+
+## 测试
 
 ```bash
-python -m pytest -q -p no:cacheprovider
+python -X utf8 -m pytest -q -p no:cacheprovider
 ```
+
+`tests/conftest.py` 会为每次运行自动生成唯一的 basetemp 目录，无需手工传 `--basetemp`。
+
+所有读写测试只操作 `tmp_path` 副本，原始样本（`sdk/samples/`、`temp/p1_fixtures/`）保持只读。
+
+---
+
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| [`docs/environment.md`](docs/environment.md) | 本机环境事实（唯一权威来源） |
+| [`docs/v2-analysis-contract.md`](docs/v2-analysis-contract.md) | 空间分析与几何运算契约 |
+| [`docs/v2-p1-python-region-contract.md`](docs/v2-p1-python-region-contract.md) | 纯 Python 造区契约 |
+| [`docs/v2-p1-capi-postmortem.md`](docs/v2-p1-capi-postmortem.md) | C API 裸内存造区的止损记录 |
+| [`docs/v2-p1-topo-abi-archive.md`](docs/v2-p1-topo-abi-archive.md) | 拓扑 ABI 归档 |
+| [`docs/v2-dual-engine-routing.md`](docs/v2-dual-engine-routing.md) | 双引擎路由契约 |
+| [`docs/v2-native-interface-contract.md`](docs/v2-native-interface-contract.md) | 原生接口契约（证据账本） |
+| [`docs/v2-test-runbook.md`](docs/v2-test-runbook.md) | 测试跑法 |
+| [`HANDOFF.md`](HANDOFF.md) | 交接说明（架构、决策、踩坑） |
+
+---
+
+## 许可证
+
+MIT

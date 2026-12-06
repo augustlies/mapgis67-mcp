@@ -8,3 +8,4 @@ venv32/
 *.log
 *.egg-info/
 temp/
+_temp_basetemp_*/

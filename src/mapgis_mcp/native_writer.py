@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import os
+import shutil
 import struct
 import uuid
 from pathlib import Path
@@ -22,6 +23,30 @@ from pymapgis.reader import (
 )
 
 from .errors import MapGISError
+
+
+def backup_before_replace(path: Path) -> Path:
+    """Copy *path* to a sibling ``<name>.bak`` before it is replaced in place.
+
+    An existing ``.bak`` is overwritten so the backup always reflects the last
+    pre-write contents.  Raises ``OSError`` when the copy cannot be made.
+    """
+    path = Path(path)
+    backup_path = path.with_name(path.name + ".bak")
+    shutil.copy2(path, backup_path)
+    return backup_path
+
+
+def _same_file(left: Path, right: Path) -> bool:
+    return os.path.normcase(str(Path(left).resolve())) == os.path.normcase(str(Path(right).resolve()))
+
+
+def _backup_if_replacing(input_path: Path, output_path: Path) -> Path | None:
+    """Back up ``output_path`` when the publish target is the source file."""
+    output_path = Path(output_path)
+    if not output_path.exists() or not _same_file(input_path, output_path):
+        return None
+    return backup_before_replace(output_path)
 
 
 def _encode_field_value(value: Any, field_meta: dict[str, Any]) -> bytes:
@@ -195,6 +220,7 @@ def append_features(
             if column != gdf.geometry.name:
                 combined[column] = combined[column].astype(object)
         combined.attrs["mapgis_field_meta"] = field_meta
+        _backup_if_replacing(input_path, output_path)
         tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp.wp"
         try:
             write(combined, tmp_file, preserve_utm=True)
@@ -330,6 +356,7 @@ def append_features(
             sections[index] = extra
         else:
             sections[index] = sections.get(index, b"") + extra
+    _backup_if_replacing(input_path, output_path)
     _rebuild_and_publish(raw, output_path, data_start, entries, sections)
     return {"appended": len(features), "ent_ids": list(range(count + 1, count + len(features) + 1)), "created": False}
 
@@ -393,6 +420,7 @@ def delete_features(
                 left, right = struct.unpack_from("<2i", changed, pos)
                 struct.pack_into("<i", changed, pos, 0 if left in target_pids else left)
                 struct.pack_into("<i", changed, pos + 4, 0 if right in target_pids else right)
+            _backup_if_replacing(input_path, output_path)
             tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp"
             try:
                 tmp_file.write_bytes(changed)
@@ -410,6 +438,7 @@ def delete_features(
             field_meta = reader._field_meta
         kept_gdf = gpd.GeoDataFrame(source.drop(index=sorted(rows)).reset_index(drop=True), geometry="geometry", crs=source.crs)
         kept_gdf.attrs["mapgis_field_meta"] = field_meta
+        _backup_if_replacing(input_path, output_path)
         tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp.wp"
         try:
             write(kept_gdf, tmp_file, preserve_utm=True)
@@ -457,6 +486,7 @@ def delete_features(
             if pos >= entries[0][0] + entries[0][1]:
                 raise MapGISError("ERR_INVALID_ARGUMENT", "Malformed geometry record section")
             changed[pos] = 0
+        _backup_if_replacing(input_path, output_path)
         tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp"
         try:
             tmp_file.write_bytes(changed)
@@ -516,6 +546,7 @@ def delete_features(
             lines.extend(rec)
         sections[0], sections[1] = bytes(lines), bytes(new_coords)
     sections[attr_index] = bytes(attr[:records_base + record_length]) + b"".join(kept_attr) + bytes(attr[expected_end:])
+    _backup_if_replacing(input_path, output_path)
     _rebuild_and_publish(raw, output_path, data_start, entries, sections)
     return {"deleted": deleted, "skipped": skipped, "compacted": True}
 
@@ -599,6 +630,7 @@ def update_native_attributes(
                 raise MapGISError("ERR_INTERNAL", f"Attribute write out of bounds at offset {pos}")
             raw[pos : pos + len(encoded)] = encoded
 
+    _backup_if_replacing(input_path, output_path)
     tmp_file = output_path.parent / f".{output_path.name}.{uuid.uuid4().hex}.tmp"
     try:
         tmp_file.write_bytes(raw)

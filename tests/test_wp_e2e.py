@@ -92,21 +92,42 @@ async def test_wp_stdio_append_invalid_rejected_source_unchanged(tmp_path: Path)
 
 
 @pytest.mark.asyncio
-async def test_wp_stdio_delete_inplace_and_readback(tmp_path: Path) -> None:
+async def test_wp_stdio_delete_default_saves_as_and_preserves_source(tmp_path: Path) -> None:
     src = _copy_wp(tmp_path)
     src_hash = _sha256(src)
+    out = src.with_name(src.stem + "_out" + src.suffix)
     async with _session(tmp_path) as session:
         before = (await session.call_tool("mapgis_inspect_layer", {"path": str(src)})).structured_content["data"]["logical_feature_count"]
         rows = (await session.call_tool("mapgis_query_features", {"path": str(src), "limit": 2})).structured_content["data"]["features"]
         target_id = rows[1]["attributes"]["ID"]
         result = await session.call_tool("mapgis_delete_features", {"path": str(src), "ent_ids": [target_id], "compact": True})
-        info = await session.call_tool("mapgis_inspect_layer", {"path": str(src)})
-        query = await session.call_tool("mapgis_query_features", {"path": str(src), "where": f"ID == {target_id}"})
+        info = await session.call_tool("mapgis_inspect_layer", {"path": str(out)})
+        query = await session.call_tool("mapgis_query_features", {"path": str(out), "where": f"ID == {target_id}"})
     data = result.structured_content
     assert data["simulated"] is False and data["status"] == "succeeded" and data["data"]["deleted"] == 1 and data["data"]["compacted"] is True
-    assert _sha256(src) != src_hash
+    assert _sha256(src) == src_hash and out.is_file()
     assert info.structured_content["data"]["logical_feature_count"] == before - 1
     assert query.structured_content["data"]["total_matched"] == 0
+    _assert_no_temps(tmp_path)
+
+
+@pytest.mark.asyncio
+async def test_wp_local_backend_delete_inplace_with_overwrite_creates_backup(tmp_path: Path) -> None:
+    from mapgis_mcp.local_backend import call_local
+    from mapgis_mcp.errors import MapGISError
+
+    src = _copy_wp(tmp_path)
+    src_hash = _sha256(src)
+    backup = src.with_name(src.name + ".bak")
+    rows = await call_local("mapgis.query_features", {"path": str(src), "limit": 2})
+    target_id = rows["data"]["features"][1]["attributes"]["ID"]
+    with pytest.raises(MapGISError) as refused:
+        await call_local("mapgis.delete_features", {"path": str(src), "output_path": str(src), "ent_ids": [target_id], "compact": True})
+    assert refused.value.code == "ERR_INVALID_ARGUMENT"
+    assert _sha256(src) == src_hash and not backup.exists()
+    result = await call_local("mapgis.delete_features", {"path": str(src), "output_path": str(src), "overwrite": True, "ent_ids": [target_id], "compact": True})
+    assert result["status"] == "succeeded" and result["data"]["deleted"] == 1
+    assert backup.is_file() and _sha256(backup) == src_hash and _sha256(src) != src_hash
     _assert_no_temps(tmp_path)
 
 

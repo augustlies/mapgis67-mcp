@@ -20,6 +20,7 @@ TOOL_NAMES = {
     "mapgis_update_attributes", "mapgis_append_features", "mapgis_delete_features",
     "mapgis_reproject_layer", "mapgis_topology_check", "mapgis_topology_build_regions",
     "mapgis_get_job_status", "mapgis_export_standard",
+    "mapgis_buffer", "mapgis_overlay", "mapgis_clip", "mapgis_stats", "mapgis_spatial_join",
 }
 
 

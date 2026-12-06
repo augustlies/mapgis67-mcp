@@ -163,3 +163,70 @@ class ToolResult(BaseModel, Generic[T]):
 Backend = Literal["auto", "sdk", "python"]
 TopologyRule = Literal["dangles", "self_intersections", "micro_short_lines", "overlapping_arcs"]
 ExportFormat = Literal["gpkg", "shp", "geojson"]
+
+
+class BufferData(BaseModel):
+    output_path: str = ""
+    input_feature_count: int = 0
+    output_feature_count: int = 0
+    distance: float = 0.0
+    cap_style: str = "round"
+    join_style: str = "round"
+    resolution: int = 16
+    dissolve: bool = False
+    output_geometry_type: str = "polygon"
+    crs: dict[str, Any] | None = None
+    crs_warning: str | None = None
+    header_ok: bool = False
+
+
+class OverlayData(BaseModel):
+    output_path: str = ""
+    overlay_operation: str = ""
+    input_feature_count_a: int = 0
+    input_feature_count_b: int = 0
+    output_feature_count: int = 0
+    output_geometry_type: str = "polygon"
+    crs: dict[str, Any] | None = None
+    crs_warning: str | None = None
+    header_ok: bool = False
+
+
+class ClipData(BaseModel):
+    output_path: str = ""
+    input_feature_count: int = 0
+    clipped_feature_count: int = 0
+    removed_feature_count: int = 0
+    output_geometry_type: str = "polygon"
+    crs: dict[str, Any] | None = None
+    crs_warning: str | None = None
+    header_ok: bool = False
+
+
+class StatsData(BaseModel):
+    feature_count: int = 0
+    geometry_type: str = ""
+    total_area: float | None = None
+    total_length: float | None = None
+    per_feature: list[dict[str, Any]] = Field(default_factory=list)
+    fields: list[str] = Field(default_factory=list)
+    field_definitions: list[FieldDefinition] = Field(default_factory=list)
+    tolerance: float | None = None
+    crs: dict[str, Any] | None = None
+    crs_warning: str | None = None
+
+
+class SpatialJoinData(BaseModel):
+    output_path: str = ""
+    predicate: str = "within"
+    how: str = "inner"
+    input_point_count: int = 0
+    input_polygon_count: int = 0
+    matched_count: int = 0
+    unmatched_count: int = 0
+    output_feature_count: int = 0
+    attached_fields: dict[str, str] = Field(default_factory=dict)
+    output_geometry_type: str = "point"
+    crs: dict[str, Any] | None = None
+    crs_warning: str | None = None
+    header_ok: bool = False
