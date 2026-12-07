@@ -48,7 +48,7 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 
 ---
 
-## 工具清单（18 个）
+## 工具清单（22 个）
 
 | 工具名 | 作用 | 读/写 |
 |---|---|---|
@@ -70,8 +70,91 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 | `mapgis_clip` | 用裁剪面裁剪目标面图层并另存新的 `.wp` | 写（新文件） |
 | `mapgis_stats` | 只读统计要素的面积、长度、质心及指定属性，不写入文件 | 只读 |
 | `mapgis_spatial_join` | 按空间关系将面属性连接到点并另存新的 `.wt` | 写（新文件） |
+| `mapgis_parse_mpj` | 只读解析 `.MPJ` 工程信息与图层清单，并按三级路径回退定位图层 | 只读 |
+| `mapgis_contour_assign_elevation` | 按参考线法向求交排序批量重赋等高线属性高程，输出新的 `.wl` 副本 | 写（新文件） |
+| `mapgis_sample_profile` | 用剖面线与等高线交点的属性高程插值，输出距离严格递增的 JSON/CSV 序列 | 写（新文件） |
+| `mapgis_generate_layer_chart` | 按外部地层厚度表生成等比或压缩厚度映射的综合地层柱状图 PNG | 写（新文件） |
 
 「写（新文件）」表示默认另存新文件，不覆盖原图。三个写工具 `mapgis_update_attributes`、`mapgis_append_features`、`mapgis_delete_features` 均支持 `output_path` 与 `overwrite`；显式原地写（`overwrite=True`）会自动生成 `.bak` 备份。`mapgis_build_regions` 另有 `must_differ` 保护，输入输出路径不得相同。
+
+### v1.3 新工具（4 个）
+
+以下 JSON 为工具调用参数；输入文件需存在，输出目录需已创建。坐标示例应替换为输入图层坐标系中的参考线或剖面线。
+
+#### `mapgis_parse_mpj`
+
+**用途**：只读解析 MapGIS 6.7 `.MPJ`，返回工程信息与图层清单（含 `type`、`status`、`description`、`resolved_path`），不修改原文件。实测魔数为 ``WMAP`D2:``，兼容 `GDMP'D29`；图层数为 `u16@12`，图形范围为 `4×f64@14`，标题位于 686–745，工作区记录从 1113 起、每条 400 字节。定位依次尝试原始路径、`.MPJ` 同目录、文件名大小写不敏感重定位。
+
+**关键参数**：`mpj_path: str` 必填；`resolve_relative: bool = True`；`fallback_to_filename: bool = True`。
+
+```json
+{
+  "mpj_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\example.MPJ",
+  "resolve_relative": true,
+  "fallback_to_filename": true
+}
+```
+
+#### `mapgis_contour_assign_elevation`
+
+**用途**：按参考线法向求交排序，以 `elevation[i] = start_elevation + i*interval` 重新写入高程属性并校验覆盖率，输出新的 `.wl` 副本，原图不改；覆盖已有输出由 `overwrite` 控制并生成 `.bak`。自动探测 `高程/ELEV/ELEVATION/H/Z/BSGC/gc`（大小写不敏感）：存在且非空率 ≥50% 判定命中，存在但全空的候选字段可作为填充目标。
+
+**关键参数**：`input_path: str`、`output_path: str` 必填；`elevation_field: str = "auto"`；`start_elevation: float | None = None`；`interval: float | None = None`；`reference_line: list[list[float]] | None = None`；`overwrite: bool = False`；`dry_run: bool = False`。
+
+```json
+{
+  "input_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\等高线40M.WL",
+  "output_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\等高线_重赋.wl",
+  "elevation_field": "auto",
+  "start_elevation": 40.0,
+  "interval": 40.0,
+  "reference_line": [[0.0, 0.0], [1000.0, 0.0]],
+  "overwrite": false,
+  "dry_run": false
+}
+```
+
+#### `mapgis_sample_profile`
+
+**用途**：剖面线与等高线求交，从线属性读取高程，沿累计里程插值，将距离严格递增的 `(distance, elevation)` 序列输出到 `.json` 或 `.csv`。支持默认 `pchip`、`linear`、`cubic`；端点无交点时用最近等高线补全，避免外推 NaN，不修改原图层。
+
+**关键参数**：`contour_path: str`、`output_path: str`、`profile_line: list[list[float]]` 必填；`elevation_field: str = "auto"`；`method: str = "pchip"`；`sample_count: int | None = None`；`overwrite: bool = False`。
+
+```json
+{
+  "contour_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\等高线40M.WL",
+  "output_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\profile.json",
+  "profile_line": [[0.0, 0.0], [1000.0, 0.0]],
+  "elevation_field": "auto",
+  "method": "pchip",
+  "sample_count": 100,
+  "overwrite": false
+}
+```
+
+#### `mapgis_generate_layer_chart`
+
+**用途**：按外部地层厚度表生成综合地层柱状图 PNG，不读取原始地质图层。`scale` 支持 `proportional` 等比与 `compressed` 压缩映射，支持接触关系线型（整合、假整合/平行不整合、角度不整合）及双波浪断口；采用代号→色标、岩性→花纹双层映射，图例优先 `.cln`，缺失时降级为内置色标。覆盖已有输出由 `overwrite` 控制并生成 `.bak`；依赖已声明的 `matplotlib` 与 `Pillow`。
+
+**关键参数**：`layers: list[dict]`、`output_path: str` 必填；`title: str = ""`；`scale: str = "proportional"`；`total_height_cm: float = 20.0`；`min_visible_mm: float = 0.8`；`columns: list[str] | None = None`；`legend_source: str | None = None`；`overwrite: bool = False`；`dpi: int = 150`。每层必填 `code`、`name`、`lithology` 与正数 `thickness`（米）；`contact` 可取 `conformable`、`disconformable`、`unconformable`，默认 `conformable`。`columns` 可选 `era`、`contact`、`remark`。
+
+```json
+{
+  "layers": [
+    {"code": "Qhl", "name": "第四系联圩组", "lithology": "灰褐色亚砂土", "thickness": 3.5, "contact": "conformable"},
+    {"code": "K2l1", "name": "上白垩统", "lithology": "砂岩", "thickness": 120.0, "contact": "unconformable"}
+  ],
+  "output_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\layer_chart.png",
+  "title": "综合地层柱状图",
+  "scale": "proportional",
+  "total_height_cm": 20.0,
+  "min_visible_mm": 0.8,
+  "columns": ["contact"],
+  "legend_source": null,
+  "overwrite": false,
+  "dpi": 150
+}
+```
 
 ---
 
@@ -89,6 +172,10 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 - **重投影**：基于 `pyproj`（经 `geopandas.to_crs`）的坐标系变换
 - **格式互转**：`.wt` / `.wl` / `.wp` ↔ GeoJSON / GeoPackage / Shapefile 双向互转
 - **矢量增删改**：追加、修改、删除要素，默认另存或备份
+- **MPJ 解析**：只读工程信息、图层清单与路径回退定位
+- **等高线批量赋高程**：按参考线/顺序重赋属性高程并输出新 `.wl`
+- **剖面采样**：沿剖面线插值属性高程并输出 JSON/CSV
+- **地层柱状图**：按外部厚度表生成综合地层柱状图 PNG
 
 ### 原生拓扑造区（双工作区方案，`tol>=0.2` 可用）
 

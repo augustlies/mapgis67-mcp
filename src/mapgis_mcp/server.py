@@ -19,6 +19,7 @@ from .models import (
     BufferData, OverlayData, ClipData, StatsData, SpatialJoinData,
     ExportFormat, Feature, JobStatusData, LayerInfoData, QueryData, RegionBuildData,
     ReprojectData, ToolResult, TopologyCheckData, TopologyRule, UpdateData, EngineRegionBuildData,
+    ParseMpjData, ContourAssignData, SampleProfileData, ChartData,
 )
 from .path_policy import validate_workspace_path
 
@@ -332,6 +333,76 @@ async def mapgis_spatial_join(
     overwrite: bool = False,
 ) -> ToolResult[SpatialJoinData]:
     return await execute("mapgis.spatial_join", {"points_path": points_path, "polygons_path": polygons_path, "output_path": output_path, "predicate": predicate, "how": how, "fields": fields, "target_crs_params": target_crs_params, "overwrite": overwrite}, SpatialJoinData, inputs=("points_path", "polygons_path"), outputs=("output_path",))
+
+
+@server.tool(annotations=READ_ONLY, description="只读解析 MapGIS 6.7 工程文件（.MPJ），返回工程标题、图形范围与图层清单；三级路径回退定位，不修改原文件。")
+async def mapgis_parse_mpj(
+    mpj_path: str,
+    resolve_relative: bool = True,
+    fallback_to_filename: bool = True,
+) -> ToolResult[ParseMpjData]:
+    return await execute("mapgis.parse_mpj",
+                         {"mpj_path": mpj_path, "resolve_relative": resolve_relative,
+                          "fallback_to_filename": fallback_to_filename},
+                         ParseMpjData, inputs=("mpj_path",))
+
+
+@server.tool(annotations=OUTPUT, description="按参考线法向求交排序给等高线批量赋高程（start_elevation + i*interval），结果写入新的 .wl 副本，不修改原图。")
+async def mapgis_contour_assign_elevation(
+    input_path: str,
+    output_path: str,
+    elevation_field: str = "auto",
+    start_elevation: float | None = None,
+    interval: float | None = None,
+    reference_line: list[list[float]] | None = None,
+    overwrite: bool = False,
+    dry_run: bool = False,
+) -> ToolResult[ContourAssignData]:
+    return await execute("mapgis.contour_assign_elevation",
+                         {"input_path": input_path, "output_path": output_path,
+                          "elevation_field": elevation_field, "start_elevation": start_elevation,
+                          "interval": interval, "reference_line": reference_line,
+                          "overwrite": overwrite, "dry_run": dry_run},
+                         ContourAssignData, inputs=("input_path",), outputs=("output_path",))
+
+
+@server.tool(annotations=OUTPUT, description="沿剖面线采样等高线高程，输出严格递增的 (距离, 高程) 序列到 JSON/CSV，不修改原图层。")
+async def mapgis_sample_profile(
+    contour_path: str,
+    output_path: str,
+    profile_line: list[list[float]],
+    elevation_field: str = "auto",
+    method: str = "pchip",
+    sample_count: int | None = None,
+    overwrite: bool = False,
+) -> ToolResult[SampleProfileData]:
+    return await execute("mapgis.sample_profile",
+                         {"contour_path": contour_path, "output_path": output_path,
+                          "profile_line": profile_line, "elevation_field": elevation_field,
+                          "method": method, "sample_count": sample_count,
+                          "overwrite": overwrite},
+                         SampleProfileData, inputs=("contour_path",), outputs=("output_path",))
+
+
+@server.tool(annotations=OUTPUT, description="从外部厚度表生成综合地层柱状图 PNG，支持等比与压缩模式，不读取原始地质图层。")
+async def mapgis_generate_layer_chart(
+    layers: list[dict],
+    output_path: str,
+    title: str = "",
+    scale: str = "proportional",
+    total_height_cm: float = 20.0,
+    min_visible_mm: float = 0.8,
+    columns: list[str] | None = None,
+    legend_source: str | None = None,
+    overwrite: bool = False,
+    dpi: int = 150,
+) -> ToolResult[ChartData]:
+    params: dict[str, Any] = {
+        "layers": layers, "output_path": output_path, "title": title, "scale": scale,
+        "total_height_cm": total_height_cm, "min_visible_mm": min_visible_mm,
+        "columns": columns, "legend_source": legend_source, "overwrite": overwrite, "dpi": dpi,
+    }
+    return await execute("mapgis.generate_layer_chart", params, ChartData, outputs=("output_path",))
 
 
 def main() -> None:

@@ -17,6 +17,8 @@ dependencies = [
     "shapely>=2.0",
     "pyproj>=3.0",
     "pandas>=2.0",
+    "matplotlib>=3.8",
+    "Pillow>=10",
 ]
 
 [project.optional-dependencies]

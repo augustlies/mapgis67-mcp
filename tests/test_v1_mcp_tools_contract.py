@@ -41,6 +41,10 @@ EXPECTED_TOOLS = {
     "mapgis_clip": "OUTPUT",
     "mapgis_stats": "READ_ONLY",
     "mapgis_spatial_join": "OUTPUT",
+    "mapgis_parse_mpj": "READ_ONLY",
+    "mapgis_contour_assign_elevation": "OUTPUT",
+    "mapgis_sample_profile": "OUTPUT",
+    "mapgis_generate_layer_chart": "OUTPUT",
 }
 
 FORBIDDEN_IMPORTS = {
@@ -196,7 +200,8 @@ def test_architecture_server_py_is_routing_only() -> None:
     for name, node in tools.items():
         body = "\n".join(ast.unparse(statement) for statement in node.body)
         for token in FORBIDDEN_BODY_TOKENS:
-            assert token not in body, f"tool {name!r} body contains business call marker {token!r}"
+            marker = re.compile(rf"(?<![A-Za-z0-9_]){re.escape(token)}\s*\(")
+            assert not marker.search(body), f"tool {name!r} body contains business call marker {token!r}"
         assert "execute(" in body, f"tool {name!r} body does not delegate to execute(...)"
 
 

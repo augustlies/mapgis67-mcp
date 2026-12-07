@@ -13,7 +13,7 @@ ErrorCode = Literal[
     "ERR_INVALID_ARGUMENT", "ERR_INTERNAL",
     "ERR_DOGSERVER_NOT_RUNNING", "ERR_DOGSERVER_STATUS_UNKNOWN", "ERR_NATIVE_RUNTIME_UNAVAILABLE",
     "ERR_NATIVE_WORKER", "ERR_NATIVE_TIMEOUT", "ERR_NATIVE_WORKER_EXIT", "ERR_OUTPUT_EXISTS",
-    "ERR_REGION_BUILD", "ERR_PRUNE_NEEDS_REVIEW",
+    "ERR_REGION_BUILD", "ERR_PRUNE_NEEDS_REVIEW", "ERR_LICENSE_UNCERTAIN",
 ]
 
 
@@ -255,3 +255,88 @@ class SpatialJoinData(BaseModel):
     crs: dict[str, Any] | None = None
     crs_warning: str | None = None
     header_ok: bool = False
+
+
+class MpjExtent(BaseModel):
+    xmin: float = 0.0
+    ymin: float = 0.0
+    xmax: float = 0.0
+    ymax: float = 0.0
+
+
+class MpjEngine(BaseModel):
+    version: str = ""
+    title: str | None = None
+    extent: MpjExtent | None = None
+    declared_layer_count: int = 0
+    mpj_path: str = ""
+    mpj_dir: str = ""
+
+
+class MpjLayer(BaseModel):
+    path: str = ""
+    type: str = "unknown"
+    status: str = "missing"
+    editable: bool = False
+    description: str = ""
+    resolved_path: str | None = None
+    resolved_via: str | None = None
+    absolute_path_fragment: str | None = None
+    record_index: int = 0
+
+
+class ParseMpjData(BaseModel):
+    engine: MpjEngine = Field(default_factory=MpjEngine)
+    layers: list[MpjLayer] = Field(default_factory=list)
+    summary: dict[str, Any] = Field(default_factory=dict)
+
+
+class ContourAssignSeriesItem(BaseModel):
+    ent_id: int = 0
+    elevation: float = 0.0
+
+
+class ContourAssignData(BaseModel):
+    output_path: str = ""
+    elevation_field: str = ""
+    total: int = 0
+    updated: int = 0
+    nonnull_before: float = 0.0
+    nonnull_after: float = 0.0
+    start_elevation: float | None = None
+    interval: float | None = None
+    reference_line_used: bool = False
+    interpolated_count: int = 0
+    dry_run: bool = False
+    series: list[ContourAssignSeriesItem] = Field(default_factory=list)
+    backup_path: str | None = None
+
+
+class ProfilePoint(BaseModel):
+    distance: float = 0.0
+    elevation: float = 0.0
+
+
+class SampleProfileData(BaseModel):
+    output_path: str = ""
+    elevation_field: str = ""
+    method: str = "pchip"
+    contour_count: int = 0
+    cross_count: int = 0
+    sample_count: int = 0
+    profile_length: float = 0.0
+    elevation_min: float | None = None
+    elevation_max: float | None = None
+    strictly_increasing: bool = False
+    backup_path: str | None = None
+    profile: list[ProfilePoint] = Field(default_factory=list)
+
+
+class ChartData(BaseModel):
+    output_path: str = ""
+    layer_count: int = 0
+    image_size: list[int] = Field(default_factory=list)
+    scale: str = "proportional"
+    legend_source: str = "hardcoded"
+    warnings: list[str] = Field(default_factory=list)
+    backup_path: str | None = None

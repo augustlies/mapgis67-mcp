@@ -81,12 +81,13 @@ def _native_build(source, target, *, workdir, tolerance, set_crs, overwrite, nes
     from .native_preflight import check_readiness
 
     gate = check_readiness()
+    license_details = dict(license_mode=gate.get("license_mode"), license_source=gate.get("license_source"))
     if not gate["allowed"]:
-        return _result(target, reason=gate["code"], error_code=gate["code"], preflight=gate)
+        return _result(target, **license_details, reason=gate["code"], error_code=gate["code"], preflight=gate)
     executable = Path(os.environ.get("MAPGIS_NATIVE_PYTHON", str(
         Path(os.environ.get("LOCALAPPDATA", "")) / "mapgis67-mcp/python-3.14.10-x86/python-mapgis-nonx.exe")))
     if not executable.is_file():
-        return _result(target, reason="ERR_NATIVE_RUNTIME_UNAVAILABLE", error_code="ERR_NATIVE_RUNTIME_UNAVAILABLE")
+        return _result(target, **license_details, reason="ERR_NATIVE_RUNTIME_UNAVAILABLE", error_code="ERR_NATIVE_RUNTIME_UNAVAILABLE")
     source, target = Path(source).resolve(), Path(target).resolve()
     if source.suffix.lower() != ".wl" or target.suffix.lower() != ".wp":
         raise ValueError("native engine requires .wl input and .wp output")
@@ -95,7 +96,7 @@ def _native_build(source, target, *, workdir, tolerance, set_crs, overwrite, nes
     if source == target or (source.parent == target.parent and source.stem.casefold() == target.stem.casefold()):
         raise ValueError("output must preserve the source file family")
     if target.exists() and not overwrite:
-        return _result(target, reason="ERR_OUTPUT_EXISTS", error_code="ERR_OUTPUT_EXISTS")
+        return _result(target, **license_details, reason="ERR_OUTPUT_EXISTS", error_code="ERR_OUTPUT_EXISTS")
     if workdir is not None:
         workdir = Path(workdir).resolve()
         workdir.mkdir(parents=True, exist_ok=True)
@@ -119,31 +120,31 @@ def _native_build(source, target, *, workdir, tolerance, set_crs, overwrite, nes
             completed = subprocess.run(command, cwd=job, env=environment, capture_output=True,
                                        timeout=360, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             if not Path(request["report"]).exists():
-                return _result(target, reason="ERR_NATIVE_WORKER", error_code="ERR_NATIVE_WORKER",
+                return _result(target, **license_details, reason="ERR_NATIVE_WORKER", error_code="ERR_NATIVE_WORKER",
                                worker_exit_code=completed.returncode,
                                stderr=completed.stderr.decode("utf-8", errors="replace"))
             result = json.loads(Path(request["report"]).read_text(encoding="utf-8"))
             result.update(nested_hole=nested_hole, needs_review=result["status"] == "needs_review")
             if result["needs_review"]:
                 result.update(reason="ERR_PRUNE_NEEDS_REVIEW", error_code="ERR_PRUNE_NEEDS_REVIEW")
-            result.update(worker_exit_code=completed.returncode, preflight=gate)
+            result.update(worker_exit_code=completed.returncode, preflight=gate, **license_details)
             if result["status"] != "success":
                 return dict(_result(target), **result)
             if completed.returncode:
-                return _result(target, reason="ERR_NATIVE_WORKER_EXIT", worker_exit_code=completed.returncode)
+                return _result(target, **license_details, reason="ERR_NATIVE_WORKER_EXIT", worker_exit_code=completed.returncode)
             result["crs_geometry_check"] = _verify_native(
                 stage, result["region_count"], request["before_crs"] if set_crs else None)
             if hashlib.sha256(source.read_bytes()).hexdigest() != before_hash:
                 raise ValueError("ERR_SOURCE_CHANGED")
             if target.exists() and not overwrite:
-                return _result(target, reason="ERR_OUTPUT_EXISTS", error_code="ERR_OUTPUT_EXISTS")
+                return _result(target, **license_details, reason="ERR_OUTPUT_EXISTS", error_code="ERR_OUTPUT_EXISTS")
             os.replace(stage, target)
             result.update(_metadata(target), engine_used="native", source_sha256=before_hash)
             return result
     except subprocess.TimeoutExpired:
-        return _result(target, reason="ERR_NATIVE_TIMEOUT", error_code="ERR_NATIVE_TIMEOUT")
+        return _result(target, **license_details, reason="ERR_NATIVE_TIMEOUT", error_code="ERR_NATIVE_TIMEOUT")
     except (OSError, ValueError) as error:
-        return _result(target, reason=str(error), error_code="ERR_NATIVE_VALIDATION")
+        return _result(target, **license_details, reason=str(error), error_code="ERR_NATIVE_VALIDATION")
     finally:
         stage.unlink(missing_ok=True)
 

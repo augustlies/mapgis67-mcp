@@ -1304,6 +1304,261 @@ def update_geometry(
     }
 
 
+def contour_assign_elevation(
+    input_path: str | Path,
+    output_path: str | Path,
+    *,
+    elevation_field: str = "auto",
+    start_elevation: float | None = None,
+    interval: float | None = None,
+    reference_line: Sequence[Sequence[float]] | None = None,
+    overwrite: bool = False,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    from .contour_elevation_assigner import assign_elevations_by_reference_line
+    from .elevation_field_detector import detect_elevation_field
+    from .native_writer import backup_before_replace, update_native_attributes
+
+    source = _require_input(input_path, "input_path")
+    if source.suffix.lower() != ".wl":
+        raise _invalid("input_path must be a .wl layer")
+    shape_type, field_defs, _bbox, gdf = _open_layer(str(source))
+    if _resolve_kind(shape_type, gdf) != "line":
+        raise _invalid("input_path must contain line geometry")
+    columns = [column for column in gdf.columns if column != gdf.geometry.name]
+    if elevation_field != "auto":
+        resolved_field = next(
+            (column for column in columns if str(column).casefold() == elevation_field.casefold()), None
+        )
+        if resolved_field is None:
+            raise _invalid("Unknown elevation_field", f"Available fields: {', '.join(map(str, columns))}")
+    else:
+        resolved_field = detect_elevation_field(gdf)
+        if resolved_field is None:
+            resolved_field = next(
+                (column for candidate in ("高程", "ELEV", "ELEVATION", "H", "Z", "BSGC", "gc")
+                 for column in columns
+                 if str(column).casefold() == candidate.casefold()
+                 and (len(gdf) == 0 or gdf[column].notna().mean() < 0.5)), None
+            )
+        if resolved_field is None:
+            raise _invalid(
+                "No elevation candidate field found",
+                "目标图层没有高程候选字段，请显式指定 elevation_field 或先建字段",
+            )
+    if interval is not None:
+        try:
+            interval = float(interval)
+        except (TypeError, ValueError, OverflowError):
+            raise _invalid("interval must be a non-zero finite number") from None
+        if not math.isfinite(interval) or interval == 0:
+            raise _invalid("interval must be a non-zero finite number")
+    if reference_line is not None:
+        try:
+            if isinstance(reference_line, (str, bytes)) or len(reference_line) < 2:
+                raise ValueError
+            points = []
+            for point in reference_line:
+                if isinstance(point, (str, bytes)) or len(point) != 2:
+                    raise ValueError
+                coordinates = [float(coordinate) for coordinate in point]
+                if not all(math.isfinite(coordinate) for coordinate in coordinates):
+                    raise ValueError
+                points.append(coordinates)
+            reference_line = points
+        except (TypeError, ValueError, OverflowError):
+            raise _invalid("reference_line must contain at least two finite XY points") from None
+        if start_elevation is None or interval is None:
+            raise _invalid("reference_line requires start_elevation and interval")
+    if start_elevation is not None:
+        try:
+            start_elevation = float(start_elevation)
+        except (TypeError, ValueError, OverflowError):
+            raise _invalid("start_elevation must be a finite number") from None
+        if not math.isfinite(start_elevation):
+            raise _invalid("start_elevation must be a finite number")
+    if (start_elevation is None) != (interval is None):
+        raise _invalid("start_elevation and interval must be provided together")
+    output = _require_output(output_path, inputs=(source,), overwrite=overwrite, suffix=".wl")
+    before_rate = float(gdf[resolved_field].notna().mean()) if len(gdf) else 1.0
+    lines = [geometry if geometry is not None else LineString() for geometry in gdf.geometry]
+    ref = LineString(reference_line) if reference_line else None
+    if start_elevation is None and interval is None:
+        values = list(gdf[resolved_field])
+    else:
+        values = assign_elevations_by_reference_line(lines, start_elevation, interval, ref)
+    if len(values) != len(gdf):
+        raise MapGISError("ERR_INTERNAL", "elevation series length does not match layer")
+    try:
+        values = [float(value) for value in values]
+        if not all(math.isfinite(value) for value in values):
+            raise ValueError
+    except (TypeError, ValueError, OverflowError):
+        raise MapGISError("ERR_INTERNAL", "elevation series contains missing or non-finite values") from None
+    non_intersecting_count = sum(not line.intersects(ref) for line in lines) if ref is not None else 0
+    updates = [
+        {"ent_id": index + 1, "fields": {resolved_field: value}}
+        for index, value in enumerate(values)
+    ]
+    update_native_attributes(source, output, updates, dry_run=True)
+    after_rate = 1.0
+    if not dry_run:
+        if output.exists():
+            backup_before_replace(output)
+        update_native_attributes(source, output, updates, dry_run=False)
+        _, _, _, written = _open_layer(str(output))
+        after_rate = float(written[resolved_field].notna().mean()) if len(written) else 1.0
+        if after_rate != 1.0:
+            raise MapGISError("ERR_INTERNAL", "elevation coverage is not 100% after write")
+        neighbours_match = len(written) == len(gdf)
+        if "ID" in gdf.columns:
+            neighbours_match = neighbours_match and "ID" in written.columns and list(gdf["ID"]) == list(written["ID"])
+        if "长度" in gdf.columns:
+            neighbours_match = neighbours_match and "长度" in written.columns and all(
+                math.isclose(before, after, rel_tol=1e-9)
+                for before, after in zip(gdf["长度"], written["长度"])
+            )
+        if not neighbours_match:
+            raise MapGISError("ERR_INTERNAL", "attribute write corrupted neighbouring fields")
+    backup = output.with_name(output.name + ".bak")
+    return {
+        "output_path": str(output), "elevation_field": resolved_field,
+        "total": int(len(gdf)), "updated": int(len(updates)),
+        "nonnull_before": before_rate, "nonnull_after": after_rate,
+        "start_elevation": start_elevation, "interval": interval,
+        "reference_line_used": bool(reference_line),
+        "interpolated_count": int(non_intersecting_count), "dry_run": bool(dry_run),
+        "series": [{"ent_id": index + 1, "elevation": value} for index, value in enumerate(values)],
+        "backup_path": str(backup) if backup.exists() else None,
+    }
+
+
+def sample_profile(
+    contour_path: str | Path,
+    output_path: str | Path,
+    *,
+    profile_line: Sequence[Sequence[float]],
+    elevation_field: str = "auto",
+    method: str = "pchip",
+    sample_count: int | None = None,
+    overwrite: bool = False,
+) -> dict[str, Any]:
+    from .elevation_field_detector import detect_elevation_field
+    from .profile_sampler import sample_profile as sample_contours
+
+    source = _require_input(contour_path, "contour_path")
+    if source.suffix.lower() != ".wl":
+        raise _invalid("contour_path must be a .wl layer")
+    shape_type, field_defs, _bbox, gdf = _open_layer(str(source))
+    if _resolve_kind(shape_type, gdf) != "line":
+        raise _invalid("contour_path must contain line geometry")
+    try:
+        if isinstance(profile_line, (str, bytes)) or len(profile_line) < 2:
+            raise ValueError
+        coordinates = []
+        for point in profile_line:
+            if isinstance(point, (str, bytes)) or len(point) != 2:
+                raise ValueError
+            values = [float(value) for value in point]
+            if not all(math.isfinite(value) for value in values):
+                raise ValueError
+            coordinates.append(values)
+        profile_geom = LineString(coordinates)
+        if not math.isfinite(profile_geom.length) or profile_geom.length <= 0:
+            raise ValueError
+    except (TypeError, ValueError, OverflowError):
+        raise _invalid("profile_line must contain at least two finite XY points and have positive length") from None
+    if method not in ("pchip", "linear", "cubic"):
+        raise _invalid("method must be one of: pchip, linear, cubic")
+    if sample_count is not None and (
+        not isinstance(sample_count, int) or isinstance(sample_count, bool) or sample_count < 2
+    ):
+        raise _invalid("sample_count must be an integer >= 2")
+    columns = [column for column in gdf.columns if column != gdf.geometry.name]
+    if elevation_field != "auto":
+        resolved_field = next(
+            (column for column in columns if str(column).casefold() == str(elevation_field).casefold()), None
+        )
+        if resolved_field is None:
+            raise _invalid("Unknown elevation_field", f"Available fields: {', '.join(map(str, columns))}")
+    else:
+        resolved_field = detect_elevation_field(gdf)
+        if resolved_field is None:
+            raise _invalid("No usable elevation field found", "图层没有可用高程字段（需存在且非空率 ≥ 50%）")
+    contours = []
+    for geometry, elevation in zip(gdf.geometry, gdf[resolved_field]):
+        if geometry is None or geometry.is_empty:
+            continue
+        try:
+            elevation = float(elevation)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if math.isfinite(elevation):
+            contours.append((geometry, elevation))
+    if len(contours) < 2:
+        raise MapGISError(ERR_EMPTY_RESULT, "At least two contours with finite elevations are required")
+    suffix = Path(str(output_path)).suffix.lower()
+    if suffix not in {".json", ".csv"}:
+        raise _invalid("output_path must end with .json or .csv")
+    output = _require_output(output_path, inputs=(source,), overwrite=overwrite, suffix=suffix)
+    points = sample_contours(
+        contours, profile_geom, elev_field=resolved_field, method=method, sample_count=sample_count
+    )
+    if len(points) < 2:
+        raise MapGISError(ERR_EMPTY_RESULT, "Profile requires at least two distinct contour intersections")
+    try:
+        if any(not isinstance(point, tuple) or len(point) != 2 for point in points):
+            raise ValueError
+        points = [(float(distance), float(elevation)) for distance, elevation in points]
+        if not all(math.isfinite(value) for point in points for value in point):
+            raise ValueError
+    except (TypeError, ValueError, OverflowError):
+        raise MapGISError("ERR_INTERNAL", "profile samples must contain finite distance/elevation pairs") from None
+    if any(left[0] >= right[0] for left, right in zip(points, points[1:])):
+        raise MapGISError("ERR_INTERNAL", "profile distances are not strictly increasing")
+    import json
+    import tempfile
+
+    from .native_writer import backup_before_replace
+    from .profile_sampler import _intersection_points
+
+    cross_count = sum(
+        len(_intersection_points(geometry.intersection(profile_geom))) for geometry, _ in contours
+    )
+    profile = [{"distance": distance, "elevation": elevation} for distance, elevation in points]
+    metadata = {
+        "method": method, "elevation_field": resolved_field, "contour_count": int(len(contours)),
+        "cross_count": int(cross_count), "sample_count": int(len(points)),
+        "profile_length": float(profile_geom.length),
+        "elevation_min": min(elevation for _, elevation in points),
+        "elevation_max": max(elevation for _, elevation in points),
+    }
+    backup = output.with_name(output.name + ".bak")
+    if output.exists() and overwrite:
+        backup_before_replace(output)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=output.parent,
+            prefix=f".{output.name}.", suffix=".tmp", delete=False,
+        ) as stream:
+            temporary = Path(stream.name)
+            if suffix == ".json":
+                stream.write(json.dumps({"profile": profile, "metadata": metadata}, ensure_ascii=False, indent=2))
+            else:
+                stream.write("distance,elevation\n")
+                for distance, elevation in points:
+                    stream.write(f"{distance:.6f},{elevation:.6f}\n")
+        os.replace(temporary, output)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    return {
+        "output_path": str(output), **metadata, "strictly_increasing": True,
+        "backup_path": str(backup) if backup.exists() else None, "profile": profile,
+    }
+
+
 __all__ = [
     "ERR_CRS_MISMATCH",
     "ERR_EMPTY_RESULT",

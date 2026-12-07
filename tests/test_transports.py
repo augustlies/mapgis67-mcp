@@ -21,6 +21,10 @@ TOOL_NAMES = {
     "mapgis_reproject_layer", "mapgis_topology_check", "mapgis_topology_build_regions",
     "mapgis_get_job_status", "mapgis_export_standard", "mapgis_build_regions",
     "mapgis_buffer", "mapgis_overlay", "mapgis_clip", "mapgis_stats", "mapgis_spatial_join",
+    "mapgis_parse_mpj",
+    "mapgis_contour_assign_elevation",
+    "mapgis_sample_profile",
+    "mapgis_generate_layer_chart",
 }
 
 

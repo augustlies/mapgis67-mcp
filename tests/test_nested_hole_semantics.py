@@ -281,6 +281,6 @@ def test_native_without_readiness_fails_closed(tmp_path):
     target = directory / "out" / "island_native.WP"
     result = _build(copy, target, directory, engine="native")
     assert result["status"] == "failed", result
-    assert result["reason"] == "ERR_DOGSERVER_STATUS_UNKNOWN", result
+    assert result["reason"] in {"ERR_DOGSERVER_STATUS_UNKNOWN", "ERR_LICENSE_UNCERTAIN"}, result
     assert not target.exists(), "fail-closed 不得留下产物"
     assert not list(directory.rglob("*.tmp")), list(directory.rglob("*.tmp"))

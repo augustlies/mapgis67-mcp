@@ -458,7 +458,7 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
             code = result.get("error_code") or result.get("reason")
             known = {"ERR_DOGSERVER_NOT_RUNNING", "ERR_DOGSERVER_STATUS_UNKNOWN", "ERR_NATIVE_RUNTIME_UNAVAILABLE",
                      "ERR_NATIVE_WORKER", "ERR_NATIVE_TIMEOUT", "ERR_NATIVE_WORKER_EXIT", "ERR_OUTPUT_EXISTS",
-                     "ERR_PRUNE_NEEDS_REVIEW"}
+                     "ERR_PRUNE_NEEDS_REVIEW", "ERR_LICENSE_UNCERTAIN"}
             response["error"] = dict(code=code if code in known else "ERR_REGION_BUILD",
                                      message=result.get("reason") or "Region build failed", hint="Check engine result details and readiness evidence.")
         return response
@@ -933,6 +933,43 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
         )
         return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
 
+    if method == "mapgis.parse_mpj":
+        from .mpj_parser import parse_mpj
+
+        data = parse_mpj(
+            params["mpj_path"],
+            resolve_relative=bool(params.get("resolve_relative", True)),
+            fallback_to_filename=bool(params.get("fallback_to_filename", True)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "mpj_parser", "data": data}
+
+    if method == "mapgis.contour_assign_elevation":
+        from .analysis import contour_assign_elevation
+
+        data = contour_assign_elevation(
+            params["input_path"], params["output_path"],
+            elevation_field=params.get("elevation_field", "auto"),
+            start_elevation=params.get("start_elevation"),
+            interval=params.get("interval"),
+            reference_line=params.get("reference_line"),
+            overwrite=bool(params.get("overwrite", False)),
+            dry_run=bool(params.get("dry_run", False)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
+
+    if method == "mapgis.sample_profile":
+        from .analysis import sample_profile
+
+        data = sample_profile(
+            params["contour_path"], params["output_path"],
+            profile_line=params["profile_line"],
+            elevation_field=params.get("elevation_field", "auto"),
+            method=params.get("method", "pchip"),
+            sample_count=params.get("sample_count"),
+            overwrite=bool(params.get("overwrite", False)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
+
     if method == "mapgis.spatial_join":
         from .analysis import spatial_join
         data = spatial_join(
@@ -946,6 +983,24 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
             overwrite=bool(params.get("overwrite", False)),
         )
         return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
+
+    if method == "mapgis.generate_layer_chart":
+        from .chart_generator import generate_layer_chart
+
+        result = generate_layer_chart(**params)
+        payload = {key: value for key, value in result.items() if key not in {"status", "error"}}
+        if result.get("status") != "success":
+            error = result.get("error") or {}
+            return {
+                "simulated": False, "status": "failed", "backend": "matplotlib",
+                "data": payload,
+                "error": {
+                    "code": str(error.get("code") or "ERR_CHART_GENERATION"),
+                    "message": str(error.get("message") or "Layer chart generation failed"),
+                    "hint": "Check the thickness table, output directory, font availability, and overwrite flag.",
+                },
+            }
+        return {"simulated": False, "status": "succeeded", "backend": "matplotlib", "data": payload}
 
     raise MapGISError("ERR_INVALID_ARGUMENT", f"Unknown method '{method}'")
 
