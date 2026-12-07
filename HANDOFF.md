@@ -41,7 +41,7 @@ native_verify.py               ← 32 位原生读回校验（仅校验，不生
 | `native_writer.py` | 原生格式写入、`backup_before_replace` 备份、`append_features`/`delete_features`/`update_native_attributes` |
 | `native_verify.py` | `verify_native_readback`：32 位子进程内用原生 `_LoadAFile` 读回并报要素数 |
 | `worker_host.py` / `worker_runtime.py` | 32 位宿主启动、非 NX 副本准备、GIS 环境变量注入、弹窗看门狗 |
-| `p1_region_build.py` | P1 阶段的 C API 裸内存探针集合（**已停止使用，仅作取证存档**，见第 3 节） |
+| `p1_region_build.py` | P1 阶段的 **单工作区** C API 裸内存探针集合（**该路线已废弃，仅作取证存档**；可用的是 3.4 节的双工作区方案） |
 | `models.py` | pydantic 请求/响应模型 |
 | `errors.py` | `MapGISError` 与错误码常量 |
 | `path_policy.py` | 路径策略与越界检查 |
@@ -72,7 +72,7 @@ native_verify.py               ← 32 位原生读回校验（仅校验，不生
 
 ## 3. 关键决策与止损记录
 
-### 3.1 为什么放弃 C API 裸内存造区
+### 3.1 为什么放弃 C API **单工作区**裸内存造区
 
 P0/P1 阶段曾尝试直接调用 MapGIS 6.7 的原生 C 导出：构造 `C60_WorkArea` 对象 → `_OpenArea` → `_LoadAFile` → `AutoLinkLine` → `_TopoCheck` → `_AutoMakeRegion` → `_SaveAFile`。
 
@@ -95,7 +95,9 @@ P0/P1 阶段曾尝试直接调用 MapGIS 6.7 的原生 C 导出：构造 `C60_Wo
 - `_LoadAFile` 只读 `this+0x0E` 当 `ai`，其余完全不用 `this`
 - 所以「链表节点」和「调用方缓冲区」是两具不同的对象，`_LoadAFile` 认后者、拓扑函数认前者
 
-完整止损记录：[`docs/v2-p1-capi-postmortem.md`](docs/v2-p1-capi-postmortem.md)。**不要再重试这条路**。
+完整止损记录：[`docs/v2-p1-capi-postmortem.md`](docs/v2-p1-capi-postmortem.md)。**不要再重试「单工作区裸调」这条路**。
+
+> **范围限定（2026-12-07 补）**：本节放弃的是「一个工作区里既载线又造区」的裸调路线。后续用**双工作区**（A 线工作区 type=0 + B 区工作区 type=2，`_Topo(idA, idB, tol, tol)`，`tol>=0.2`）已成功产出真 `.wp` 并与 MapGIS 真品对上，**原生造区本身可用**。见 3.4 节。
 
 ### 3.2 为什么改成「纯 Python 造区 + 原生读回校验」
 
@@ -112,11 +114,39 @@ P0/P1 阶段曾尝试直接调用 MapGIS 6.7 的原生 C 导出：构造 `C60_Wo
 
 **这个决策的关键前提**：`.wp` 头部常量必须与原生样本一致，否则原生 `_LoadAFile` 会拒绝。这一点已用本机原生样本（`FRAM 1000.WP`、`LDZOFBB002.WP`）逐字节比对确认。
 
+> **2026-12-07 现状更新**：本节是 v1.0 的决策记录，原文保留。后续双工作区方案已证明原生造区**可用**（`tol>=0.2`，`island` 与 `FRAM 1000.WL` 均与 MapGIS 真品对称差 0、Hausdorff 0），完整实测见 [`docs/v2-p1-acceptance-plan.md`](docs/v2-p1-acceptance-plan.md) 与 `temp/codex-bridge/comparison.json`。现状是**两者并存**：纯 Python 引擎仍是 MCP 工具的默认造区路径，原生造区作为可选引擎（`engine=native`）提供；纯 Python + 原生读回校验这条链路**依然有效**，不因原生造区可用而失效。
+
 ### 3.3 为什么不继续深挖 `AutoLinkLine`
 
 用户定的止损规则：最后一轮不通过就立即停止深挖，转降级方案。已触发并执行。
 
 `Topo60!100128C0`（`_ClearTopo`）内部大量使用 `unaff_ESI`/`unaff_EDI`/`unaff_EBX`/`unaff_EBP`（REA/Ghidra 无法解析的寄存器变量），意味着这些寄存器由**调用者上下文**决定。继续挖的边际收益很低，而已归档的信息足够说明「这条路在当前信息下不可解」。
+
+### 3.4 原生造区：双工作区方案（2026-12-07 补）
+
+单工作区裸调失败后，改用**双工作区**方案并已验证可用。
+
+| 工作区 | 类型 | 职责 |
+|---|---|---|
+| A | 线（type=0） | `_LoadAFile` 载入 `.wl` 线数据，取得短整 `idA` |
+| B | 区（type=2） | 接收 `_Topo(idA, idB, tol, tol)` 的造区结果，`_SaveAFile` 落盘 `.wp` |
+
+**关键判据**：
+
+- `_Topo(a, b, tol, tol)` **恒返回 1**，不能以返回值判成功；以 `.wp` 真实产出为成功依据
+- 容差 `tol >= 0.2` 可用，低于 0.2 结果不稳定
+
+**与 MapGIS 真品的实测比对**（证据 `temp/codex-bridge/comparison.json`，详见 [`docs/v2-p1-acceptance-plan.md`](docs/v2-p1-acceptance-plan.md)）：
+
+| 样本 | 原生结果 | 真品读回 | 结论 |
+|---|---|---|---|
+| `island` | 1 区 / 800 / 1 洞（洞 100） | 1 区 / 800 / 1 洞（洞 100） | 对称差 0、Hausdorff 0 |
+| `FRAM 1000.WL` | 1 区 / 225,616 / 1 洞（洞 786,240,000） | 1 区 / 225,616 / 1 洞（洞 786,240,000） | 对称差 0、Hausdorff 0 |
+| `rect3` | 3 区 / 各 100 | 无真品（`truth_authority=unavailable`） | 原生与 v1.0 均为 3 区，无嵌套差异 |
+
+**纯 Python 引擎的已知缺陷**：v1.0 的 `shapely.polygonize` 在**嵌套环**上会把内层环多建成独立区——`island` 得 2 区 / 900（真品 1 区 / 800），`FRAM 1000.WL` 得 841 区（真品 1 区）。这是 v1.0 引擎缺陷，不是读取器问题。因此**对齐真品必须用 `engine=native`**。
+
+**MCP 层现状**：`mapgis_topology_build_regions` 支持 `engine=["python","native","auto"]`（默认 `python`）与 `nested_hole=["strict","allow"]`（默认 `strict`），两个开关均已贯通到工具层。
 
 ---
 
@@ -189,7 +219,7 @@ $env:MAPGIS_DOGSERVER_EXTERNAL = "1"
 | `environment.md` | 本机环境事实（硬件、系统、Python、工具链、MapGIS 安装状态）——**唯一权威来源**，其他文档只链接不复述 |
 | `v2-analysis-contract.md` | 空间分析与几何运算的完整契约（输入/输出/异常/验收判据） |
 | `v2-p1-python-region-contract.md` | 纯 Python 造区的输入输出契约与验收判据 |
-| `v2-p1-capi-postmortem.md` | **C API 裸内存造区的止损记录**（6 组实测矩阵、双对象分工、不要重试清单） |
+| `v2-p1-capi-postmortem.md` | **单工作区 C API 裸内存造区的止损记录**（6 组实测矩阵、双对象分工、不要重试清单） |
 | `v2-p1-topo-abi-archive.md` | 拓扑/造区静态分析归档（三个函数的最终参数形态、类型码表、COM 结论） |
 | `v2-p1-region-build-design.md` | P1 造区端到端设计（初版，历史参考） |
 | `v2-p1-acceptance-plan.md` | P1 验收方案与用例矩阵 |
@@ -228,7 +258,7 @@ $env:MAPGIS_DOGSERVER_EXTERNAL = "1"
 
 按优先级排列，供 v2.0 规划参考：
 
-1. **MCP 层参数缺口**：`mapgis_update_attributes` / `mapgis_append_features` 缺 `overwrite`；`mapgis_delete_features` 缺 `output_path` 与 `overwrite`。后端 `local_backend` 已完整支持，只差 `server.py` 的参数声明与透传。
-2. **原生拓扑造区**：C API 路线已判定不可解并归档。若 v2.0 要做真机造区，建议走桌面自动化（挂 `desktop_backend.py`）而不是继续逆推 C 导出。
+1. ~~**MCP 层参数缺口**：`mapgis_update_attributes` / `mapgis_append_features` 缺 `overwrite`；`mapgis_delete_features` 缺 `output_path` 与 `overwrite`。~~ **已补齐（2026-12-06）**：三个写工具均已支持 `output_path` 与 `overwrite`。
+2. ~~**原生拓扑造区**：C API 路线已判定不可解并归档。若 v2.0 要做真机造区，建议走桌面自动化（挂 `desktop_backend.py`）而不是继续逆推 C 导出。~~ **已解决（2026-12-07）**：双工作区方案（`tol>=0.2`）已真算出 `.wp` 并与 MapGIS 真品对称差 0、Hausdorff 0，见 3.4 节。已归档的是「单工作区裸内存调 Topo60 C API」，不是原生造区本身。
 3. **`pymapgis` GBK 解码限制**：需上游修复读取器，本地不做规避。
 4. **P2/P3 能力**：图形参数批处理、`.mpj` 工程读写、投影变换、裁剪出图——设计与 ABI 已备齐（见对应 docs），尚未实现为 MCP 工具。

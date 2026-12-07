@@ -11,6 +11,9 @@ ErrorCode = Literal[
     "ERR_BRIDGE_PROTOCOL", "ERR_WORKER_SESSION_INVALID", "ERR_SDK_DONGLE_NOT_FOUND",
     "ERR_MODAL_DIALOG_BLOCKED", "ERR_WORKER_CRASHED_DUMP_CAPTURED", "ERR_JOB_NOT_FOUND",
     "ERR_INVALID_ARGUMENT", "ERR_INTERNAL",
+    "ERR_DOGSERVER_NOT_RUNNING", "ERR_DOGSERVER_STATUS_UNKNOWN", "ERR_NATIVE_RUNTIME_UNAVAILABLE",
+    "ERR_NATIVE_WORKER", "ERR_NATIVE_TIMEOUT", "ERR_NATIVE_WORKER_EXIT", "ERR_OUTPUT_EXISTS",
+    "ERR_REGION_BUILD", "ERR_PRUNE_NEEDS_REVIEW",
 ]
 
 
@@ -125,6 +128,28 @@ class RegionBuildData(BaseModel):
     regions_created: int = 0
     unclosed_residuals: list[TopologyError] = Field(default_factory=list)
     output_wp_path: str | None = None
+
+
+class EngineRegionBuildData(BaseModel):
+    engine_used: str | None = None
+    nested_hole: str | None = None
+    needs_review: bool = False
+    region_count: int = 0
+    pruned_ids: list[int] = Field(default_factory=list)
+    status: str | None = None
+    wp_path: str | None = None
+    bytes: int = 0
+    sha256: str | None = None
+    reason: str | None = None
+    error_code: str | None = None
+    fallback_reason: str | None = None
+    review_ids: list[int] = Field(default_factory=list)
+    selection: dict[str, Any] | None = None
+    native_attempt: dict[str, Any] | None = None
+    crs_applied: bool = False
+    crs_effects: dict[str, Any] | None = None
+    crs_geometry_check: dict[str, Any] | None = None
+    preflight: dict[str, Any] | None = None
 
 
 class JobStatusData(BaseModel):

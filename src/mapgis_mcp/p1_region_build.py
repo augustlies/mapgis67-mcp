@@ -819,6 +819,23 @@ def probe_area_qi_iworkarea(workdir: Path) -> dict:
 
 
 def build_regions_native(source: Path, target: Path, *, workdir: Path) -> dict:
+    from .region_engine import build_regions
+
+    source, target = Path(source), Path(target)
+    before = _sha256(source)
+    result = build_regions(source, target, engine="native", workdir=workdir)
+    after = _sha256(source)
+    if before != after:
+        raise RuntimeError("source SHA-256 changed during native build")
+    staging = sorted(str(path) for path in target.parent.iterdir()
+                     if path.name.lower().endswith((".tmp", ".tmp.wp", ".stage")))
+    return dict(result, reason=result.get("error_code") or result.get("reason"),
+                source=str(source), target=str(target), source_sha256_before=before,
+                source_sha256_after=after, target_exists=target.exists(),
+                staging_residue=staging, dialogs_detected=result.get("dialogs_detected", []))
+
+
+def probe_native_abi(source: Path, target: Path, *, workdir: Path) -> dict:
     source, target = Path(source), Path(target)
     probe = probe_workarea_on_copy(source, workdir)
     required = (

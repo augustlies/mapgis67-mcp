@@ -4,7 +4,7 @@ import argparse
 import asyncio
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
@@ -18,7 +18,7 @@ from .models import (
     AppendData, AttributeUpdate, Backend, CRSData, DiagnoseData, DeleteData, ExportData,
     BufferData, OverlayData, ClipData, StatsData, SpatialJoinData,
     ExportFormat, Feature, JobStatusData, LayerInfoData, QueryData, RegionBuildData,
-    ReprojectData, ToolResult, TopologyCheckData, TopologyRule, UpdateData,
+    ReprojectData, ToolResult, TopologyCheckData, TopologyRule, UpdateData, EngineRegionBuildData,
 )
 from .path_policy import validate_workspace_path
 
@@ -236,6 +236,22 @@ async def mapgis_topology_build_regions(
     async_mode: bool = True,
 ) -> ToolResult[RegionBuildData]:
     return await execute("mapgis.topology_build_regions", {"input_wl_path": input_wl_path, "output_wp_path": output_wp_path, "auto_clip": auto_clip, "min_line_length": min_line_length, "async_mode": async_mode}, RegionBuildData, inputs=("input_wl_path",), outputs=("output_wp_path",))
+
+
+@server.tool(annotations=OUTPUT, description="Build regions with the Python engine by default, or explicitly select native/auto. Native requires an externally started DogServer and independent readiness evidence; set_crs explicitly applies FRAM map parameters.")
+async def mapgis_build_regions(
+    path: str,
+    out_path: str,
+    engine: Literal["python", "native", "auto"] = "python",
+    tolerance: float = Field(default=0.2, ge=0),
+    set_crs: bool = False,
+    nested_hole: Literal["strict", "allow"] = "strict",
+) -> ToolResult[EngineRegionBuildData]:
+    return await execute("mapgis.build_regions", {"path": path, "out_path": out_path,
+                         "engine": engine, "tolerance": tolerance, "set_crs": set_crs,
+                         "nested_hole": nested_hole},
+                         EngineRegionBuildData, inputs=("path",), outputs=("out_path",),
+                         must_differ=("path", "out_path"))
 
 
 @server.tool(annotations=READ_ONLY, description="Poll the state, progress, elapsed time, and output path of an asynchronous operation.")

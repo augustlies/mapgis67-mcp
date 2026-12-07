@@ -94,7 +94,7 @@ def test_p1_e2e_fixtures_manifest_matches_sha256():
             assert _sha256(source) == sample["source_sha256"]
 
 
-def test_p1_e2e_build_regions_on_clean_copy(tmp_path: Path):
+def test_p1_e2e_build_regions_on_clean_copy(tmp_path: Path, native_without_service_launch):
     _require_native()
     source = tmp_path / "06_ZK.WL"
     shutil.copy2(FIXTURES / "06_ZK.WL", source)
@@ -144,7 +144,7 @@ def test_p1_e2e_build_regions_on_clean_copy(tmp_path: Path):
         pytest.skip(f"native region build not yet available: {status} / {result.get('reason')}")
 
 
-def test_p1_e2e_failure_leaves_source_untouched(tmp_path: Path):
+def test_p1_e2e_failure_leaves_source_untouched(tmp_path: Path, native_without_service_launch):
     _require_native()
     source = tmp_path / "04_TC.WL"
     shutil.copy2(FIXTURES / "04_TC.WL", source)
@@ -173,7 +173,7 @@ def test_p1_e2e_failure_leaves_source_untouched(tmp_path: Path):
     assert list(tmp_path.glob(".*.tmp")) == []
 
 
-def test_p1_e2e_probe_is_dialog_free(tmp_path: Path):
+def test_p1_e2e_probe_is_dialog_free(tmp_path: Path, native_without_service_launch):
     _require_native()
     source = tmp_path / "06_ZK.WL"
     shutil.copy2(FIXTURES / "06_ZK.WL", source)

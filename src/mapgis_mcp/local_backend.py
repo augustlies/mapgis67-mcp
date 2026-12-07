@@ -443,6 +443,25 @@ def _atomic_write_native(
 
 
 def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
+    if method == "mapgis.build_regions":
+        from .region_engine import build_regions as engine_build
+
+        result = engine_build(params["path"], params["out_path"],
+                              engine=params.get("engine", "python"),
+                              tolerance=params.get("tolerance", 0.2),
+                              set_crs=params.get("set_crs", False),
+                              nested_hole=params.get("nested_hole", "strict"))
+        failed = result["status"] in {"failed", "unsupported", "needs_review"}
+        response = dict(simulated=False, status="failed" if failed else "succeeded",
+                        backend=result["engine_used"], data=result)
+        if failed:
+            code = result.get("error_code") or result.get("reason")
+            known = {"ERR_DOGSERVER_NOT_RUNNING", "ERR_DOGSERVER_STATUS_UNKNOWN", "ERR_NATIVE_RUNTIME_UNAVAILABLE",
+                     "ERR_NATIVE_WORKER", "ERR_NATIVE_TIMEOUT", "ERR_NATIVE_WORKER_EXIT", "ERR_OUTPUT_EXISTS",
+                     "ERR_PRUNE_NEEDS_REVIEW"}
+            response["error"] = dict(code=code if code in known else "ERR_REGION_BUILD",
+                                     message=result.get("reason") or "Region build failed", hint="Check engine result details and readiness evidence.")
+        return response
     if method in _UNSUPPORTED_LOCAL_WRITE_METHODS:
         raise MapGISError(
             "ERR_INVALID_ARGUMENT",

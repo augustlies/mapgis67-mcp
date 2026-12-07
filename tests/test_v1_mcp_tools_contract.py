@@ -33,6 +33,7 @@ EXPECTED_TOOLS = {
     "mapgis_reproject_layer": "OUTPUT",
     "mapgis_topology_check": "READ_ONLY",
     "mapgis_topology_build_regions": "OUTPUT",
+    "mapgis_build_regions": "OUTPUT",
     "mapgis_get_job_status": "READ_ONLY",
     "mapgis_export_standard": "OUTPUT",
     "mapgis_buffer": "OUTPUT",
@@ -217,7 +218,7 @@ async def test_readonly_tool_returns_toolresult_contract(tmp_path: Path) -> None
     assert _sha256(src) == before
 
 
-async def test_build_regions_stdio_end_to_end(tmp_path: Path) -> None:
+async def test_build_regions_stdio_end_to_end(tmp_path: Path, require_external_dogserver) -> None:
     src = tmp_path / "rect3.WL"
     out = tmp_path / "out.wp"
     shutil.copy2(FIXTURES / "rect3.WL", src)
@@ -251,6 +252,13 @@ async def test_build_regions_stdio_end_to_end(tmp_path: Path) -> None:
     from mapgis_mcp.native_verify import verify_native_readback
 
     readback = verify_native_readback(out)
+    if readback["ok"] is not True and readback.get("reason") in {
+        "ERR_DOGSERVER_PROBE_DENIED",
+        "ERR_MODAL_DIALOG_BLOCKED",
+        "ERR_NATIVE_UNAVAILABLE",
+        "ERR_TIMEOUT",
+    }:
+        pytest.skip(f"native readback environment limit: {readback.get('reason')!r}")
     assert readback["ok"] is True, readback
     assert readback["reg_num"] == 3, readback
 

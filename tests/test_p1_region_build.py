@@ -32,6 +32,27 @@ ROOT = Path(__file__).resolve().parents[1]
 MAPGIS_ROOT = Path(r"D:\GIS\mapgis67")
 
 
+@pytest.fixture(autouse=True)
+def require_external_service_for_native_calls(request):
+    native_tests = {
+        "test_probe_openarea_with_preinit_structure",
+        "test_probe_build_regions_capi_structure",
+        "test_probe_workarea_on_sample_copy",
+        "test_probe_workarea_capi_structure",
+        "test_build_regions_native_vb_generates_wp",
+        "test_probe_gis_env_paths_all_segments_resolve",
+        "test_probe_iworkarea_clsid_returns_structure",
+        "test_probe_workarea_coclass_structure",
+        "test_probe_area_coclasses_structure",
+        "test_probe_linarea_appendfile_structure",
+        "test_probe_iworkarea_load_structure",
+        "test_probe_regfree_activation_returns_structure",
+        "test_verify_rt_loadenv_patch_repeatable",
+    }
+    if request.node.originalname in native_tests:
+        request.getfixturevalue("native_without_service_launch")
+
+
 @pytest.mark.parametrize("magic, flag_offset", [(0x10b, 70), (0x20b, 86)])
 def test_nonx_reuses_size_matched_patched_target_without_writes(tmp_path, monkeypatch, magic, flag_offset):
     from mapgis_mcp import worker_host

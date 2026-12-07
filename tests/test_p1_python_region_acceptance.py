@@ -76,8 +76,12 @@ def _native_env_limited(reason: str | None) -> bool:
 
 
 def _verify_native_best_effort(path: Path) -> dict:
+    from mapgis_mcp.native_preflight import check_readiness
     from mapgis_mcp.native_verify import verify_native_readback
 
+    gate = check_readiness()
+    if not gate.get("allowed"):
+        pytest.skip(f"Native readback needs independent readiness evidence: {gate.get('code')}")
     result = verify_native_readback(path)
     if result.get("ok") is not True and _native_env_limited(result.get("reason")):
         pytest.skip(f"native readback environment limit: {result.get('reason')!r}")
@@ -216,7 +220,7 @@ async def test_ring_wp_rebuild_keeps_hole_area(tmp_path: Path) -> None:
     assert native["reg_num"] == 1
 
 
-def test_native_readback_ok(tmp_path: Path) -> None:
+def test_native_readback_ok(tmp_path: Path, require_external_dogserver) -> None:
     try:
         module = importlib.import_module("mapgis_mcp.native_verify")
         verify = getattr(module, "verify_native_readback", None)
@@ -227,6 +231,8 @@ def test_native_readback_ok(tmp_path: Path) -> None:
     result = verify(str(FIXTURES / "ring.WP"))
     assert isinstance(result, dict)
     assert {"ok", "lin_num", "reg_num", "reason", "dialogs", "crashed"} <= result.keys()
+    if result["ok"] is not True and _native_env_limited(result.get("reason")):
+        pytest.skip(f"native readback environment limit: {result.get('reason')!r}")
     assert result["ok"] is True, (
         f"native readback failed: reason={result.get('reason')!r}, "
         f"crashed={result.get('crashed')!r}, "

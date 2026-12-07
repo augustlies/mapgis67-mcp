@@ -41,7 +41,7 @@ def test_probe_rejects_64_bit_process():
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="requires Windows MapGIS installation")
-def test_native_open_workspace_on_sample_copy(tmp_path):
+def test_native_open_workspace_on_sample_copy(tmp_path, native_without_service_launch):
     if sys.platform != "win32":
         pytest.skip("requires Windows MapGIS installation")
     if struct.calcsize("P") * 8 != 32:
@@ -66,7 +66,7 @@ def test_native_open_workspace_on_sample_copy(tmp_path):
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="requires Windows MapGIS installation")
-def test_real_x86_native_worker_probe():
+def test_real_x86_native_worker_probe(native_without_service_launch):
     python = Path(r"C:\Users\ASUS\AppData\Local\mapgis67-mcp\venv-x86\Scripts\python.exe")
     if not python.is_file(): pytest.skip("x86 Python unavailable")
     src = Path(__file__).parents[1] / "src"

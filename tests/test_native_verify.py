@@ -11,7 +11,7 @@ import pytest
 from mapgis_mcp.native_verify import verify_native_readback
 
 
-def test_verify_native_readback_known_native_sample(tmp_path):
+def test_verify_native_readback_known_native_sample(tmp_path, native_bridge_service):
     if sys.platform != "win32" or not Path(r"D:\GIS\mapgis67").is_dir():
         pytest.skip("Windows MapGIS installation unavailable")
     if os.environ.get("MAPGIS_DOGSERVER_EXTERNAL") != "1":
