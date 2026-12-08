@@ -31,6 +31,7 @@ ERRORS: dict[str, tuple[int, str, str]] = {
     "ERR_PATH_PARENT_MISSING": (-32004, "Output parent directory does not exist", "Create the output parent directory beneath an allowed workspace before retrying."),
     "ERR_PATH_INVALID": (-32005, "Path is invalid or is not an allowed file", "Use an absolute file path beneath an existing configured workspace."),
     "ERR_HASH_MISMATCH": (-32006, "Artifact SHA-256 does not match", "Recompute SHA-256 from the exact input file and retry."),
+    "ERR_INCONSISTENT_ACTIVE_FLAGS": (-32070, "Active-record flags disagree", "Inspect the .wl/.wt header @260 count and per-record flags; the file may be corrupted."),
     "ERR_BRIDGE_TIMEOUT": (-32007, "Bridge request timed out", "Check bridge health and retry the request."),
     "ERR_BRIDGE_UNAVAILABLE": (-32008, "Bridge is unavailable", "Start the bridge and verify MAPGIS_BRIDGE_HOST and MAPGIS_BRIDGE_PORT."),
     "ERR_FRAME_TOO_LARGE": (-32009, "Bridge frame exceeds the configured limit", "Reduce the request or artifact manifest to at most 8 MiB encoded JSON."),

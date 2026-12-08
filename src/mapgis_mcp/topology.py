@@ -16,6 +16,9 @@ from shapely.geometry import LineString, MultiLineString, Point, Polygon
 from shapely.ops import polygonize_full, unary_union
 from shapely.strtree import STRtree
 
+from .active_records import active_mask
+from .errors import MapGISError
+
 TOPOLOGY_RULES: tuple[str, ...] = ("dangles", "self_intersections", "micro_short_lines", "overlapping_arcs")
 WP_MAGIC = b"WMAP"
 WP_SIGNATURE = b"`D23"
@@ -376,6 +379,16 @@ def build_regions(
     try:
         with Reader(str(input_path)) as reader:
             source = reader.geodataframe.copy()
+        mask, _evidence = active_mask(input_path)
+        if mask is not None and len(mask) == len(source):
+            source = source[mask].reset_index(drop=True)
+        elif mask is not None:
+            raise MapGISError(
+                "ERR_INCONSISTENT_ACTIVE_FLAGS",
+                f"{input_path.name}: active mask has {len(mask)} records but pymapgis read {len(source)} features",
+            )
+    except MapGISError:
+        raise
     except Exception as exc:
         raise ValueError(f"Failed to read {input_path}: {exc}") from exc
     if len(source) == 0:

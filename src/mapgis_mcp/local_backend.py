@@ -8,6 +8,7 @@ import math
 import os
 import re
 import shutil
+import struct
 import sys
 import uuid
 from pathlib import Path
@@ -18,6 +19,7 @@ from pymapgis import Reader, write as pymapgis_write
 from shapely import affinity
 from shapely.geometry import box, mapping
 
+from .active_records import active_mask
 from .errors import MapGISError
 from .native_writer import append_features, delete_features, update_native_attributes
 from .topology import build_regions, build_regions_preview, check_topology
@@ -88,6 +90,24 @@ def _bounds_list(gdf: Any) -> list[float] | None:
     return values
 
 
+def _sync_compacted_active_header(path: Path, active_count: int) -> None:
+    if path.suffix.lower() not in {".wl", ".wt"}:
+        return
+    raw = bytearray(path.read_bytes())
+    if len(raw) < 264:
+        raise MapGISError("ERR_INVALID_ARGUMENT", f"Compacted output '{path.name}' is too short for active-record header")
+    struct.pack_into("<I", raw, 260, int(active_count))
+    temp_path = path.parent / f".{path.name}.{uuid.uuid4().hex}.tmp"
+    try:
+        temp_path.write_bytes(raw)
+        os.replace(temp_path, path)
+    finally:
+        try:
+            temp_path.unlink()
+        except OSError:
+            pass
+
+
 def _crs_summary(crs: Any) -> dict[str, Any] | None:
     if crs is None:
         return None
@@ -129,6 +149,16 @@ def _open_layer(path_str: str) -> tuple[str, list[tuple[str, str, int | None]], 
     try:
         with Reader(path) as reader:
             gdf = reader.geodataframe.copy()
+            mask, evidence = active_mask(path)
+            if mask is not None:
+                if len(mask) != len(gdf):
+                    raise MapGISError(
+                        "ERR_INCONSISTENT_ACTIVE_FLAGS",
+                        f"{path.name}: active mask has {len(mask)} records but pymapgis read {len(gdf)} features",
+                    )
+                if not all(mask):
+                    gdf = gdf[mask].reset_index(drop=True)
+            gdf.attrs["active_records"] = evidence
             shape_type = str(reader.shapeType or "").lower()
             fields = [
                 (str(item[0]), str(item[1]), int(item[2]) if len(item) > 2 and item[2] is not None else None)
@@ -511,6 +541,7 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
                 "logical_feature_count": count,
                 "physical_slot_count": count,
                 "soft_deleted_count": 0,
+                "active_records": gdf.attrs.get("active_records"),
                 "bbox": bbox,
                 "fields": field_defs,
                 "crs": _crs_summary(gdf.crs),
@@ -768,12 +799,17 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
     if method == "mapgis.delete_features":
         in_path = Path(str(params["path"]))
         out_path = _resolve_write_path(in_path, params, overwrite=bool(params.get("overwrite", False)))
+        input_active = None
+        if bool(params.get("compact", True)) and in_path.suffix.lower() in {".wl", ".wt"}:
+            input_active = struct.unpack("<I", in_path.read_bytes()[260:264])[0]
         result_data = delete_features(
             in_path,
             out_path,
             list(params.get("ent_ids") or []),
             compact=bool(params.get("compact", True)),
         )
+        if result_data.get("compacted") and input_active is not None:
+            _sync_compacted_active_header(out_path, input_active - int(result_data.get("deleted", 0)))
         return {
             "simulated": False,
             "status": "succeeded",
