@@ -24,14 +24,17 @@ _NEIGHBOURS = ((-1, 0), (-1, -1), (0, -1), (1, -1),
 
 LAYER_PRESETS: dict[str, dict] = {
     "water": {"output_type": "line", "hue_min": 190.0, "hue_max": 250.0, "sat_min": 0.40,
-              "val_min": 0.15, "simplify": 1.2, "min_length_px": 8, "close": 1, "gap": 18.0},
+              "val_min": 0.15, "simplify": 1.2, "min_length_px": 8, "close": 1, "gap": 25.0,
+              "solid_regions": True, "solid_min_area": 300, "drop_text": False},
     "boundary": {"output_type": "line", "hue_min": 0.0, "hue_max": 360.0, "sat_min": 0.0,
                  "sat_max": 0.35, "val_min": 0.0, "val_max": 0.65,
-                 "simplify": 1.2, "min_length_px": 8, "close": 1, "gap": 18.0},
+                 "simplify": 1.2, "min_length_px": 8, "close": 1, "gap": 25.0,
+                 "drop_text": True, "max_angle": 60.0},
     "contour": {"output_type": "line", "hue_min": 10.0, "hue_max": 50.0, "sat_min": 0.30,
                 "val_min": 0.35, "val_max": 0.95,
                 "exclude": [{"hue_min": 350.0, "hue_max": 10.0, "sat_min": 0.55, "val_min": 0.25}],
-                "simplify": 1.2, "min_length_px": 12, "close": 1, "gap": 20.0},
+                "simplify": 1.2, "min_length_px": 12, "close": 1, "gap": 28.0,
+                "drop_text": True, "max_angle": 60.0},
 }
 
 
@@ -101,6 +104,16 @@ def _validate_layers(layers: Any) -> list[dict]:
                     exclude=[_colour_rule(item) for item in exclude])
         for key, default in (("simplify", 1.5), ("min_length_px", 8), ("min_area_px", 20)):
             rule[key] = _number(merged.get(key, default), key, 0)
+        for key, default in (("drop_text", False), ("keep_long_thin", True), ("solid_regions", False)):
+            if not isinstance(merged.get(key, default), bool):
+                raise _invalid(f"{key} must be boolean")
+            rule[key] = merged.get(key, default)
+        for key, default in (("text_max_wh", 40), ("text_skeleton_len", 60),
+                             ("long_thin_aspect", 2.5), ("long_thin_skeleton", 120),
+                             ("isolated_px", 6), ("solid_min_area", 300)):
+            rule[key] = _number(merged.get(key, default), key, 0)
+        for key, default in (("text_min_fill", .25), ("solid_fill_ratio", .45)):
+            rule[key] = _number(merged.get(key, default), key, 0, 1)
         rule["gap"] = _number(merged.get("gap", 0), "gap", 0)
         rule["_gap_explicit"] = "gap" in layer
         rule["max_angle"] = _number(merged.get("max_angle", 60), "max_angle", 0, 180)
@@ -213,7 +226,10 @@ def _thin(mask: np.ndarray) -> np.ndarray:
 def _trace(mask: np.ndarray) -> list[np.ndarray]:
     pixels = {(int(x), int(y)) for y, x in zip(*np.nonzero(mask))}
     graph = {p: [(p[0] + dx, p[1] + dy) for dx, dy in _NEIGHBOURS
-                 if (p[0] + dx, p[1] + dy) in pixels] for p in sorted(pixels)}
+                 if (p[0] + dx, p[1] + dy) in pixels
+                 and not (dx and dy and ((p[0] + dx, p[1]) in pixels
+                                          or (p[0], p[1] + dy) in pixels))]
+             for p in sorted(pixels)}
     visited, lines = set(), []
 
     def walk(start, second):
@@ -241,6 +257,65 @@ def _trace(mask: np.ndarray) -> list[np.ndarray]:
             if frozenset((start, second)) not in visited:
                 walk(start, second)
     return lines
+
+
+def _component_shape(component: list[tuple[int, int]]) -> dict:
+    xy = np.asarray(component, dtype=int)
+    origin = xy.min(axis=0)
+    w, h = xy.max(axis=0) - origin + 1
+    local = np.zeros((h, w), dtype=bool)
+    shifted = xy - origin
+    local[shifted[:, 1], shifted[:, 0]] = True
+    skeleton = _thin(local)
+    return dict(area=len(component), w=int(w), h=int(h), fill=len(component) / (w * h),
+                aspect=max(w, h) / max(1, min(w, h)), skeleton_len=int(skeleton.sum()),
+                xy=xy, origin=origin, local=local, skeleton=skeleton)
+
+
+def _near_long(shape: dict, long_mask: np.ndarray, radius: float) -> bool:
+    """Exact pixel-centre distance, restricted to the candidate's expanded bbox."""
+    x, y = shape["origin"]
+    r = int(math.ceil(min(radius, math.hypot(*long_mask.shape))))
+    x0, y0 = max(0, x - r), max(0, y - r)
+    crop = long_mask[y0:min(long_mask.shape[0], y + shape["h"] + r),
+                     x0:min(long_mask.shape[1], x + shape["w"] + r)]
+    yy, xx = np.nonzero(crop)
+    nearby = np.column_stack((xx + x0, yy + y0))
+    for start in range(0, len(nearby), 128):
+        delta = shape["xy"][:, None, :] - nearby[None, start:start + 128, :]
+        if np.any(np.sum(delta.astype(float) ** 2, axis=2) <= radius ** 2):
+            return True
+    return False
+
+
+def _region_geometries(components, rule, coordinates, warnings):
+    geometries, dropped = [], 0
+    for component in components:
+        boundary = _moore(component)
+        if len(boundary) < 4:
+            dropped += 1
+            continue
+        polygon = Polygon(boundary)
+        if not polygon.is_valid:
+            polygon = polygon.buffer(0)
+            warnings.append("Self-intersecting boundary repaired with buffer(0)")
+        parts = list(polygon.geoms) if polygon.geom_type == "MultiPolygon" else [polygon]
+        for part in parts:
+            points = _simplify(np.asarray(part.exterior.coords), rule["simplify"])
+            if len(points) < 4:
+                dropped += 1
+                continue
+            simplified = Polygon(points)
+            if not simplified.is_valid:
+                simplified = simplified.buffer(0)
+            valid_parts = list(simplified.geoms) if simplified.geom_type == "MultiPolygon" else [simplified]
+            for valid in valid_parts:
+                if valid.is_empty or valid.area < rule["min_area_px"]:
+                    dropped += 1
+                else:
+                    geometries.append(Polygon(coordinates(valid.exterior.coords),
+                                              [coordinates(r.coords) for r in valid.interiors]))
+    return geometries, dropped
 
 
 def _dp(points: np.ndarray, tolerance: float) -> np.ndarray:
@@ -284,7 +359,9 @@ def _link(lines: list[np.ndarray], gap: float, max_angle: float = 60.0) -> tuple
             continue
         for end in (0, 1):
             p = line[0 if end == 0 else -1]
-            tangent = p - line[1 if end == 0 else -2]
+            # Estimate the outward tangent over several skeleton steps, not one stair-step.
+            index = min(6, len(line) - 1)
+            tangent = p - line[index if end == 0 else -1 - index]
             length = np.linalg.norm(tangent)
             if not length:
                 continue
@@ -302,8 +379,6 @@ def _link(lines: list[np.ndarray], gap: float, max_angle: float = 60.0) -> tuple
                         if distance > gap:
                             continue
                         cosine = math.cos(math.radians(max_angle)) - 1e-12
-                        if float(endpoints[key][1] @ -direction) < cosine:
-                            continue
                         if distance and (float(endpoints[key][1] @ (bridge / distance)) < cosine
                                          or float(direction @ (-bridge / distance)) < cosine):
                             continue
@@ -401,7 +476,9 @@ def raster_vectorize(
     if directory.exists() and not directory.is_dir():
         raise _invalid("output_dir must be a directory")
     outputs = [directory / (r["name"] + (".wl" if r["output_type"] == "line" else ".wp")) for r in rules]
-    for target in outputs:
+    all_outputs = outputs + [directory / (r["name"] + ".wp") for r in rules
+                             if r["output_type"] == "line" and r["solid_regions"]]
+    for target in all_outputs:
         if target == source or (target.exists() and os.path.samefile(target, source)):
             raise _invalid("Output must not replace the source image")
         if target.exists() and not overwrite:
@@ -437,71 +514,87 @@ def raster_vectorize(
         for exclusion in rule["exclude"]:
             mask &= ~_mask(rgb, hsv, exclusion)
         mask_pixels = int(mask.sum())
-        # Contract explicitly specifies erosion followed by dilation (opening).
-        for _ in range(rule["close"]):
-            mask = _morph(_morph(mask, True), False)
-        components = _components(mask)
-        dropped, retained = 0, []
-        threshold = rule["min_length_px"] if rule["output_type"] == "line" else rule["min_area_px"]
-        for component in components:
-            if len(component) < threshold:
-                dropped += 1
-            else:
-                retained.append(component)
+        # Measure raw 8-connected components BEFORE opening or size rejection.
+        shapes = [_component_shape(c) for c in _components(mask)]
+        long_mask = np.zeros_like(mask)
+        for shape in shapes:
+            shape["long"] = (shape["aspect"] >= rule["long_thin_aspect"]
+                             or shape["skeleton_len"] >= rule["long_thin_skeleton"])
+            if shape["long"]:
+                xy = shape["xy"]
+                long_mask[xy[:, 1], xy[:, 0]] = True
+        dropped, dropped_text, retained, regions = 0, 0, [], []
         geometries, linked, warnings = [], 0, []
+        for shape in shapes:
+            protected = rule["keep_long_thin"] and shape["long"]
+            if not protected:
+                compact = (max(shape["w"], shape["h"]) <= rule["text_max_wh"]
+                           and shape["skeleton_len"] <= rule["text_skeleton_len"]
+                           and shape["fill"] >= rule["text_min_fill"])
+                isolated = (shape["skeleton_len"] < rule["text_skeleton_len"]
+                            and max(shape["w"], shape["h"]) < rule["text_max_wh"]
+                            and not _near_long(shape, long_mask, rule["isolated_px"]))
+                if rule["drop_text"] and (compact or isolated):
+                    dropped_text += 1
+                    continue
+                # Preserve the historical component pixel-count threshold for non-text shapes.
+                measure = shape["area"]
+                threshold = rule["min_length_px"] if rule["output_type"] == "line" else rule["min_area_px"]
+                is_solid = (rule["solid_regions"] and shape["fill"] >= rule["solid_fill_ratio"]
+                            and shape["area"] >= rule["solid_min_area"])
+                if measure < threshold and not is_solid:
+                    dropped += 1
+                    continue
+            component = [tuple(p) for p in shape["xy"]]
+            if rule["output_type"] == "region" or (rule["solid_regions"]
+                    and shape["fill"] >= rule["solid_fill_ratio"]
+                    and shape["area"] >= rule["solid_min_area"]):
+                regions.append(component)
+            else:
+                # Opening remains available for unprotected noise; long strokes are never eroded away.
+                local = shape["local"]
+                if not protected:
+                    for _ in range(rule["close"]):
+                        local = _morph(_morph(local, True), False)
+                retained.append((shape, local, protected))
         if rule["output_type"] == "line":
-            cleaned = np.zeros_like(mask)
-            for component in retained:
-                xy = np.asarray(component)
-                cleaned[xy[:, 1], xy[:, 0]] = True
             lines = []
-            for points in _trace(_thin(cleaned)):
-                if float(np.linalg.norm(np.diff(points, axis=0), axis=1).sum()) < rule["min_length_px"]:
-                    dropped += 1
-                    continue
-                simplified = _simplify(points, rule["simplify"])
-                if len(simplified) >= 2 and np.any(simplified != simplified[0]):
-                    lines.append(simplified)
-                else:
-                    dropped += 1
+            for shape, local, protected in retained:
+                skeleton = shape["skeleton"] if protected or not rule["close"] else _thin(local)
+                for points in _trace(skeleton):
+                    points = points + shape["origin"]
+                    # Reject short COMPONENTS, not short edges at junctions of retained strokes.
+                    if len(points) >= 2 and np.any(points != points[0]):
+                        lines.append(points)
+            # Tangents are estimated in skeleton space, before simplification changes them.
             lines, linked = _link(lines, gap_used, rule["max_angle"])
-            geometries = [LineString(coordinates(line)) for line in lines]
-        else:
-            for component in retained:
-                boundary = _moore(component)
-                if len(boundary) < 4:
-                    dropped += 1
-                    continue
-                polygon = Polygon(boundary)
-                if not polygon.is_valid:
-                    polygon = polygon.buffer(0)
-                    warnings.append("Self-intersecting boundary repaired with buffer(0)")
-                parts = list(polygon.geoms) if polygon.geom_type == "MultiPolygon" else [polygon]
-                for part in parts:
-                    points = _simplify(np.asarray(part.exterior.coords), rule["simplify"])
-                    if len(points) < 4:
-                        dropped += 1
-                        continue
-                    simplified = Polygon(points)
-                    if not simplified.is_valid:
-                        simplified = simplified.buffer(0)
-                    valid_parts = list(simplified.geoms) if simplified.geom_type == "MultiPolygon" else [simplified]
-                    for valid in valid_parts:
-                        if valid.is_empty or valid.area < rule["min_area_px"]:
-                            dropped += 1
-                        else:
-                            geometries.append(Polygon(coordinates(valid.exterior.coords),
-                                                      [coordinates(r.coords) for r in valid.interiors]))
-        frame = gpd.GeoDataFrame({"ID": list(range(1, len(geometries) + 1))}, geometry=geometries)
-        if target.exists():
-            backup_before_replace(target)
-        _atomic_write_native(frame, target,
-                             geometry_type="LINE" if rule["output_type"] == "line" else "POLYGON",
-                             require_features=bool(geometries))
-        statistics.append(dict(name=rule["name"], output_type=rule["output_type"], output_path=str(target),
-                               mask_pixels=mask_pixels, features=len(geometries),
+            geometries = [LineString(coordinates(_simplify(line, rule["simplify"]))) for line in lines]
+        region_geometries, region_dropped = _region_geometries(regions, rule, coordinates, warnings)
+        dropped += region_dropped
+        mixed = rule["output_type"] == "line" and rule["solid_regions"]
+        if rule["output_type"] == "region":
+            geometries = region_geometries
+        publications = [(target, geometries, "LINE" if rule["output_type"] == "line" else "POLYGON")]
+        if mixed:
+            publications = [(target, geometries, "LINE"), (target.with_suffix(".wp"), region_geometries, "POLYGON")]
+        for path, items, kind in publications:
+            if mixed and not items:
+                # Remove stale output of this kind on an explicit overwrite.
+                if path.exists():
+                    backup_before_replace(path)
+                    path.unlink()
+                continue
+            frame = gpd.GeoDataFrame({"ID": list(range(1, len(items) + 1))}, geometry=items)
+            if path.exists():
+                backup_before_replace(path)
+            _atomic_write_native(frame, path, geometry_type=kind, require_features=bool(items))
+        primary = target.with_suffix(".wp") if mixed and not geometries and region_geometries else target
+        statistics.append(dict(name=rule["name"], output_type=rule["output_type"], output_path=str(primary),
+                               mask_pixels=mask_pixels, features=len(geometries) + (len(region_geometries) if mixed else 0),
                                total_length=float(sum(g.length for g in geometries)) if rule["output_type"] == "line" else None,
                                total_area=float(sum(g.area for g in geometries)) if rule["output_type"] == "region" else None,
+                               region_features=len(region_geometries), region_area=float(sum(g.area for g in region_geometries)),
+                               drop_text=rule["drop_text"], dropped_text=dropped_text,
                                dropped_small=dropped, linked_segments=linked, preset=rule["preset"],
                                gap_used=float(gap_used), warnings=warnings))
     if _sha(source) != before:

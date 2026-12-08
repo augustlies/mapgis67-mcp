@@ -510,6 +510,10 @@ class RasterLayerStats(BaseModel):
     preset: str | None = None
     gap_used: float = 0.0
     warnings: list[str] = Field(default_factory=list)
+    region_features: int = 0
+    region_area: float = 0.0
+    drop_text: bool = False
+    dropped_text: int = 0
 
 
 class RasterVectorizeData(BaseModel):

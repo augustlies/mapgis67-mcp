@@ -101,7 +101,7 @@ def test_path_guards_and_presets(tmp_path, monkeypatch):
     explicit = raster_vectorize(source, [explicit_rule], tmp_path / "explicit-out")
     assert preset["layers"][0]["mask_pixels"] == explicit["layers"][0]["mask_pixels"]
     assert preset["layers"][0]["features"] == explicit["layers"][0]["features"]
-    assert preset["layers"][0]["gap_used"] == 18.0
+    assert preset["layers"][0]["gap_used"] == 25.0
     assert _validate_layers([{"preset": "water", "sat_min": .9}])[0]["sat_min"] == .9
     assert _validate_layers([{"preset": "water", "gap": 3}])[0]["gap"] == 3
     with pytest.raises(MapGISError) as exc:
@@ -115,6 +115,97 @@ def test_path_guards_and_presets(tmp_path, monkeypatch):
     with pytest.raises(MapGISError) as exc:
         raster_vectorize(outside, [layer()], tmp_path / "out")
     assert exc.value.code == "ERR_PATH_OUT_OF_WORKSPACE"
+
+
+def test_component_shape_text_and_long_curve(tmp_path):
+    image = Image.new("RGB", (220, 150), "white")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((15, 15, 34, 28), fill="black")
+    draw.line([(60, 120), (85, 75), (130, 65), (190, 100)], fill="black", width=3)
+    source = tmp_path / "shape.png"
+    image.save(source)
+    kept = raster_vectorize(source, [layer(close=0, drop_text=False)], tmp_path / "all")["layers"][0]
+    cleaned = raster_vectorize(source, [layer(close=0, drop_text=True)], tmp_path / "clean")["layers"][0]
+    assert kept["features"] >= 2
+    assert cleaned["dropped_text"] == 1 and cleaned["features"] >= 1
+    with Reader(cleaned["output_path"]) as reader:
+        assert reader.geodataframe.total_bounds[0] >= 60
+
+
+def test_solid_regions_and_mixed_outputs(tmp_path):
+    image = Image.new("RGB", (160, 90), "white")
+    draw = ImageDraw.Draw(image)
+    draw.ellipse((10, 10, 49, 49), fill="black")
+    source = tmp_path / "solid.png"
+    image.save(source)
+    stats = raster_vectorize(source, [layer(solid_regions=True)], tmp_path / "solid")["layers"][0]
+    assert stats["output_path"].endswith(".wp")
+    assert stats["region_features"] == 1 and stats["region_area"] > 0
+    assert not (tmp_path / "solid" / "lines.wl").exists()
+    with Reader(stats["output_path"]) as reader:
+        assert reader.geodataframe.geometry.area.sum() > 0
+    draw.line((80, 65, 145, 65), fill="black", width=3)
+    image.save(source)
+    mixed = raster_vectorize(source, [layer(solid_regions=True)], tmp_path / "mixed")["layers"][0]
+    assert mixed["output_path"].endswith(".wl") and mixed["region_features"] == 1
+    assert (tmp_path / "mixed" / "lines.wp").is_file()
+    with Reader(mixed["output_path"]) as reader:
+        assert reader.geodataframe.total_bounds[0] >= 80
+    # Both kinds participate in overwrite checks, even when .wl is absent.
+    with pytest.raises(MapGISError) as exc:
+        raster_vectorize(source, [layer(solid_regions=True)], tmp_path / "solid")
+    assert exc.value.code == "ERR_OUTPUT_EXISTS"
+
+
+def test_isolated_annotation_and_adjacent_sparse_mark(tmp_path):
+    image = Image.new("RGB", (200, 120), "white")
+    draw = ImageDraw.Draw(image)
+    draw.line((10, 70, 180, 70), fill="black", width=3)
+    # Sparse 20x10 glyphs avoid the independent compact/fill rejection rule.
+    for x, y in ((20, 15), (90, 57)):
+        draw.line([(x, y + 9), (x, y), (x + 19, y)], fill="black", width=1)
+    source = tmp_path / "annotation.png"
+    image.save(source)
+    stats = raster_vectorize(source, [layer(close=0, drop_text=True)], tmp_path / "out")["layers"][0]
+    assert stats["dropped_text"] == 1
+    with Reader(stats["output_path"]) as reader:
+        bounds = reader.geodataframe.total_bounds
+    assert bounds[1] >= 57 and bounds[1] < 68
+
+
+def test_endpoint_direction_and_greedy_once():
+    from mapgis_mcp.raster_vectorize import _link
+    # Close, parallel, same-facing outward endpoints must not be joined sideways/backwards.
+    a = np.array([[0, 0], [10, 0]], dtype=float)
+    b = np.array([[12, 3], [22, 3]], dtype=float)
+    separate, linked = _link([a, b], 4, 30)
+    assert linked == 0 and len(separate) == 2
+    straight = np.array([[13, 0], [23, 0]], dtype=float)
+    joined, linked = _link([a, straight], 4, 30)
+    assert linked == 1 and len(joined) == 1
+    third = np.array([[13, 1], [23, 1]], dtype=float)
+    _, linked = _link([a, straight, third], 4, 30)
+    assert linked == 1
+
+
+def test_boundary_preset_reports_text_rejection(tmp_path):
+    image = Image.new("RGB", (100, 70), "white")
+    ImageDraw.Draw(image).rectangle((10, 10, 29, 23), fill="black")
+    source = tmp_path / "boundary.png"
+    image.save(source)
+    stats = raster_vectorize(source, [{"preset": "boundary"}], tmp_path / "out")["layers"][0]
+    assert stats["drop_text"] is True and stats["dropped_text"] == 1
+    assert stats["features"] == 0
+
+
+@pytest.mark.parametrize("extra", [{"drop_text": 1}, {"solid_regions": "yes"},
+                                    {"text_min_fill": 1.1}, {"isolated_px": -1}])
+def test_shape_parameter_validation(tmp_path, extra):
+    source = tmp_path / "valid.png"
+    Image.new("RGB", (5, 5), "white").save(source)
+    with pytest.raises(MapGISError) as exc:
+        raster_vectorize(source, [layer(**extra)], tmp_path / "out")
+    assert exc.value.code == "ERR_INVALID_ARGUMENT"
 
 
 def test_tool_is_registered_and_output_annotation():
