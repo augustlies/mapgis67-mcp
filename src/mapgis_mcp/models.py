@@ -507,6 +507,8 @@ class RasterLayerStats(BaseModel):
     total_area: float | None = None
     dropped_small: int = 0
     linked_segments: int = 0
+    preset: str | None = None
+    gap_used: float = 0.0
     warnings: list[str] = Field(default_factory=list)
 
 

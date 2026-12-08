@@ -22,6 +22,18 @@ from .native_writer import backup_before_replace
 _NEIGHBOURS = ((-1, 0), (-1, -1), (0, -1), (1, -1),
                (1, 0), (1, 1), (0, 1), (-1, 1))
 
+LAYER_PRESETS: dict[str, dict] = {
+    "water": {"output_type": "line", "hue_min": 190.0, "hue_max": 250.0, "sat_min": 0.40,
+              "val_min": 0.15, "simplify": 1.2, "min_length_px": 8, "close": 1, "gap": 18.0},
+    "boundary": {"output_type": "line", "hue_min": 0.0, "hue_max": 360.0, "sat_min": 0.0,
+                 "sat_max": 0.35, "val_min": 0.0, "val_max": 0.65,
+                 "simplify": 1.2, "min_length_px": 8, "close": 1, "gap": 18.0},
+    "contour": {"output_type": "line", "hue_min": 10.0, "hue_max": 50.0, "sat_min": 0.30,
+                "val_min": 0.35, "val_max": 0.95,
+                "exclude": [{"hue_min": 350.0, "hue_max": 10.0, "sat_min": 0.55, "val_min": 0.25}],
+                "simplify": 1.2, "min_length_px": 12, "close": 1, "gap": 20.0},
+}
+
 
 def _invalid(message: str) -> MapGISError:
     return MapGISError("ERR_INVALID_ARGUMENT", message)
@@ -63,26 +75,35 @@ def _validate_layers(layers: Any) -> list[dict]:
         raise _invalid("layers must be a non-empty sequence")
     result, names = [], set()
     for layer in layers:
-        rule = _colour_rule(layer)
-        name = layer.get("name")
+        if not isinstance(layer, dict):
+            raise _invalid("Each layer must be a dict")
+        preset = layer.get("preset")
+        if preset is not None and (not isinstance(preset, str) or preset not in LAYER_PRESETS):
+            raise _invalid(f"Unknown layer preset: {preset}")
+        merged = {**(LAYER_PRESETS.get(preset, {})), **layer}
+        rule = _colour_rule(merged)
+        name = merged.get("name", preset)
         if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_\u4e00-\u9fff-]+", name):
             raise _invalid("Invalid layer name")
         if name.casefold() in names:
             raise _invalid("Layer names must be unique (case insensitive)")
         names.add(name.casefold())
-        kind = layer.get("output_type")
+        kind = merged.get("output_type")
         if kind not in ("line", "region"):
             raise _invalid("output_type must be line or region")
-        close = layer.get("close", 1)
+        close = merged.get("close", 1)
         if isinstance(close, bool) or not isinstance(close, Integral) or not 0 <= close <= 3:
             raise _invalid("close must be an integer from 0 to 3")
-        exclude = layer.get("exclude", [])
+        exclude = merged.get("exclude", [])
         if not isinstance(exclude, (list, tuple)):
             raise _invalid("exclude must be a list of colour rules")
-        rule.update(name=name, output_type=kind, close=int(close),
+        rule.update(name=name, output_type=kind, close=int(close), preset=preset,
                     exclude=[_colour_rule(item) for item in exclude])
         for key, default in (("simplify", 1.5), ("min_length_px", 8), ("min_area_px", 20)):
-            rule[key] = _number(layer.get(key, default), key, 0)
+            rule[key] = _number(merged.get(key, default), key, 0)
+        rule["gap"] = _number(merged.get("gap", 0), "gap", 0)
+        rule["_gap_explicit"] = "gap" in layer
+        rule["max_angle"] = _number(merged.get("max_angle", 60), "max_angle", 0, 180)
         result.append(rule)
     return result
 
@@ -254,7 +275,7 @@ def _simplify(points: np.ndarray, tolerance: float) -> np.ndarray:
     return _dp(points, tolerance)
 
 
-def _link(lines: list[np.ndarray], gap: float) -> tuple[list[np.ndarray], int]:
+def _link(lines: list[np.ndarray], gap: float, max_angle: float = 60.0) -> tuple[list[np.ndarray], int]:
     if gap <= 0:
         return lines, 0
     endpoints, cells, candidates = {}, {}, []
@@ -280,7 +301,7 @@ def _link(lines: list[np.ndarray], gap: float) -> tuple[list[np.ndarray], int]:
                         distance = float(np.linalg.norm(bridge))
                         if distance > gap:
                             continue
-                        cosine = math.sqrt(.5) - 1e-12
+                        cosine = math.cos(math.radians(max_angle)) - 1e-12
                         if float(endpoints[key][1] @ -direction) < cosine:
                             continue
                         if distance and (float(endpoints[key][1] @ (bridge / distance)) < cosine
@@ -358,6 +379,10 @@ def raster_vectorize(
     overwrite: bool = False,
     max_dimension: int | None = None,
 ) -> dict[str, Any]:
+    from .path_policy import validate_workspace_directory, validate_workspace_path
+
+    image_path = validate_workspace_path(str(image_path))
+    output_dir = validate_workspace_directory(str(output_dir))
     rules = _validate_layers(layers)
     gap = _number(gap_tolerance, "gap_tolerance", 0)
     matrix = _transform_spec(pixel_to_map)
@@ -407,6 +432,7 @@ def raster_vectorize(
     directory.mkdir(parents=True, exist_ok=True)
     statistics = []
     for rule, target in zip(rules, outputs):
+        gap_used = rule["gap"] if rule["_gap_explicit"] else (gap if gap > 0 else rule["gap"])
         mask = _mask(rgb, hsv, rule)
         for exclusion in rule["exclude"]:
             mask &= ~_mask(rgb, hsv, exclusion)
@@ -438,7 +464,7 @@ def raster_vectorize(
                     lines.append(simplified)
                 else:
                     dropped += 1
-            lines, linked = _link(lines, gap)
+            lines, linked = _link(lines, gap_used, rule["max_angle"])
             geometries = [LineString(coordinates(line)) for line in lines]
         else:
             for component in retained:
@@ -476,7 +502,8 @@ def raster_vectorize(
                                mask_pixels=mask_pixels, features=len(geometries),
                                total_length=float(sum(g.length for g in geometries)) if rule["output_type"] == "line" else None,
                                total_area=float(sum(g.area for g in geometries)) if rule["output_type"] == "region" else None,
-                               dropped_small=dropped, linked_segments=linked, warnings=warnings))
+                               dropped_small=dropped, linked_segments=linked, preset=rule["preset"],
+                               gap_used=float(gap_used), warnings=warnings))
     if _sha(source) != before:
         raise MapGISError("ERR_INTERNAL", "Source image SHA256 changed during vectorization")
     return dict(image_path=str(source), image_size=list(original), scale_factor=float(scale),

@@ -1769,7 +1769,9 @@ def project_clip(
 ) -> dict[str, Any]:
     from .mpj_parser import parse_mpj
     from .native_writer import backup_before_replace
+    from .path_policy import validate_workspace_directory
 
+    output_directory = validate_workspace_directory(str(output_dir))
     mpj = parse_mpj(mpj_path)
     layers = mpj["layers"]
     try:
@@ -1799,19 +1801,6 @@ def project_clip(
     except Exception as exc:
         raise _invalid(f"Invalid clip_geometry: {exc}") from None
 
-    output_directory = Path(output_dir)
-    if not output_directory.is_absolute():
-        raise _invalid("output_dir must be an absolute path")
-    output_directory = output_directory.resolve()
-    roots = os.environ.get("MAPGIS_MCP_WORKSPACES", "")
-    if roots:
-        first_root = Path(roots.split(os.pathsep)[0]).resolve()
-        try:
-            contained = os.path.normcase(os.path.commonpath([first_root, output_directory])) == os.path.normcase(str(first_root))
-        except ValueError:
-            contained = False
-        if not contained:
-            raise _invalid("output_dir must be inside the first MAPGIS_MCP_WORKSPACES root")
     if output_directory.exists() and not output_directory.is_dir():
         raise _invalid("output_dir must be a directory")
     output_directory.mkdir(parents=True, exist_ok=True)

@@ -128,6 +128,11 @@ def edge_match(
         raise _invalid("output_path directory is required for apply")
     if key_field is not None and (not isinstance(key_field, str) or not key_field):
         raise _invalid("key_field must be a non-empty field name")
+    directory = None
+    if mode == "apply":
+        from .path_policy import validate_workspace_directory
+
+        directory = validate_workspace_directory(str(output_path))
     sources = [_require_input(path, f"layer_paths[{i}]") for i, path in enumerate(layer_paths)]
     if len({os.path.normcase(str(path)) for path in sources}) != len(sources):
         raise _invalid("layer_paths must identify distinct source files")
@@ -187,7 +192,6 @@ def edge_match(
     residual = max((d for _, _, d in matches), default=0.0)
     output_dir = None
     if mode == "apply":
-        directory = Path(output_path).resolve()
         if directory.exists() and not directory.is_dir():
             raise _invalid(f"output_path must be a directory: {directory}")
         outputs = [directory / path.name for path in sources]

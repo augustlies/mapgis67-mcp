@@ -37,7 +37,8 @@ def _write_layer(path: Path, geometries, geometry_type: str) -> None:
 
 
 @pytest.fixture
-def sample_project(tmp_path: Path):
+def sample_project(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("MAPGIS_MCP_WORKSPACES", str(tmp_path))
     line = tmp_path / "lines.WL"
     point = tmp_path / "points.WT"
     region = tmp_path / "regions.WP"
@@ -51,6 +52,7 @@ def sample_project(tmp_path: Path):
 def test_project_clip_all_geometry_types_and_source_read_only(sample_project, tmp_path: Path, monkeypatch) -> None:
     mpj, sources = sample_project
     monkeypatch.delenv("MAPGIS_MCP_WORKSPACES", raising=False)
+    monkeypatch.setenv("MAPGIS_MCP_WORKSPACES", str(tmp_path))
     before = {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in [mpj, *sources]}
     clip = Polygon([(-1, -1), (1, -1), (1, 1), (-1, 1)])
     result = project_clip(mpj, list(clip.exterior.coords), tmp_path / "out")
@@ -71,6 +73,7 @@ def test_project_clip_all_geometry_types_and_source_read_only(sample_project, tm
 def test_project_clip_failure_isolated_and_overwrite_backup(sample_project, tmp_path: Path, monkeypatch) -> None:
     mpj, sources = sample_project
     monkeypatch.delenv("MAPGIS_MCP_WORKSPACES", raising=False)
+    monkeypatch.setenv("MAPGIS_MCP_WORKSPACES", str(tmp_path))
     output_dir = tmp_path / "out"
     clip = [[-1, -1], [1, -1], [1, 1], [-1, 1]]
     first = project_clip(mpj, clip, output_dir)
@@ -79,7 +82,7 @@ def test_project_clip_failure_isolated_and_overwrite_backup(sample_project, tmp_
     invalid_output.write_bytes(b"not a directory")
     with pytest.raises(MapGISError) as caught:
         project_clip(mpj, clip, invalid_output)
-    assert caught.value.code == "ERR_INVALID_ARGUMENT"
+    assert caught.value.code == "ERR_PATH_INVALID"
     sources[0].write_bytes(b"broken")
     isolated = project_clip(mpj, clip, tmp_path / "isolated")
     assert isolated["failed"] == 1

@@ -24,7 +24,8 @@ def _sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def test_edge_match_detect_apply_and_source_immutable(tmp_path):
+def test_edge_match_detect_apply_and_source_immutable(tmp_path, monkeypatch):
+    monkeypatch.setenv("MAPGIS_MCP_WORKSPACES", str(tmp_path))
     a = _line(tmp_path / "a.wl", [[(0, 0), (1, 0)]], ["x"])
     b = _line(tmp_path / "b.wl", [[(1.3, 0), (2, 0)]], ["x"])
     before = [_sha(a), _sha(b)]
@@ -59,7 +60,8 @@ def test_edge_match_zero_mismatch_and_validation(tmp_path):
     assert exc.value.code == "ERR_INVALID_ARGUMENT"
 
 
-def test_edge_match_output_overwrite_backup(tmp_path):
+def test_edge_match_output_overwrite_backup(tmp_path, monkeypatch):
+    monkeypatch.setenv("MAPGIS_MCP_WORKSPACES", str(tmp_path))
     a = _line(tmp_path / "a.wl", [[(0, 0), (1, 0)]])
     b = _line(tmp_path / "b.wl", [[(1.3, 0), (2, 0)]])
     out = tmp_path / "out"
