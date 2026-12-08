@@ -1053,6 +1053,16 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
                           overwrite=bool(params.get("overwrite", False)))
         return {"simulated": False, "status": "succeeded", "backend": "shapely", "data": data}
 
+    if method == "mapgis.raster_vectorize":
+        from .raster_vectorize import raster_vectorize
+
+        data = raster_vectorize(params["image_path"], params["layers"], params["output_dir"],
+                                pixel_to_map=params.get("pixel_to_map"),
+                                gap_tolerance=float(params.get("gap_tolerance", 0.0) or 0.0),
+                                overwrite=bool(params.get("overwrite", False)),
+                                max_dimension=params.get("max_dimension"))
+        return {"simulated": False, "status": "succeeded", "backend": "numpy", "data": data}
+
     if method == "mapgis.layout_export":
         from .layout_export import layout_export
 

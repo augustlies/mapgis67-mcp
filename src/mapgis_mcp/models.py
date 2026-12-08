@@ -495,3 +495,27 @@ class LayoutExportData(BaseModel):
     warnings: list[str] = Field(default_factory=list)
     image_size: list[int] = Field(default_factory=list)
     backup_path: str | None = None
+
+
+class RasterLayerStats(BaseModel):
+    name: str = ""
+    output_type: str = "line"
+    output_path: str = ""
+    mask_pixels: int = 0
+    features: int = 0
+    total_length: float | None = None
+    total_area: float | None = None
+    dropped_small: int = 0
+    linked_segments: int = 0
+    warnings: list[str] = Field(default_factory=list)
+
+
+class RasterVectorizeData(BaseModel):
+    image_path: str = ""
+    image_size: list[int] = Field(default_factory=list)
+    scale_factor: float = 1.0
+    output_dir: str = ""
+    pixel_to_map_applied: bool = False
+    gap_tolerance: float = 0.0
+    layers: list[RasterLayerStats] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)

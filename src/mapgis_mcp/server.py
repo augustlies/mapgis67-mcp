@@ -22,7 +22,7 @@ from .models import (
     ParseMpjData, ContourAssignData, SampleProfileData, ChartData,
     AttributeJoinData, ExcelConvertData,
     ProjectClipData, ProfileRenderData, ReportData, MapdbInspectData,
-    EdgeMatchData, LayoutExportData,
+    EdgeMatchData, LayoutExportData, RasterVectorizeData,
 )
 from .path_policy import validate_workspace_path
 
@@ -525,6 +525,23 @@ async def mapgis_layout_export(
                          {"layout": layout, "output_path": output_path,
                           "format": format, "dpi": dpi, "overwrite": overwrite},
                          LayoutExportData, outputs=("output_path",))
+
+
+@server.tool(annotations=OUTPUT, description="按颜色/灰度分层把扫描图矢量化为 .wl/.wp：颜色掩膜→去噪→细化→折线追踪→简化→断线连接，或轮廓追踪出闭合区；源图只读。")
+async def mapgis_raster_vectorize(
+    image_path: str,
+    layers: list[dict],
+    output_dir: str,
+    pixel_to_map: dict | None = None,
+    gap_tolerance: float = 0.0,
+    overwrite: bool = False,
+    max_dimension: int | None = None,
+) -> ToolResult[RasterVectorizeData]:
+    return await execute("mapgis.raster_vectorize",
+                         {"image_path": image_path, "layers": layers, "output_dir": output_dir,
+                          "pixel_to_map": pixel_to_map, "gap_tolerance": gap_tolerance,
+                          "overwrite": overwrite, "max_dimension": max_dimension},
+                         RasterVectorizeData, inputs=("image_path",))
 
 
 def main() -> None:

@@ -53,6 +53,7 @@ EXPECTED_TOOLS = {
     "mapgis_mapdb_inspect": "READ_ONLY",
     "mapgis_edge_match": "OUTPUT",
     "mapgis_layout_export": "OUTPUT",
+    "mapgis_raster_vectorize": "OUTPUT",
 }
 
 FORBIDDEN_IMPORTS = {

@@ -30,7 +30,7 @@ TOOL_NAMES = {
     "mapgis_project_clip",
     "mapgis_profile_render",
     "mapgis_generate_report",
-    "mapgis_mapdb_inspect", "mapgis_edge_match", "mapgis_layout_export",
+    "mapgis_mapdb_inspect", "mapgis_edge_match", "mapgis_layout_export", "mapgis_raster_vectorize",
 }
 
 

@@ -48,7 +48,7 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 
 ---
 
-## 工具清单（30 个）
+## 工具清单（31 个）
 
 | 工具名 | 作用 | 读/写 |
 |---|---|---|
@@ -82,10 +82,11 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 | `mapgis_contour_assign_elevation` | 按参考线法向求交排序批量重赋等高线属性高程，输出新的 `.wl` 副本 | 写（新文件） |
 | `mapgis_sample_profile` | 用剖面线与等高线交点的属性高程插值，输出距离严格递增的 JSON/CSV 序列 | 写（新文件） |
 | `mapgis_generate_layer_chart` | 按外部地层厚度表生成等比或压缩厚度映射的综合地层柱状图 PNG | 写（新文件） |
+| `mapgis_raster_vectorize` | 按颜色/灰度分层把扫描图矢量化：颜色掩膜 → 去噪 → 细化 → 折线追踪/轮廓追踪 → 化简 → 断线连接，逐层输出 `.wl`/`.wp`；源图只读 | 写（新文件） |
 
 「写（新文件）」表示默认另存新文件，不覆盖原图。三个写工具 `mapgis_update_attributes`、`mapgis_append_features`、`mapgis_delete_features` 均支持 `output_path` 与 `overwrite`；显式原地写（`overwrite=True`）会自动生成 `.bak` 备份。`mapgis_build_regions` 另有 `must_differ` 保护，输入输出路径不得相同。
 
-### v1.4 新工具（8 个）
+### v1.4 新工具（9 个）
 
 以下 JSON 均为可复制的工具调用参数；输入文件需存在，示例路径统一位于 `temp/`，请按实际副本替换文件名、字段名与坐标。除工程裁剪和接边可创建输出目录外，输出文件的父目录需已存在；默认 `overwrite=false`。
 
@@ -252,6 +253,26 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
   "format": "png",
   "dpi": 150,
   "overwrite": false
+}
+```
+
+#### `mapgis_raster_vectorize`
+
+**用途**：按颜色或灰度掩膜逐层矢量化扫描图，经过去噪、细化、追踪、化简与断线连接后输出新的 `.wl` 折线或 `.wp` 区文件；源图只读。
+
+**关键参数**：`image_path: str`、`layers: list[dict]`、`output_dir: str` 必填；`pixel_to_map: dict | None = None` 可提供像素到地图坐标的转换，不提供则输出像素坐标；`gap_tolerance: float = 0.0` 控制断线连接容差；`overwrite: bool = False`；`max_dimension: int | None = None` 可限制处理图像尺寸。每个 layer 可配置 `name`、`output_type`、颜色筛选阈值及追踪/化简参数；`output_type` 可选 `line|region`。
+
+```json
+{
+  "image_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\扫描图.png",
+  "layers": [
+    {"name": "water", "output_type": "line", "hue_min": 190, "hue_max": 250, "sat_min": 0.35, "val_min": 0.15, "simplify": 1.5, "min_length_px": 12}
+  ],
+  "output_dir": "D:\\AI Playground\\mapgis67-mcp\\temp\\矢量化输出",
+  "pixel_to_map": null,
+  "gap_tolerance": 0.0,
+  "overwrite": false,
+  "max_dimension": null
 }
 ```
 
