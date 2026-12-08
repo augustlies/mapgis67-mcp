@@ -70,20 +70,190 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 | `mapgis_clip` | 用裁剪面裁剪目标面图层并另存新的 `.wp` | 写（新文件） |
 | `mapgis_stats` | 只读统计要素的面积、长度、质心及指定属性，不写入文件 | 只读 |
 | `mapgis_spatial_join` | 按空间关系将面属性连接到点并另存新的 `.wt` | 写（新文件） |
+| `mapgis_attribute_join` | 按关键字段把明码表 `.WAT`（或已核验的 `.WB`）属性左连接到 `.WL/.WP/.WT`，未匹配行保留为 null 并计数，另存新图层 | 写（新文件） |
+| `mapgis_excel_convert` | Excel `.xlsx` ↔ MapGIS 明码表 `.WAT` 双向转换（`.WAT` 为 WAT1 自描述方言），源文件只读 | 写（新文件） |
+| `mapgis_project_clip` | 解析 `.MPJ` 后用裁剪多边形批量裁剪工程内所有矢量图层，逐层另存到新目录，原工程只读 | 写（新文件） |
+| `mapgis_profile_render` | 把剖面采样 `(距离, 高程)` 数组渲染成 PNG/SVG 剖面曲线，支持中文标题与纵轴拉伸 | 写（新文件） |
+| `mapgis_generate_report` | 按结构化章节（标题/段落/表格/图片/分页）生成 `.docx` 报告，支持模板占位符 | 写（新文件） |
+| `mapgis_mapdb_inspect` | 只读解析图库 `.DBS`：层类清单、文件条目、段表与内嵌块；未核验字段标 inferred | 只读 |
+| `mapgis_edge_match` | 相邻图幅接边：按容差与可选属性键检测/对齐跨图幅同名要素端点，`detect` 只报告、`apply` 写新副本 | 写（新文件） |
+| `mapgis_layout_export` | 按版面模型导出成品页（图框/标题/图例/比例尺/指北针/插图）为 PNG/SVG，不调用打印机驱动 | 写（新文件） |
 | `mapgis_parse_mpj` | 只读解析 `.MPJ` 工程信息与图层清单，并按三级路径回退定位图层 | 只读 |
 | `mapgis_contour_assign_elevation` | 按参考线法向求交排序批量重赋等高线属性高程，输出新的 `.wl` 副本 | 写（新文件） |
 | `mapgis_sample_profile` | 用剖面线与等高线交点的属性高程插值，输出距离严格递增的 JSON/CSV 序列 | 写（新文件） |
 | `mapgis_generate_layer_chart` | 按外部地层厚度表生成等比或压缩厚度映射的综合地层柱状图 PNG | 写（新文件） |
-| `mapgis_attribute_join` | 按关键字段把 `.WB` 属性表连接到 `.WL/.WP/.WT` 图元（非空间关系），输出新图层 | 写（新文件） |
-| `mapgis_excel_convert` | Excel 与 MapGIS 明码表（`.WAT`）双向转换 | 写（新文件） |
-| `mapgis_project_clip` | 解析 `.MPJ` 后按裁剪区批量裁剪工程内所有图层，原工程只读 | 写（新文件） |
-| `mapgis_profile_render` | 把沿线采样结果绘成剖面图 PNG/SVG，可叠加地质界线里程 | 写（新文件） |
-| `mapgis_generate_report` | 按模板与章节数据生成 Word/PDF 成果报告 | 写（新文件） |
-| `mapgis_mapdb_inspect` | 只读解析图库（`.DBS`）的分幅参数、层类与图幅清单 | 只读 |
-| `mapgis_edge_match` | 相邻图幅接边数据化：`detect` 只报匹配对，`apply` 对齐端点后写出 | 写（新文件） |
-| `mapgis_layout_export` | 按版面模型输出成图（地图框/标题/图例/比例尺/指北针），PNG 或 SVG | 写（新文件） |
 
 「写（新文件）」表示默认另存新文件，不覆盖原图。三个写工具 `mapgis_update_attributes`、`mapgis_append_features`、`mapgis_delete_features` 均支持 `output_path` 与 `overwrite`；显式原地写（`overwrite=True`）会自动生成 `.bak` 备份。`mapgis_build_regions` 另有 `must_differ` 保护，输入输出路径不得相同。
+
+### v1.4 新工具（8 个）
+
+以下 JSON 均为可复制的工具调用参数；输入文件需存在，示例路径统一位于 `temp/`，请按实际副本替换文件名、字段名与坐标。除工程裁剪和接边可创建输出目录外，输出文件的父目录需已存在；默认 `overwrite=false`。
+
+#### `mapgis_attribute_join`
+
+**用途**：以关键字段做属性左连接，将 `.WAT`（WAT1 明码表）或已核验的 `.WB` 属性挂到 `.WL/.WP/.WT`，另存新图层，不修改输入。未匹配行仍保留，连接字段为 null，并返回匹配与未匹配计数。
+
+**关键参数**：`layer_path: str`、`table_path: str`、`layer_key: str`、`table_key: str`、`output_path: str` 必填；`fields: list[str] | None = None` 选择要连接的字段；`overwrite: bool = False`。
+
+```json
+{
+  "layer_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\地质.WP",
+  "table_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\属性.WAT",
+  "layer_key": "地层代号",
+  "table_key": "代号",
+  "output_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\地质_连接.WP",
+  "fields": ["地层名称", "岩性"],
+  "overwrite": false
+}
+```
+
+#### `mapgis_excel_convert`
+
+**用途**：Excel `.xlsx` 与 `.WAT` 双向转换，源文件只读。`.WAT` 是本项目的 **WAT1 自描述明码表方言**，不宣称兼容未经核验的官方 WAT 格式。`.WB` 二进制表支持按已核验偏移读取（用于属性连接），格式不闭合时明确报错，不猜测字段或记录；本转换工具的输入输出组合仍限于 `.xlsx` ↔ `.wat`。
+
+**关键参数**：`direction: str`、`source_path: str`、`output_path: str` 必填；`direction="import"` 为 xlsx→wat，`direction="export"` 为 wat→xlsx；`sheet: int | str = 0` 可指定 Excel 工作表索引或名称；`overwrite: bool = False`。
+
+导入（xlsx→wat）：
+
+```json
+{
+  "direction": "import",
+  "source_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\属性.xlsx",
+  "output_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\属性.WAT",
+  "sheet": 0,
+  "overwrite": false
+}
+```
+
+导出（wat→xlsx）：
+
+```json
+{
+  "direction": "export",
+  "source_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\属性.WAT",
+  "output_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\属性_导出.xlsx",
+  "sheet": 0,
+  "overwrite": false
+}
+```
+
+#### `mapgis_project_clip`
+
+**用途**：解析 `.MPJ` 后，用裁剪多边形批量裁剪工程内所有矢量图层，逐层另存到新目录；原工程与源图层只读。
+
+**关键参数**：`mpj_path: str`、`clip_geometry: list[list[float]] | str`、`output_dir: str` 必填；`clip_geometry` 可以是 WKT 多边形字符串或闭合坐标点串（如 `[[0,0],[1000,0],[1000,1000],[0,1000],[0,0]]`），坐标应与图层一致；`overwrite: bool = False`。
+
+```json
+{
+  "mpj_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\example.MPJ",
+  "clip_geometry": "POLYGON ((0 0, 1000 0, 1000 1000, 0 1000, 0 0))",
+  "output_dir": "D:\\AI Playground\\mapgis67-mcp\\temp\\工程_裁剪",
+  "overwrite": false
+}
+```
+
+#### `mapgis_profile_render`
+
+**用途**：将剖面采样的距离与高程序列绘为 PNG/SVG 曲线，支持中文标题与纵轴拉伸，不修改采样数据。
+
+**关键参数**：`profile_data: list[list[float]] | list[dict] | str`、`output_path: str` 必填；数据可以是 `[[distance, elevation], ...]`、`[{"distance": 0, "elevation": 100}, ...]`，或 `mapgis_sample_profile` 产物 JSON 的路径；`format: str = "png"`（也可为 `"svg"`）；`title: str = ""`；`vertical_exaggeration: float = 1.0`；`overwrite: bool = False`。
+
+```json
+{
+  "profile_data": [[0.0, 100.0], [100.0, 120.0], [200.0, 110.0]],
+  "output_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\profile.png",
+  "format": "png",
+  "title": "地形剖面",
+  "vertical_exaggeration": 2.0,
+  "overwrite": false
+}
+```
+
+#### `mapgis_generate_report`
+
+**用途**：将结构化章节生成 `.docx` 报告，章节支持 `heading`、`paragraph`、`table`、`image`、`page_break`；可选 `.docx` 模板支持 `{{title}}`、`{{subtitle}}`、`{{sections}}` 占位符。当前不支持 PDF 输出，会明确报错。
+
+**关键参数**：`sections: list[dict]`、`output_path: str` 必填；`title: str = ""`；`subtitle: str = ""`；`template_path: str | None = None`；`format: str = "docx"`；`overwrite: bool = False`。表格用 `columns` 与 `rows`，图片用 `path` 与可选 `width_cm`。
+
+```json
+{
+  "sections": [
+    {"type": "heading", "text": "采样成果", "level": 1},
+    {"type": "paragraph", "text": "本报告汇总剖面采样结果。"},
+    {"type": "table", "columns": ["距离", "高程"], "rows": [[0, 100], [100, 120]]},
+    {"type": "page_break"},
+    {"type": "paragraph", "text": "数据已核验。"}
+  ],
+  "output_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\report.docx",
+  "title": "剖面成果报告",
+  "subtitle": "采样数据汇总",
+  "template_path": null,
+  "format": "docx",
+  "overwrite": false
+}
+```
+
+#### `mapgis_mapdb_inspect`
+
+**用途**：只读解析图库 `.DBS`，返回层类清单、文件条目、段表与内嵌块，未核验字段标记为 `inferred`。返回不含比例尺、坐标系或范围：这些字段在蓝图中尚未定位，不推测补齐。
+
+**关键参数**：仅 `dbs_path: str` 必填；不写文件。
+
+```json
+{
+  "dbs_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\图库.DBS"
+}
+```
+
+#### `mapgis_edge_match`
+
+**用途**：按容差和可选属性键，检测或对齐相邻图幅中跨图幅同名要素的端点。`mode="detect"` 只报告，不写文件；`mode="apply"` 对齐后写新副本，源文件只读。
+
+**关键参数**：`layer_paths: list[str]`、`tolerance: float` 必填；`output_path: str | None = None`（**apply 时必填，且是目录，不是文件路径**）；`key_field: str | None = None`；`mode: str = "detect"`；`overwrite: bool = False`。检测时可将下面示例的 `mode` 改为 `"detect"`，并省略 `output_path`。
+
+```json
+{
+  "layer_paths": [
+    "D:\\AI Playground\\mapgis67-mcp\\temp\\西幅.WL",
+    "D:\\AI Playground\\mapgis67-mcp\\temp\\东幅.WL"
+  ],
+  "tolerance": 0.2,
+  "output_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\接边输出",
+  "key_field": null,
+  "mode": "apply",
+  "overwrite": false
+}
+```
+
+#### `mapgis_layout_export`
+
+**用途**：按版面模型导出 PNG/SVG 成品页，支持图框、标题、图例、比例尺、指北针和插图，不调用打印机驱动。
+
+**关键参数**：`layout: dict`、`output_path: str` 必填；`format: str = "png"`（也可为 `"svg"`）；`dpi: int = 150`；`overwrite: bool = False`。`layout.page` 定义页面，`layout.elements` 定义元素；位置与尺寸单位为毫米，原点在页面左上角。`map_frame.layers` 需指向有要素的图层，`bbox` 应替换为实际坐标范围。
+
+```json
+{
+  "layout": {
+    "page": {"size": "A4", "margin_mm": 10},
+    "elements": [
+      {
+        "type": "map_frame",
+        "x_mm": 10,
+        "y_mm": 25,
+        "width_mm": 190,
+        "height_mm": 250,
+        "bbox": [0, 0, 1000, 1000],
+        "layers": ["D:\\AI Playground\\mapgis67-mcp\\temp\\地质.WP"]
+      },
+      {"type": "text", "text": "地质成果图", "x_mm": 10, "y_mm": 10, "font_size": 16}
+    ]
+  },
+  "output_path": "D:\\AI Playground\\mapgis67-mcp\\temp\\layout.png",
+  "format": "png",
+  "dpi": 150,
+  "overwrite": false
+}
+```
 
 ### v1.3 新工具（4 个）
 
@@ -184,6 +354,10 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 - **等高线批量赋高程**：按参考线/顺序重赋属性高程并输出新 `.wl`
 - **剖面采样**：沿剖面线插值属性高程并输出 JSON/CSV
 - **地层柱状图**：按外部厚度表生成综合地层柱状图 PNG
+- **属性连接与表格互转**：按关键字段左连接 `.WAT` / 已核验 `.WB` 属性，Excel `.xlsx` ↔ WAT1 明码表双向转换
+- **工程级裁剪与图库解析**：按多边形逐层裁剪 `.MPJ` 矢量图层并另存；只读解析 `.DBS` 层类、文件条目、段表与内嵌块
+- **剖面成图与报告**：采样序列 → PNG/SVG 剖面曲线，结构化章节与模板 → `.docx` 报告
+- **接边与版面导出**：跨图幅端点检测/对齐并另存副本，版面模型 → PNG/SVG 成品页
 
 ### 原生拓扑造区（双工作区方案，`tol>=0.2` 可用）
 
