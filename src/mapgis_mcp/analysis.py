@@ -1574,3 +1574,429 @@ __all__ = [
     "clean_attributes",
     "update_geometry",
 ]
+
+
+def attribute_join(
+    layer_path: str | Path,
+    table_path: str | Path,
+    layer_key: str,
+    table_key: str,
+    output_path: str | Path,
+    *,
+    fields: Sequence[str] | None = None,
+    overwrite: bool = False,
+) -> dict[str, Any]:
+    from .attribute_table import read_table
+    from .native_writer import backup_before_replace
+
+    source = _require_input(layer_path, "layer_path")
+    shape_type, _metadata, _bbox, gdf = _open_layer(str(source))
+
+    def resolve(name: str, available: Sequence[str], label: str) -> str:
+        for candidate in available:
+            if str(candidate).casefold() == str(name).casefold():
+                return candidate
+        raise _invalid(f"{label} does not exist: {name}", f"Available fields: {', '.join(map(str, available))}")
+
+    def normalize(value: Any) -> str | None:
+        if value is None or pd.isna(value):
+            return None
+        text = str(value).strip()
+        if not text or text.casefold() == "null":
+            return None
+        try:
+            number = float(text)
+            return str(int(number)) if math.isfinite(number) and number.is_integer() else repr(number)
+        except (ValueError, OverflowError):
+            return text
+
+    layer_key_resolved = resolve(layer_key, list(gdf.columns), "layer_key")
+    table_fields, rows = read_table(table_path)
+    names = [field["name"] for field in table_fields]
+    table_key_resolved = resolve(table_key, names, "table_key")
+    key_index = names.index(table_key_resolved)
+    selected = [name for name in names if name != table_key_resolved] if fields is None else [resolve(name, names, "field") for name in fields]
+    if table_key_resolved in selected or len(set(selected)) != len(selected):
+        raise _invalid("fields must be distinct and must not contain table_key")
+    lookup = {}
+    for row in rows:
+        key = normalize(row[key_index])
+        if key is None:
+            continue
+        if key in lookup:
+            raise _invalid(f"table_key has duplicate values: {key}")
+        lookup[key] = row
+    occupied = {str(name).casefold() for name in gdf.columns}
+    added_fields, renamed = [], {}
+    for name in selected:
+        new_name = name
+        counter = 2
+        while new_name.casefold() in occupied:
+            new_name = f"{name}_{counter}"
+            counter += 1
+        occupied.add(new_name.casefold())
+        added_fields.append(new_name)
+        if new_name != name:
+            renamed[name] = new_name
+    matched_rows = [lookup.get(normalize(value)) for value in gdf[layer_key_resolved]]
+    joined_gdf = gdf.copy()
+    for name, new_name in zip(selected, added_fields):
+        column_index = names.index(name)
+        joined_gdf[new_name] = pd.Series(
+            [row[column_index] if row is not None else None for row in matched_rows],
+            index=gdf.index, dtype=object,
+        )
+    output = _require_output(output_path, inputs=(source,), overwrite=overwrite, suffix=source.suffix.lower())
+    if _same_path(output, Path(table_path)):
+        raise _invalid("output_path must not be the same file as table_path")
+    kind = _resolve_kind(shape_type, joined_gdf)
+    if output.exists():
+        backup_before_replace(output)
+    _write_native(joined_gdf, output, kind)
+    matched = sum(row is not None for row in matched_rows)
+    return {
+        "output_path": str(output), "layer_path": str(source), "table_path": str(table_path),
+        "layer_key": layer_key_resolved, "table_key": table_key_resolved,
+        "total": int(len(gdf)), "matched": int(matched), "unmatched": int(len(gdf) - matched),
+        "added_fields": added_fields, "renamed": renamed, "table_rows": int(len(rows)),
+    }
+
+
+def excel_convert(
+    direction: str,
+    source_path: str | Path,
+    output_path: str | Path,
+    *,
+    sheet: int | str = 0,
+    overwrite: bool = False,
+) -> dict[str, Any]:
+    from datetime import date, datetime
+    from tempfile import NamedTemporaryFile
+
+    from openpyxl import Workbook, load_workbook
+
+    from .attribute_table import read_wat, write_wat
+    from .native_writer import backup_before_replace
+
+    source = Path(source_path).resolve()
+    if not source.is_file():
+        raise _invalid(f"source_path does not exist or is not a file: {source}")
+    suffixes = (source.suffix.lower(), Path(output_path).suffix.lower())
+    inferred = {(".xlsx", ".wat"): "import", (".wat", ".xlsx"): "export"}.get(suffixes)
+    if direction == "auto":
+        direction = inferred
+    if direction not in {"import", "export"} or direction != inferred:
+        raise _invalid("direction and source/output suffixes must match import (.xlsx to .wat) or export (.wat to .xlsx)")
+    output = _require_output(output_path, inputs=(source,), overwrite=overwrite, suffix=".wat" if direction == "import" else ".xlsx")
+    if direction == "import":
+        workbook = load_workbook(source, read_only=True)
+        try:
+            if isinstance(sheet, int) and not isinstance(sheet, bool) and 0 <= sheet < len(workbook.worksheets):
+                worksheet = workbook.worksheets[sheet]
+            elif isinstance(sheet, str) and sheet in workbook.sheetnames:
+                worksheet = workbook[sheet]
+            else:
+                raise _invalid(f"Unknown worksheet: {sheet}")
+            iterator = worksheet.iter_rows(values_only=True)
+            header = next(iterator, ())
+            names = [str(value).strip() if value is not None else "" for value in header]
+            if not names or any(not name for name in names) or len(set(names)) != len(names):
+                raise _invalid("Excel header must contain distinct non-empty field names")
+            values = list(iterator)
+        finally:
+            workbook.close()
+        fields = []
+        for index, name in enumerate(names):
+            column = [row[index] for row in values if row[index] is not None]
+            if any(isinstance(value, (date, datetime)) for value in column):
+                kind = "date"
+            elif column and all(isinstance(value, (int, float)) and not isinstance(value, bool) for value in column):
+                kind = "int32" if all(float(value).is_integer() for value in column) else "f64"
+            else:
+                kind = "str"
+            length = max([30] + [len(str(value).encode("gb18030")) for value in column])
+            fields.append({"name": name, "type": kind, "length": length, "decimals": 0})
+        rows = [
+            [None if value is None else value.strftime("%Y-%m-%d") if isinstance(value, (date, datetime)) else str(value) for value in row]
+            for row in values
+        ]
+        backup = backup_before_replace(output) if output.exists() else None
+        write_wat(output, fields, rows)
+    else:
+        fields, rows = read_wat(source)
+        workbook = Workbook()
+        worksheet = workbook.active
+        for index, field in enumerate(fields, 1):
+            cell = worksheet.cell(1, index, field["name"])
+            cell.data_type = "s"
+        for row_index, row in enumerate(rows, 2):
+            for column_index, (field, value) in enumerate(zip(fields, row), 1):
+                if value is None:
+                    worksheet.cell(row_index, column_index).number_format = "@"
+                    continue
+                kind = field["type"]
+                try:
+                    converted = value if kind in {"str", "date"} else int(value) if kind in {"uint8", "uint16", "int32"} else float(value)
+                except (ValueError, OverflowError):
+                    raise _invalid(f"Invalid {kind} value for field {field['name']}: {value}") from None
+                cell = worksheet.cell(row_index, column_index, converted)
+                if kind in {"str", "date"}:
+                    cell.data_type = "s"
+        temp_path = None
+        try:
+            with NamedTemporaryFile(dir=output.parent, prefix=f".{output.name}.", suffix=".tmp", delete=False) as stream:
+                temp_path = Path(stream.name)
+            workbook.save(temp_path)
+            backup = backup_before_replace(output) if output.exists() else None
+            os.replace(temp_path, output)
+        finally:
+            workbook.close()
+            if temp_path and temp_path.exists():
+                temp_path.unlink()
+    return {
+        "direction": direction, "source_path": str(source), "output_path": str(output),
+        "sheet": sheet, "fields": int(len(fields)), "rows": int(len(rows)),
+        "backup_path": str(backup) if backup is not None and backup.exists() else None,
+    }
+
+
+def project_clip(
+    mpj_path: str | Path,
+    clip_geometry: str | Sequence[Sequence[float]],
+    output_dir: str | Path,
+    *,
+    overwrite: bool = False,
+) -> dict[str, Any]:
+    from .mpj_parser import parse_mpj
+    from .native_writer import backup_before_replace
+
+    mpj = parse_mpj(mpj_path)
+    layers = mpj["layers"]
+    try:
+        if isinstance(clip_geometry, str):
+            text = clip_geometry.lstrip()
+            if text.upper().startswith(("POLYGON", "MULTIPOLYGON")):
+                clip = shapely_wkt.loads(text)
+            else:
+                import ast
+                import json
+
+                try:
+                    coordinates = json.loads(text)
+                except json.JSONDecodeError:
+                    coordinates = ast.literal_eval(text)
+                if len(coordinates) < 3 or any(len(point) != 2 for point in coordinates):
+                    raise ValueError("clip_geometry requires at least three [x, y] points")
+                clip = Polygon(coordinates)
+        else:
+            coordinates = list(clip_geometry)
+            if len(coordinates) < 3 or any(len(point) != 2 for point in coordinates):
+                raise ValueError("clip_geometry requires at least three [x, y] points")
+            clip = Polygon(coordinates)
+        if (not isinstance(clip, (Polygon, MultiPolygon)) or not clip.is_valid
+                or not math.isfinite(clip.area) or clip.area <= 0):
+            raise ValueError("clip_geometry must be a valid polygon with positive area")
+    except Exception as exc:
+        raise _invalid(f"Invalid clip_geometry: {exc}") from None
+
+    output_directory = Path(output_dir)
+    if not output_directory.is_absolute():
+        raise _invalid("output_dir must be an absolute path")
+    output_directory = output_directory.resolve()
+    roots = os.environ.get("MAPGIS_MCP_WORKSPACES", "")
+    if roots:
+        first_root = Path(roots.split(os.pathsep)[0]).resolve()
+        try:
+            contained = os.path.normcase(os.path.commonpath([first_root, output_directory])) == os.path.normcase(str(first_root))
+        except ValueError:
+            contained = False
+        if not contained:
+            raise _invalid("output_dir must be inside the first MAPGIS_MCP_WORKSPACES root")
+    if output_directory.exists() and not output_directory.is_dir():
+        raise _invalid("output_dir must be a directory")
+    output_directory.mkdir(parents=True, exist_ok=True)
+    sources = [Path(layer["resolved_path"]).resolve() for layer in layers if layer.get("resolved_path")]
+    sources.append(Path(mpj_path).resolve())
+    result = {
+        "mpj_path": str(Path(mpj_path).resolve()), "output_dir": str(output_directory),
+        "clip_area": float(clip.area), "total": len(layers),
+        "succeeded": 0, "failed": 0, "skipped": 0, "empty": 0, "layers": [],
+    }
+
+    def line_parts(geometry):
+        if geometry is None or geometry.is_empty:
+            return []
+        if isinstance(geometry, LineString):
+            return [geometry] if geometry.length > 0 else []
+        if geometry.geom_type in {"MultiLineString", "GeometryCollection"}:
+            return [part for member in geometry.geoms for part in line_parts(member)]
+        return []
+
+    for layer in layers:
+        resolved = layer.get("resolved_path")
+        entry = {
+            "name": Path(resolved or layer.get("path") or "").name,
+            "type": layer.get("type", "unknown"), "status": "skipped",
+            "output_path": None, "feature_count": 0, "error": None,
+        }
+        try:
+            if layer.get("status") != "open" or resolved is None:
+                entry["error"] = "layer not found"
+            elif layer.get("type") not in {"line", "point", "region"}:
+                entry["error"] = "unsupported layer type"
+            else:
+                shape_type, _, _, source_gdf = _open_layer(str(resolved))
+                kind = _resolve_kind(shape_type, source_gdf)
+                positions = []
+                geometries = []
+                for position, geometry in enumerate(source_gdf.geometry):
+                    if geometry is None or geometry.is_empty:
+                        continue
+                    if kind == "point":
+                        pieces = [geometry] if clip.contains(geometry) or clip.intersects(geometry) else []
+                    else:
+                        intersection = geometry.intersection(clip)
+                        if kind == "polygon":
+                            polygons = [part for part in _polygon_parts(intersection) if part.area > 0]
+                            pieces = ([polygons[0] if len(polygons) == 1 else MultiPolygon(polygons)]
+                                      if polygons else [])
+                        else:
+                            pieces = line_parts(intersection)
+                    for piece in pieces:
+                        positions.append(position)
+                        geometries.append(piece)
+                if not geometries:
+                    entry["status"] = "empty"
+                else:
+                    output = output_directory / Path(resolved).name
+                    if any(_same_path(output, source) for source in sources):
+                        raise _invalid("Output must not replace a source layer or project")
+                    if output.exists() and not overwrite:
+                        raise MapGISError("ERR_OUTPUT_EXISTS", f"ERR_OUTPUT_EXISTS: {output}")
+                    result_gdf = source_gdf.iloc[positions].copy().reset_index(drop=True)
+                    result_gdf.geometry = geometries
+                    if output.exists():
+                        backup_before_replace(output)
+                    _atomic_write_native(result_gdf, output, geometry_type=kind.upper())
+                    entry.update(status="succeeded", output_path=str(output), feature_count=len(result_gdf))
+        except Exception as exc:
+            entry.update(status="failed", error=str(exc)[:300])
+        result[entry["status"]] += 1
+        result["layers"].append(entry)
+    return result
+
+
+def profile_render(
+    profile_data: Sequence[Sequence[float]] | Sequence[dict] | str | Path,
+    output_path: str | Path,
+    *,
+    format: str = "png",
+    title: str = "",
+    vertical_exaggeration: float = 1.0,
+    overwrite: bool = False,
+) -> dict[str, Any]:
+    import json
+    import tempfile
+
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
+    from matplotlib.font_manager import FontProperties
+    import matplotlib
+
+    from .chart_generator import ChartError, _cjk_font
+    from .native_writer import backup_before_replace
+
+    if format not in {"png", "svg"}:
+        raise _invalid("format must be png or svg")
+    if Path(output_path).suffix.lower() != "." + format:
+        raise _invalid("output_path suffix must match format")
+    source = None
+    try:
+        data = profile_data
+        if isinstance(data, (str, Path)):
+            source = Path(data).resolve()
+            data = json.loads(source.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            data = data["profile"]
+        points = []
+        for point in data:
+            if isinstance(point, dict):
+                distance, elevation = point["distance"], point["elevation"]
+            else:
+                distance, elevation = point
+            pair = float(distance), float(elevation)
+            if not all(math.isfinite(value) for value in pair):
+                raise ValueError("profile points must be finite")
+            points.append(pair)
+        if not points:
+            raise ValueError("profile_data requires at least one point")
+        points.sort(key=lambda point: point[0])
+        unique_points = {}
+        for distance, elevation in points:
+            unique_points.setdefault(distance, elevation)
+        points = list(unique_points.items())
+        vertical_exaggeration = float(vertical_exaggeration)
+        if not math.isfinite(vertical_exaggeration) or vertical_exaggeration <= 0:
+            raise ValueError("vertical_exaggeration must be finite and positive")
+    except (ValueError, TypeError, KeyError, OSError) as exc:
+        raise _invalid(f"Invalid profile_data or vertical_exaggeration: {exc}") from None
+    output = _require_output(output_path, inputs=(), overwrite=overwrite, suffix="." + format)
+    if source is not None and _same_path(output, source):
+        raise _invalid("output_path must not replace the input JSON")
+    try:
+        font = _cjk_font()
+    except ChartError as exc:
+        if exc.code != "ERR_NO_CJK_FONT":
+            raise
+        if not title.isascii():
+            raise MapGISError(
+                "ERR_NO_CJK_FONT", "No CJK font available for the profile title",
+                "Install a Chinese font (e.g. Microsoft YaHei) or pass an ASCII title.",
+            ) from None
+        font = None
+    font_options = ({"fontfamily": font} if font else {
+        "fontproperties": FontProperties(fname=str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf"))
+    })
+    figure = Figure(figsize=(10, 5), dpi=150)
+    FigureCanvasAgg(figure)
+    axis = figure.subplots()
+    distances, elevations = zip(*points)
+    if len(points) == 1:
+        axis.scatter(distances, elevations, color="#405D50")
+        axis.annotate("\u5355\u70b9\u5256\u9762" if font else "Single-point profile", points[0],
+                      xytext=(0, 24), textcoords="offset points", **font_options)
+    else:
+        axis.plot(distances, elevations, color="#405D50", linewidth=1.8)
+    axis.set_aspect(vertical_exaggeration, adjustable="datalim")
+    axis.set_xlabel("\u8ddd\u79bb (m)" if font else "Distance (m)", **font_options)
+    axis.set_ylabel("\u9ad8\u7a0b (m)" if font else "Elevation (m)", **font_options)
+    axis.set_title(title, **font_options)
+    axis.grid(True, alpha=0.3)
+    key_points = dict.fromkeys([points[0], points[-1], min(points, key=lambda point: point[1]),
+                               max(points, key=lambda point: point[1])])
+    for distance, elevation in key_points:
+        axis.annotate(f"({distance:g}, {elevation:g})", (distance, elevation),
+                      xytext=(5, 7), textcoords="offset points", fontsize=8, **font_options)
+    figure.tight_layout()
+    image_size = [int(figure.get_figwidth() * figure.dpi), int(figure.get_figheight() * figure.dpi)]
+    temp_path = None
+    backup = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=output.parent, prefix=f".{output.name}.", suffix=".tmp", delete=False) as stream:
+            temp_path = Path(stream.name)
+        figure.savefig(temp_path, format=format)
+        if output.exists():
+            backup = backup_before_replace(output)
+        os.replace(temp_path, output)
+    finally:
+        figure.clear()
+        if temp_path is not None and temp_path.exists():
+            temp_path.unlink()
+    return {
+        "output_path": str(output), "format": format, "point_count": len(points),
+        "distance_range": [float(min(distances)), float(max(distances))],
+        "elevation_range": [float(min(elevations)), float(max(elevations))],
+        "vertical_exaggeration": vertical_exaggeration, "title": title,
+        "image_size": image_size,
+        "backup_path": str(backup) if backup is not None else None,
+    }

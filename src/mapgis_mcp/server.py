@@ -20,6 +20,9 @@ from .models import (
     ExportFormat, Feature, JobStatusData, LayerInfoData, QueryData, RegionBuildData,
     ReprojectData, ToolResult, TopologyCheckData, TopologyRule, UpdateData, EngineRegionBuildData,
     ParseMpjData, ContourAssignData, SampleProfileData, ChartData,
+    AttributeJoinData, ExcelConvertData,
+    ProjectClipData, ProfileRenderData, ReportData, MapdbInspectData,
+    EdgeMatchData, LayoutExportData,
 )
 from .path_policy import validate_workspace_path
 
@@ -403,6 +406,125 @@ async def mapgis_generate_layer_chart(
         "columns": columns, "legend_source": legend_source, "overwrite": overwrite, "dpi": dpi,
     }
     return await execute("mapgis.generate_layer_chart", params, ChartData, outputs=("output_path",))
+
+
+@server.tool(annotations=OUTPUT, description="按关键字段把明码表(.WAT)属性左连接到 .WL/.WP/.WT，未匹配行保留并计空，另存新图层，不修改原图。")
+async def mapgis_attribute_join(
+    layer_path: str,
+    table_path: str,
+    layer_key: str,
+    table_key: str,
+    output_path: str,
+    fields: list[str] | None = None,
+    overwrite: bool = False,
+) -> ToolResult[AttributeJoinData]:
+    return await execute("mapgis.attribute_join",
+                         {"layer_path": layer_path, "table_path": table_path, "layer_key": layer_key,
+                          "table_key": table_key, "output_path": output_path, "fields": fields,
+                          "overwrite": overwrite},
+                         AttributeJoinData, inputs=("layer_path", "table_path"), outputs=("output_path",))
+
+
+@server.tool(annotations=OUTPUT, description="Excel(.xlsx) 与 MapGIS 明码表(.WAT) 双向转换，源文件只读，输出走 overwrite/.bak。")
+async def mapgis_excel_convert(
+    direction: str,
+    source_path: str,
+    output_path: str,
+    sheet: int | str = 0,
+    overwrite: bool = False,
+) -> ToolResult[ExcelConvertData]:
+    return await execute("mapgis.excel_convert",
+                         {"direction": direction, "source_path": source_path, "output_path": output_path,
+                          "sheet": sheet, "overwrite": overwrite},
+                         ExcelConvertData, inputs=("source_path",), outputs=("output_path",))
+
+
+@server.tool(annotations=OUTPUT, description="")
+async def mapgis_project_clip(
+    mpj_path: str,
+    clip_geometry: list[list[float]] | str,
+    output_dir: str,
+    overwrite: bool = False,
+) -> ToolResult[ProjectClipData]:
+    return await execute("mapgis.project_clip",
+                         {"mpj_path": mpj_path, "clip_geometry": clip_geometry,
+                          "output_dir": output_dir, "overwrite": overwrite},
+                         ProjectClipData, inputs=("mpj_path",))
+
+
+@server.tool(annotations=OUTPUT, description="")
+async def mapgis_profile_render(
+    profile_data: list[list[float]] | list[dict] | str,
+    output_path: str,
+    format: str = "png",
+    title: str = "",
+    vertical_exaggeration: float = 1.0,
+    overwrite: bool = False,
+) -> ToolResult[ProfileRenderData]:
+    return await execute("mapgis.profile_render",
+                         {"profile_data": profile_data, "output_path": output_path, "format": format,
+                          "title": title, "vertical_exaggeration": vertical_exaggeration,
+                          "overwrite": overwrite},
+                         ProfileRenderData, outputs=("output_path",))
+
+@server.tool(annotations=OUTPUT, description="按结构化章节（标题/段落/表格/图片/分页）生成 .docx 报告，支持模板占位符，输出走 overwrite/.bak。")
+async def mapgis_generate_report(
+    sections: list[dict],
+    output_path: str,
+    title: str = "",
+    subtitle: str = "",
+    template_path: str | None = None,
+    format: str = "docx",
+    overwrite: bool = False,
+) -> ToolResult[ReportData]:
+    return await execute("mapgis.generate_report",
+                         {"sections": sections, "output_path": output_path, "title": title,
+                          "subtitle": subtitle, "template_path": template_path,
+                          "format": format, "overwrite": overwrite},
+                         ReportData, outputs=("output_path",))
+
+
+@server.tool(annotations=READ_ONLY, description="只读解析 MapGIS 图库 .DBS：层类清单、文件条目、段表与内嵌块；未核验字段标注 inferred，不写文件。")
+async def mapgis_mapdb_inspect(dbs_path: str) -> ToolResult[MapdbInspectData]:
+    return await execute("mapgis.mapdb_inspect", {"dbs_path": dbs_path},
+                         MapdbInspectData, inputs=("dbs_path",))
+
+@server.tool(annotations=OUTPUT, description="相邻图幅接边：按容差与可选属性键检测/对齐跨图幅同名要素端点，detect 只报告，apply 写新副本，源文件只读。")
+async def mapgis_edge_match(
+    layer_paths: list[str],
+    tolerance: float,
+    output_path: str | None = None,
+    key_field: str | None = None,
+    mode: str = "detect",
+    overwrite: bool = False,
+) -> ToolResult[EdgeMatchData]:
+    checked = [str(validate_workspace_path(path)) for path in layer_paths]
+    output_dir = None
+    if output_path is not None:
+        # Validate the directory inside the workspace using a non-existent child path;
+        # validate_workspace_path treats existing directories as invalid file outputs.
+        directory = Path(output_path).expanduser()
+        checked_child = validate_workspace_path(str(directory / ".edge-match-output"), output=True)
+        output_dir = str(checked_child.parent)
+    return await execute("mapgis.edge_match",
+                         {"layer_paths": checked, "tolerance": tolerance,
+                          "output_path": output_dir, "key_field": key_field,
+                          "mode": mode, "overwrite": overwrite},
+                         EdgeMatchData)
+
+
+@server.tool(annotations=OUTPUT, description="按版面模型导出成品页（图框/标题/图例/比例尺/指北针/插图）为 PNG/SVG，不调用打印机驱动。")
+async def mapgis_layout_export(
+    layout: dict,
+    output_path: str,
+    format: str = "png",
+    dpi: int = 150,
+    overwrite: bool = False,
+) -> ToolResult[LayoutExportData]:
+    return await execute("mapgis.layout_export",
+                         {"layout": layout, "output_path": output_path,
+                          "format": format, "dpi": dpi, "overwrite": overwrite},
+                         LayoutExportData, outputs=("output_path",))
 
 
 def main() -> None:

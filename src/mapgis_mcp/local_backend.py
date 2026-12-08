@@ -933,6 +933,12 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
         )
         return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
 
+    if method == "mapgis.mapdb_inspect":
+        from .mapdb_parser import inspect_dbs
+
+        return {"simulated": False, "status": "succeeded", "backend": "mapdb",
+                "data": inspect_dbs(params["dbs_path"])}
+
     if method == "mapgis.parse_mpj":
         from .mpj_parser import parse_mpj
 
@@ -984,6 +990,42 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
         )
         return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
 
+    if method == "mapgis.attribute_join":
+        from .analysis import attribute_join
+
+        data = attribute_join(
+            params["layer_path"], params["table_path"], params["layer_key"], params["table_key"],
+            params["output_path"], fields=params.get("fields"),
+            overwrite=bool(params.get("overwrite", False)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
+
+    if method == "mapgis.excel_convert":
+        from .analysis import excel_convert
+
+        data = excel_convert(
+            params["direction"], params["source_path"], params["output_path"],
+            sheet=params.get("sheet", 0), overwrite=bool(params.get("overwrite", False)),
+        )
+        return {"simulated": False, "status": "succeeded", "backend": "openpyxl", "data": data}
+
+    if method == "mapgis.project_clip":
+        from .analysis import project_clip
+
+        data = project_clip(params["mpj_path"], params["clip_geometry"], params["output_dir"],
+                            overwrite=bool(params.get("overwrite", False)))
+        return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
+
+    if method == "mapgis.profile_render":
+        from .analysis import profile_render
+
+        data = profile_render(params["profile_data"], params["output_path"],
+                              format=params.get("format", "png"),
+                              title=params.get("title", ""),
+                              vertical_exaggeration=float(params.get("vertical_exaggeration", 1.0)),
+                              overwrite=bool(params.get("overwrite", False)))
+        return {"simulated": False, "status": "succeeded", "backend": "matplotlib", "data": data}
+
     if method == "mapgis.generate_layer_chart":
         from .chart_generator import generate_layer_chart
 
@@ -1001,6 +1043,41 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
                 },
             }
         return {"simulated": False, "status": "succeeded", "backend": "matplotlib", "data": payload}
+
+    if method == "mapgis.edge_match":
+        from .edge_match import edge_match
+
+        data = edge_match(params["layer_paths"], float(params["tolerance"]),
+                          params.get("output_path"),
+                          key_field=params.get("key_field"), mode=params.get("mode", "detect"),
+                          overwrite=bool(params.get("overwrite", False)))
+        return {"simulated": False, "status": "succeeded", "backend": "shapely", "data": data}
+
+    if method == "mapgis.layout_export":
+        from .layout_export import layout_export
+
+        data = layout_export(params["layout"], params["output_path"],
+                             format=params.get("format", "png"), dpi=params.get("dpi", 150),
+                             overwrite=bool(params.get("overwrite", False)))
+        return {"simulated": False, "status": "succeeded", "backend": "matplotlib", "data": data}
+
+    if method == "mapgis.generate_report":
+        from .report_generator import generate_report
+
+        result = generate_report(**params)
+        payload = {key: value for key, value in result.items() if key not in {"status", "error"}}
+        if result.get("status") != "success":
+            error = result.get("error") or {}
+            return {
+                "simulated": False, "status": "failed", "backend": "python-docx",
+                "data": payload,
+                "error": {
+                    "code": str(error.get("code") or "ERR_REPORT_GENERATION"),
+                    "message": str(error.get("message") or "Report generation failed"),
+                    "hint": "Check the section list, template path, output suffix, and overwrite flag.",
+                },
+            }
+        return {"simulated": False, "status": "succeeded", "backend": "python-docx", "data": payload}
 
     raise MapGISError("ERR_INVALID_ARGUMENT", f"Unknown method '{method}'")
 

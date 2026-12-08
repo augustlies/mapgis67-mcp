@@ -48,7 +48,7 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 
 ---
 
-## 工具清单（22 个）
+## 工具清单（30 个）
 
 | 工具名 | 作用 | 读/写 |
 |---|---|---|
@@ -74,6 +74,14 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 | `mapgis_contour_assign_elevation` | 按参考线法向求交排序批量重赋等高线属性高程，输出新的 `.wl` 副本 | 写（新文件） |
 | `mapgis_sample_profile` | 用剖面线与等高线交点的属性高程插值，输出距离严格递增的 JSON/CSV 序列 | 写（新文件） |
 | `mapgis_generate_layer_chart` | 按外部地层厚度表生成等比或压缩厚度映射的综合地层柱状图 PNG | 写（新文件） |
+| `mapgis_attribute_join` | 按关键字段把 `.WB` 属性表连接到 `.WL/.WP/.WT` 图元（非空间关系），输出新图层 | 写（新文件） |
+| `mapgis_excel_convert` | Excel 与 MapGIS 明码表（`.WAT`）双向转换 | 写（新文件） |
+| `mapgis_project_clip` | 解析 `.MPJ` 后按裁剪区批量裁剪工程内所有图层，原工程只读 | 写（新文件） |
+| `mapgis_profile_render` | 把沿线采样结果绘成剖面图 PNG/SVG，可叠加地质界线里程 | 写（新文件） |
+| `mapgis_generate_report` | 按模板与章节数据生成 Word/PDF 成果报告 | 写（新文件） |
+| `mapgis_mapdb_inspect` | 只读解析图库（`.DBS`）的分幅参数、层类与图幅清单 | 只读 |
+| `mapgis_edge_match` | 相邻图幅接边数据化：`detect` 只报匹配对，`apply` 对齐端点后写出 | 写（新文件） |
+| `mapgis_layout_export` | 按版面模型输出成图（地图框/标题/图例/比例尺/指北针），PNG 或 SVG | 写（新文件） |
 
 「写（新文件）」表示默认另存新文件，不覆盖原图。三个写工具 `mapgis_update_attributes`、`mapgis_append_features`、`mapgis_delete_features` 均支持 `output_path` 与 `overwrite`；显式原地写（`overwrite=True`）会自动生成 `.bak` 备份。`mapgis_build_regions` 另有 `must_differ` 保护，输入输出路径不得相同。
 

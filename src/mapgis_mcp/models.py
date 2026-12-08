@@ -340,3 +340,158 @@ class ChartData(BaseModel):
     legend_source: str = "hardcoded"
     warnings: list[str] = Field(default_factory=list)
     backup_path: str | None = None
+
+
+class AttributeJoinData(BaseModel):
+    output_path: str = ""
+    layer_path: str = ""
+    table_path: str = ""
+    layer_key: str = ""
+    table_key: str = ""
+    total: int = 0
+    matched: int = 0
+    unmatched: int = 0
+    added_fields: list[str] = Field(default_factory=list)
+    renamed: dict[str, str] = Field(default_factory=dict)
+    table_rows: int = 0
+
+
+class ExcelConvertData(BaseModel):
+    direction: str = ""
+    source_path: str = ""
+    output_path: str = ""
+    sheet: int | str = 0
+    fields: int = 0
+    rows: int = 0
+    backup_path: str | None = None
+
+
+class ClipLayerResult(BaseModel):
+    name: str = ""
+    type: str = "unknown"
+    status: str = "skipped"
+    output_path: str | None = None
+    feature_count: int = 0
+    error: str | None = None
+
+
+class ProjectClipData(BaseModel):
+    mpj_path: str = ""
+    output_dir: str = ""
+    clip_area: float = 0.0
+    total: int = 0
+    succeeded: int = 0
+    failed: int = 0
+    skipped: int = 0
+    empty: int = 0
+    layers: list[ClipLayerResult] = Field(default_factory=list)
+
+
+class ProfileRenderData(BaseModel):
+    output_path: str = ""
+    format: str = "png"
+    point_count: int = 0
+    distance_range: list[float] = Field(default_factory=list)
+    elevation_range: list[float] = Field(default_factory=list)
+    vertical_exaggeration: float = 1.0
+    title: str = ""
+    image_size: list[int] = Field(default_factory=list)
+    backup_path: str | None = None
+
+
+class ReportData(BaseModel):
+    output_path: str = ""
+    format: str = "docx"
+    section_count: int = 0
+    image_count: int = 0
+    table_count: int = 0
+    file_size: int = 0
+    template_used: bool = False
+    warnings: list[str] = Field(default_factory=list)
+
+
+class MapdbLayerClass(BaseModel):
+    name: str = ""
+    index: int = 0
+    offset: int = 0
+    inferred_extra: bool = True
+
+
+class MapdbSection(BaseModel):
+    index: int = 0
+    start: int = 0
+    len: int = 0
+
+
+class MapdbFileRow(BaseModel):
+    index: int = 0
+    filename: str = ""
+    metadata_hex: str = ""
+    metadata_inferred: bool = True
+
+
+class MapdbSheetSpan(BaseModel):
+    index: int = 0
+    offset: int = 0
+    head_ascii: str = ""
+    inferred: bool = True
+    anomaly: str | None = None
+
+
+class MapdbHeaderInfo(BaseModel):
+    header_const: dict = Field(default_factory=dict)
+
+
+class MapdbInspectData(BaseModel):
+    dbs_path: str = ""
+    size: int = 0
+    sha256: str = ""
+    magic_hex: str = ""
+    header: MapdbHeaderInfo = Field(default_factory=MapdbHeaderInfo)
+    data_root: dict | None = None
+    layer_classes: list[MapdbLayerClass] = Field(default_factory=list)
+    embedded_block: dict = Field(default_factory=dict)
+    sections: list[MapdbSection] = Field(default_factory=list)
+    file_rows: list[MapdbFileRow] = Field(default_factory=list)
+    sheet_spans: list[MapdbSheetSpan] = Field(default_factory=list)
+    inferred: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+
+class EdgeMatchPair(BaseModel):
+    layer_a: int = 0
+    ent_id_a: int = 0
+    vertex_a: int = 0
+    layer_b: int = 0
+    ent_id_b: int = 0
+    vertex_b: int = 0
+    distance: float = 0.0
+
+
+class EdgeMatchData(BaseModel):
+    mode: str = "detect"
+    tolerance: float = 0.0
+    layer_count: int = 0
+    vertex_count: int = 0
+    matched: int = 0
+    unmatched: int = 0
+    attribute_mismatch: int = 0
+    tie_count: int = 0
+    max_residual: float = 0.0
+    key_field: str | None = None
+    layers: list[str] = Field(default_factory=list)
+    pairs: list[EdgeMatchPair] = Field(default_factory=list)
+    output_dir: str | None = None
+    warnings: list[str] = Field(default_factory=list)
+
+
+class LayoutExportData(BaseModel):
+    output_path: str = ""
+    format: str = "png"
+    dpi: int = 150
+    page_mm: list[float] = Field(default_factory=list)
+    element_count: int = 0
+    feature_count: int = 0
+    warnings: list[str] = Field(default_factory=list)
+    image_size: list[int] = Field(default_factory=list)
+    backup_path: str | None = None

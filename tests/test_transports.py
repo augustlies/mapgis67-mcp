@@ -25,6 +25,13 @@ TOOL_NAMES = {
     "mapgis_contour_assign_elevation",
     "mapgis_sample_profile",
     "mapgis_generate_layer_chart",
+    "mapgis_attribute_join",
+    "mapgis_excel_convert",
+    "mapgis_project_clip",
+    "mapgis_profile_render",
+    "mapgis_generate_report",
+    "mapgis_mapdb_inspect",
+    "mapgis_edge_match", "mapgis_layout_export",
 }
 
 

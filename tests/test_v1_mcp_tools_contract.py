@@ -45,6 +45,14 @@ EXPECTED_TOOLS = {
     "mapgis_contour_assign_elevation": "OUTPUT",
     "mapgis_sample_profile": "OUTPUT",
     "mapgis_generate_layer_chart": "OUTPUT",
+    "mapgis_attribute_join": "OUTPUT",
+    "mapgis_excel_convert": "OUTPUT",
+    "mapgis_project_clip": "OUTPUT",
+    "mapgis_profile_render": "OUTPUT",
+    "mapgis_generate_report": "OUTPUT",
+    "mapgis_mapdb_inspect": "READ_ONLY",
+    "mapgis_edge_match": "OUTPUT",
+    "mapgis_layout_export": "OUTPUT",
 }
 
 FORBIDDEN_IMPORTS = {
