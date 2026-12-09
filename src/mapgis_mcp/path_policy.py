@@ -61,6 +61,36 @@ def validate_workspace_directory(value: str) -> Path:
     raise MapGISError("ERR_PATH_OUT_OF_WORKSPACE")
 
 
+def validate_workspace_member(value: str) -> Path:
+    """Validate that a path sits under a workspace root without requiring it to exist."""
+    roots = workspace_roots()
+    if not roots:
+        raise MapGISError("ERR_PATH_OUT_OF_WORKSPACE", "No existing workspace root is configured", "Set MAPGIS_MCP_WORKSPACES to one or more existing absolute directories.")
+    try:
+        requested = Path(value).expanduser()
+        if not requested.is_absolute() or "\x00" in value:
+            raise ValueError
+        for root in roots:
+            try:
+                relative = requested.relative_to(root)
+            except ValueError:
+                continue
+            current = root
+            for part in relative.parts:
+                current = current / part
+                if current.is_symlink():
+                    raise MapGISError("ERR_PATH_SYMLINK", "Symbolic links are not allowed in workspace paths", "Resolve the path to a regular path beneath the configured workspace.")
+            resolved = requested.resolve(strict=False)
+            if not _contains(root, resolved):
+                raise MapGISError("ERR_PATH_OUT_OF_WORKSPACE")
+            return resolved
+    except MapGISError:
+        raise
+    except (OSError, RuntimeError, ValueError):
+        raise MapGISError("ERR_PATH_INVALID") from None
+    raise MapGISError("ERR_PATH_OUT_OF_WORKSPACE")
+
+
 def validate_workspace_path(value: str, *, output: bool = False) -> Path:
     roots = workspace_roots()
     if not roots:

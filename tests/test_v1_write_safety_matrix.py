@@ -136,16 +136,24 @@ async def test_write_safety_matrix(source: Path, operation: str, scenario: str, 
         if operation == "delete_compact":
             assert frame["ID"].tolist() == [2, 3]
         else:
+            from pymapgis.reader import _ATTR_HEADER_INDEX, _FIELD_DESCRIPTOR_STRUCT
+            from mapgis_mcp.local_backend import _open_layer
+
             raw_after = target.read_bytes()
             data_start = int.from_bytes(raw_before[12:16], "little", signed=True)
             with target.open("rb") as stream:
                 entries = _read_header_entries(stream, data_start, _HEADER_COUNT_PHYSICAL)
             active_flag_offset = entries[0][0] + 57
+            attr_start, _ = entries[_ATTR_HEADER_INDEX["LINE"]]
+            fc = int.from_bytes(raw_before[attr_start + 322:attr_start + 324], "little", signed=True)
+            rlen = int.from_bytes(raw_before[attr_start + 328:attr_start + 330], "little", signed=True)
+            attr_flag_offset = attr_start + 348 + fc * _FIELD_DESCRIPTOR_STRUCT.size + rlen
             assert len(raw_after) == len(raw_before)
-            assert raw_before[active_flag_offset] == 1
-            assert raw_after[active_flag_offset] == 0
-            assert raw_after[:active_flag_offset] == raw_before[:active_flag_offset]
-            assert raw_after[active_flag_offset + 1:] == raw_before[active_flag_offset + 1:]
+            assert int.from_bytes(raw_after[260:264], "little") == int.from_bytes(raw_before[260:264], "little") - 1
+            assert raw_before[active_flag_offset] == 1 and raw_after[active_flag_offset] == 0
+            assert raw_before[attr_flag_offset] == 1 and raw_after[attr_flag_offset] == 0
+            _, _, _, active_gdf = _open_layer(str(target))
+            assert active_gdf["ID"].tolist() == [2, 3]
 
 
 @pytest.mark.asyncio

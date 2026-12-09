@@ -108,6 +108,11 @@ def check_topology(source: gpd.GeoDataFrame | str | Path, rules: Sequence[str] |
         try:
             with Reader(str(source)) as reader:
                 gdf = reader.geodataframe.copy()
+            mask, _evidence = active_mask(source)
+            if mask is not None and len(mask) == len(gdf) and not all(mask):
+                gdf = gdf[mask].reset_index(drop=True)
+        except MapGISError:
+            raise
         except Exception as exc:
             raise ValueError(f"Failed to read {source}: {exc}") from exc
     else:
@@ -191,6 +196,11 @@ def build_regions_preview(
         try:
             with Reader(str(source)) as reader:
                 gdf = reader.geodataframe.copy()
+            mask, _evidence = active_mask(source)
+            if mask is not None and len(mask) == len(gdf) and not all(mask):
+                gdf = gdf[mask].reset_index(drop=True)
+        except MapGISError:
+            raise
         except Exception as exc:
             raise ValueError(f"Failed to read {source}: {exc}") from exc
     else:

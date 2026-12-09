@@ -5,6 +5,7 @@ from pathlib import Path, PureWindowsPath
 import struct
 
 from .errors import MapGISError
+from .path_policy import validate_workspace_path, workspace_roots
 
 
 MPJ_MAGICS = (b"WMAP`D2:", b"GDMP'D29")
@@ -23,6 +24,16 @@ def _inside(path: Path, directory: Path) -> bool:
     return path.resolve().is_relative_to(directory)
 
 
+def _allowed_in_workspace(candidate: Path) -> bool:
+    if not workspace_roots():
+        return True
+    try:
+        validate_workspace_path(str(candidate))
+        return True
+    except MapGISError:
+        return False
+
+
 def _resolve_path(
     stored_path: str, directory: Path, resolve_relative: bool, fallback_to_filename: bool,
 ) -> tuple[Path | None, str | None]:
@@ -34,12 +45,12 @@ def _resolve_path(
     try:
         if absolute:
             candidate = Path(str(windows_path))
-            if candidate.is_file():
+            if candidate.is_file() and _allowed_in_workspace(candidate):
                 return candidate.resolve(), "absolute"
         if resolve_relative and not absolute:
             candidate = directory.joinpath(*windows_path.parts)
             if _inside(candidate, directory):
-                if candidate.is_file():
+                if candidate.is_file() and _allowed_in_workspace(candidate):
                     return candidate.resolve(), "relative"
                 candidate = directory
                 for part in windows_path.parts:
@@ -53,7 +64,7 @@ def _resolve_path(
                     if not _inside(candidate, directory):
                         break
                 else:
-                    if candidate.is_file():
+                    if candidate.is_file() and _allowed_in_workspace(candidate):
                         return candidate.resolve(), "relative"
     except (OSError, ValueError):
         pass
@@ -64,7 +75,7 @@ def _resolve_path(
                 if index >= 20000:
                     break
                 if entry.name.casefold() == windows_path.name.casefold() and entry.is_file():
-                    if _inside(entry, directory):
+                    if _inside(entry, directory) and _allowed_in_workspace(entry):
                         matches.append(entry)
         except (OSError, ValueError):
             pass

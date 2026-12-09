@@ -11,6 +11,7 @@ from mcp.server.mcpserver import Context
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field, ValidationError
 
+from . import __version__
 from .bridge_client import call_bridge
 from .errors import ERRORS, MapGISError
 from .local_backend import call_local
@@ -24,16 +25,17 @@ from .models import (
     ProjectClipData, ProfileRenderData, ReportData, MapdbInspectData,
     EdgeMatchData, LayoutExportData, RasterVectorizeData,
 )
-from .path_policy import validate_workspace_path
+from .path_policy import validate_workspace_directory, validate_workspace_member, validate_workspace_path
 
 
 server = MCPServer(
     name="mapgis67-mcp",
-    version="0.1.0",
+    version=__version__,
     instructions=(
-        "MapGIS 6.7 standalone Windows MCP server. Defaults to the in-process pymapgis "
-        "read/export backend (simulated=false); native write-back awaits the R2 decision. "
-        "Set MAPGIS_BACKEND=bridge only for bridge contract testing."
+        "MapGIS 6.7 standalone Windows MCP server. Defaults to the in-process pure-Python "
+        "read/write/analysis backend (simulated=false); optional 32-bit native topology build "
+        "requires DogServer67 and an x86 runtime. Set MAPGIS_MCP_WORKSPACES to allowed workspace "
+        "directories before calling file tools; set MAPGIS_BACKEND=bridge only for bridge testing."
     ),
 )
 
@@ -67,13 +69,68 @@ def _should_use_bridge(mode: str, method: str, params: dict[str, Any]) -> bool:
     return False
 
 
+def _validate_nested_inputs(kind: str, checked: dict[str, Any], artifacts: list[Path]) -> None:
+    if kind == "profile_data_if_path":
+        raw = checked.get("profile_data")
+        if isinstance(raw, str):
+            validated = validate_workspace_path(raw)
+            checked["profile_data"] = str(validated)
+            artifacts.append(validated)
+    elif kind == "report_sections":
+        raw_sections = checked.get("sections")
+        if isinstance(raw_sections, list):
+            updated_sections = []
+            for section in raw_sections:
+                if isinstance(section, dict) and section.get("type") == "image" and "path" in section:
+                    raw_path = section.get("path")
+                    if not isinstance(raw_path, str):
+                        raise MapGISError("ERR_PATH_INVALID", "Image section path must be a string path")
+                    validated = validate_workspace_path(raw_path)
+                    artifacts.append(validated)
+                    section = {**section, "path": str(validated)}
+                updated_sections.append(section)
+            checked["sections"] = updated_sections
+    elif kind == "layout_elements":
+        raw_layout = checked.get("layout")
+        if isinstance(raw_layout, dict) and isinstance(raw_layout.get("elements"), list):
+            updated_elements = []
+            for element in raw_layout["elements"]:
+                if isinstance(element, dict):
+                    elem_type = element.get("type", "text")
+                    if elem_type == "map_frame" and isinstance(element.get("layers"), list):
+                        validated_layers = []
+                        for layer in element["layers"]:
+                            if not isinstance(layer, str):
+                                raise MapGISError("ERR_PATH_INVALID", "map_frame layer path must be a string path")
+                            validated = validate_workspace_path(layer)
+                            artifacts.append(validated)
+                            validated_layers.append(str(validated))
+                        element = {**element, "layers": validated_layers}
+                    elif elem_type in {"legend", "image"}:
+                        key = "image_path" if elem_type == "legend" else "path"
+                        raw_img = element.get(key)
+                        if not isinstance(raw_img, str):
+                            raise MapGISError("ERR_PATH_INVALID", f"{elem_type} {key} must be a string path")
+                        validated = validate_workspace_path(raw_img)
+                        artifacts.append(validated)
+                        element = {**element, key: str(validated)}
+                updated_elements.append(element)
+            checked["layout"] = {**raw_layout, "elements": updated_elements}
+
+
 async def execute(
     method: str,
     params: dict[str, Any],
     output_model: type[BaseModel],
     *,
     inputs: tuple[str, ...] = (),
+    optional_inputs: tuple[str, ...] = (),
+    optional_workspace_members: tuple[str, ...] = (),
+    input_lists: tuple[str, ...] = (),
     outputs: tuple[str, ...] = (),
+    output_dirs: tuple[str, ...] = (),
+    optional_output_dirs: tuple[str, ...] = (),
+    nested_inputs: str | None = None,
     must_differ: tuple[str, str] | None = None,
 ) -> ToolResult:
     mode = "local"
@@ -86,8 +143,35 @@ async def execute(
         for field in inputs:
             checked[field] = str(validate_workspace_path(checked[field]))
             artifacts.append(Path(checked[field]))
+        for field in optional_inputs:
+            if checked.get(field) is not None:
+                checked[field] = str(validate_workspace_path(str(checked[field])))
+                artifacts.append(Path(checked[field]))
+        for field in optional_workspace_members:
+            if checked.get(field) is not None:
+                validated = validate_workspace_member(str(checked[field]))
+                checked[field] = str(validated)
+                if validated.is_file():
+                    artifacts.append(validated)
+        for field in input_lists:
+            raw_items = checked.get(field)
+            if not isinstance(raw_items, list):
+                raise MapGISError("ERR_INVALID_ARGUMENT", f"{field} must be a list of file paths")
+            validated_items = []
+            for item in raw_items:
+                validated = validate_workspace_path(str(item))
+                artifacts.append(validated)
+                validated_items.append(str(validated))
+            checked[field] = validated_items
+        if nested_inputs is not None:
+            _validate_nested_inputs(nested_inputs, checked, artifacts)
         for field in outputs:
             checked[field] = str(validate_workspace_path(checked[field], output=True))
+        for field in output_dirs:
+            checked[field] = str(validate_workspace_directory(str(checked[field])))
+        for field in optional_output_dirs:
+            if checked.get(field) is not None:
+                checked[field] = str(validate_workspace_directory(str(checked[field])))
         if must_differ and checked[must_differ[0]] == checked[must_differ[1]]:
             raise MapGISError("ERR_INVALID_ARGUMENT", "Input and output paths must be different", "Choose a new output path and preserve the original source layer.")
         use_bridge = _should_use_bridge(mode, method, checked)
@@ -231,7 +315,7 @@ async def mapgis_topology_check(
     return await execute("mapgis.topology_check", {"path": path, "rules": rules, "tolerance": tolerance, "async_mode": async_mode}, TopologyCheckData, inputs=("path",))
 
 
-@server.tool(annotations=OUTPUT, description="Build regions from a line layer and write a new .wp output, normally as an asynchronous job.")
+@server.tool(annotations=OUTPUT, description="Legacy Python-only region builder from .wl to .wp (supports async_mode jobs). Note: on nested holes Python creates inner rings as separate polygons; use mapgis_build_regions with engine='native' (tolerance>=0.2) when MapGIS-exact nesting is required.")
 async def mapgis_topology_build_regions(
     input_wl_path: str,
     output_wp_path: str,
@@ -242,7 +326,7 @@ async def mapgis_topology_build_regions(
     return await execute("mapgis.topology_build_regions", {"input_wl_path": input_wl_path, "output_wp_path": output_wp_path, "auto_clip": auto_clip, "min_line_length": min_line_length, "async_mode": async_mode}, RegionBuildData, inputs=("input_wl_path",), outputs=("output_wp_path",))
 
 
-@server.tool(annotations=OUTPUT, description="Build regions with the Python engine by default, or explicitly select native/auto. Native requires an externally started DogServer and independent readiness evidence; set_crs explicitly applies FRAM map parameters.")
+@server.tool(annotations=OUTPUT, description="Build regions with engine='python' (default; builds inner rings as separate polygons on nested holes), 'native' (MapGIS-exact, requires external DogServer, x86 runtime, tolerance>=0.2), or 'auto'. set_crs applies FRAM map parameters.")
 async def mapgis_build_regions(
     path: str,
     out_path: str,
@@ -400,12 +484,17 @@ async def mapgis_generate_layer_chart(
     overwrite: bool = False,
     dpi: int = 150,
 ) -> ToolResult[ChartData]:
-    params: dict[str, Any] = {
-        "layers": layers, "output_path": output_path, "title": title, "scale": scale,
-        "total_height_cm": total_height_cm, "min_visible_mm": min_visible_mm,
-        "columns": columns, "legend_source": legend_source, "overwrite": overwrite, "dpi": dpi,
-    }
-    return await execute("mapgis.generate_layer_chart", params, ChartData, outputs=("output_path",))
+    return await execute(
+        "mapgis.generate_layer_chart",
+        {
+            "layers": layers, "output_path": output_path, "title": title, "scale": scale,
+            "total_height_cm": total_height_cm, "min_visible_mm": min_visible_mm,
+            "columns": columns, "legend_source": legend_source, "overwrite": overwrite, "dpi": dpi,
+        },
+        ChartData,
+        optional_workspace_members=("legend_source",),
+        outputs=("output_path",),
+    )
 
 
 @server.tool(annotations=OUTPUT, description="按关键字段把明码表(.WAT)属性左连接到 .WL/.WP/.WT，未匹配行保留并计空，另存新图层，不修改原图。")
@@ -439,7 +528,7 @@ async def mapgis_excel_convert(
                          ExcelConvertData, inputs=("source_path",), outputs=("output_path",))
 
 
-@server.tool(annotations=OUTPUT, description="")
+@server.tool(annotations=OUTPUT, description="解析 .MPJ 后用裁剪多边形批量裁剪工程内所有矢量图层，逐层另存到新目录，原工程与源图层只读。")
 async def mapgis_project_clip(
     mpj_path: str,
     clip_geometry: list[list[float]] | str,
@@ -449,10 +538,10 @@ async def mapgis_project_clip(
     return await execute("mapgis.project_clip",
                          {"mpj_path": mpj_path, "clip_geometry": clip_geometry,
                           "output_dir": output_dir, "overwrite": overwrite},
-                         ProjectClipData, inputs=("mpj_path",))
+                         ProjectClipData, inputs=("mpj_path",), output_dirs=("output_dir",))
 
 
-@server.tool(annotations=OUTPUT, description="")
+@server.tool(annotations=OUTPUT, description="把剖面采样 (距离, 高程) 序列或采样 JSON 渲染成 PNG/SVG 剖面曲线，支持中文标题与纵轴拉伸，不修改采样数据。")
 async def mapgis_profile_render(
     profile_data: list[list[float]] | list[dict] | str,
     output_path: str,
@@ -465,7 +554,7 @@ async def mapgis_profile_render(
                          {"profile_data": profile_data, "output_path": output_path, "format": format,
                           "title": title, "vertical_exaggeration": vertical_exaggeration,
                           "overwrite": overwrite},
-                         ProfileRenderData, outputs=("output_path",))
+                         ProfileRenderData, outputs=("output_path",), nested_inputs="profile_data_if_path")
 
 @server.tool(annotations=OUTPUT, description="按结构化章节（标题/段落/表格/图片/分页）生成 .docx 报告，支持模板占位符，输出走 overwrite/.bak。")
 async def mapgis_generate_report(
@@ -481,7 +570,8 @@ async def mapgis_generate_report(
                          {"sections": sections, "output_path": output_path, "title": title,
                           "subtitle": subtitle, "template_path": template_path,
                           "format": format, "overwrite": overwrite},
-                         ReportData, outputs=("output_path",))
+                         ReportData, optional_inputs=("template_path",), outputs=("output_path",),
+                         nested_inputs="report_sections")
 
 
 @server.tool(annotations=READ_ONLY, description="只读解析 MapGIS 图库 .DBS：层类清单、文件条目、段表与内嵌块；未核验字段标注 inferred，不写文件。")
@@ -498,19 +588,12 @@ async def mapgis_edge_match(
     mode: str = "detect",
     overwrite: bool = False,
 ) -> ToolResult[EdgeMatchData]:
-    checked = [str(validate_workspace_path(path)) for path in layer_paths]
-    output_dir = None
-    if output_path is not None:
-        # Validate the directory inside the workspace using a non-existent child path;
-        # validate_workspace_path treats existing directories as invalid file outputs.
-        directory = Path(output_path).expanduser()
-        checked_child = validate_workspace_path(str(directory / ".edge-match-output"), output=True)
-        output_dir = str(checked_child.parent)
     return await execute("mapgis.edge_match",
-                         {"layer_paths": checked, "tolerance": tolerance,
-                          "output_path": output_dir, "key_field": key_field,
+                         {"layer_paths": layer_paths, "tolerance": tolerance,
+                          "output_path": output_path, "key_field": key_field,
                           "mode": mode, "overwrite": overwrite},
-                         EdgeMatchData)
+                         EdgeMatchData, input_lists=("layer_paths",),
+                         optional_output_dirs=("output_path",))
 
 
 @server.tool(annotations=OUTPUT, description="按版面模型导出成品页（图框/标题/图例/比例尺/指北针/插图）为 PNG/SVG，不调用打印机驱动。")
@@ -524,7 +607,8 @@ async def mapgis_layout_export(
     return await execute("mapgis.layout_export",
                          {"layout": layout, "output_path": output_path,
                           "format": format, "dpi": dpi, "overwrite": overwrite},
-                         LayoutExportData, outputs=("output_path",))
+                         LayoutExportData, outputs=("output_path",),
+                         nested_inputs="layout_elements")
 
 
 @server.tool(annotations=OUTPUT, description="按颜色/灰度分层把扫描图矢量化为 .wl/.wp：颜色掩膜→去噪→细化→折线追踪→简化→断线连接，或轮廓追踪出闭合区；源图只读。")
@@ -541,7 +625,7 @@ async def mapgis_raster_vectorize(
                          {"image_path": image_path, "layers": layers, "output_dir": output_dir,
                           "pixel_to_map": pixel_to_map, "gap_tolerance": gap_tolerance,
                           "overwrite": overwrite, "max_dimension": max_dimension},
-                         RasterVectorizeData, inputs=("image_path",))
+                         RasterVectorizeData, inputs=("image_path",), output_dirs=("output_dir",))
 
 
 def main() -> None:

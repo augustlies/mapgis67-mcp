@@ -73,6 +73,9 @@ def test_compact_lines_to_separate_output(tmp_path: Path) -> None:
 
 
 def test_soft_delete_changes_active_flag_only(tmp_path: Path) -> None:
+    from pymapgis.reader import _ATTR_HEADER_INDEX, _FIELD_DESCRIPTOR_STRUCT
+    from mapgis_mcp.local_backend import _open_layer
+
     path = tmp_path / WT.name
     shutil.copy2(WT, path)
     before = path.read_bytes()
@@ -80,13 +83,22 @@ def test_soft_delete_changes_active_flag_only(tmp_path: Path) -> None:
     with path.open("rb") as stream:
         entries = _read_header_entries(stream, data_start, _HEADER_COUNT_PHYSICAL)
     row = 1
-    result = delete_features(path, path, [int(frame(path).iloc[row]["ID"])], compact=False)
+    before_df = frame(path)
+    result = delete_features(path, path, [int(before_df.iloc[row]["ID"])], compact=False)
     after = path.read_bytes()
     assert result["compacted"] is False and result["deleted"] == 1
     assert len(after) == len(before)
-    assert after[:data_start] == before[:data_start]
+    assert after[:260] == before[:260]
+    assert int.from_bytes(after[260:264], "little") == int.from_bytes(before[260:264], "little") - 1
+    assert after[264:data_start] == before[264:data_start]
     assert after[data_start:data_start + _HEADER_COUNT_PHYSICAL * 10] == before[data_start:data_start + _HEADER_COUNT_PHYSICAL * 10]
     assert after[entries[0][0] + (row + 1) * 93] == 0
+    attr_start, _ = entries[_ATTR_HEADER_INDEX["POINT"]]
+    fc, _sc, rlen = int.from_bytes(before[attr_start + 322:attr_start + 324], "little", signed=True), 0, int.from_bytes(before[attr_start + 328:attr_start + 330], "little", signed=True)
+    attr_flag_offset = attr_start + 348 + fc * _FIELD_DESCRIPTOR_STRUCT.size + (row + 1) * rlen
+    assert after[attr_flag_offset] == 0
+    _, _, _, active_gdf = _open_layer(str(path))
+    assert len(active_gdf) == len(before_df) - 1
     assert not list(tmp_path.glob("*.tmp"))
 
 

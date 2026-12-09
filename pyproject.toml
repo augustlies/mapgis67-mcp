@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mapgis67-mcp"
-version = "0.1.0"
+version = "1.4.1"
 description = "Pure-Python MapGIS 6.7 MCP server (zero MapGIS/dongle dependency) for reading, querying, exporting, and attribute editing"
 readme = "README.md"
 license = { text = "MIT" }

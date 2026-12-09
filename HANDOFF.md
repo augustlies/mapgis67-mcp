@@ -10,8 +10,8 @@
 MCP 客户端
     │
     ▼
-server.py                      ← 只做 MCP 协议路由 + 参数校验
-    │                            17 个 @server.tool，每个函数体只有一行 execute(...)
+server.py                      ← 只做 MCP 协议路由 + 参数/工作区校验
+    │                            31 个 @server.tool，每个函数体只有一行 execute(...)
     ▼
 local_backend.py               ← 唯一分发点 _dispatch_sync
     │                            按 method 字符串分派，只解包参数，不写业务逻辑
@@ -56,7 +56,7 @@ native_verify.py               ← 32 位原生读回校验（仅校验，不生
 
 1. 新建 `src/mapgis_mcp/desktop_backend.py`，实现与 `local_backend` 相同的 `_dispatch_sync(method, params)` 签名
 2. 在分发层按 `params["backend"]`（或全局配置）选择走 `local_backend` 还是 `desktop_backend`
-3. **`server.py` 的 17 个工具签名与 `ToolResult` 契约一字不动**
+3. **`server.py` 的 31 个工具签名与 `ToolResult` 契约保持向后兼容**
 
 这样做的收益：MCP 客户端侧完全无感，不需要重新配置或升级客户端；两条后端可并存，按调用逐个切换。
 
@@ -146,7 +146,7 @@ P0/P1 阶段曾尝试直接调用 MapGIS 6.7 的原生 C 导出：构造 `C60_Wo
 
 **纯 Python 引擎的已知缺陷**：v1.0 的 `shapely.polygonize` 在**嵌套环**上会把内层环多建成独立区——`island` 得 2 区 / 900（真品 1 区 / 800），`FRAM 1000.WL` 得 841 区（真品 1 区）。这是 v1.0 引擎缺陷，不是读取器问题。因此**对齐真品必须用 `engine=native`**。
 
-**MCP 层现状**：`mapgis_topology_build_regions` 支持 `engine=["python","native","auto"]`（默认 `python`）与 `nested_hole=["strict","allow"]`（默认 `strict`），两个开关均已贯通到工具层。
+**MCP 层现状**：`mapgis_build_regions`（双引擎入口）支持 `engine=["python","native","auto"]`（默认 `python`）与 `nested_hole=["strict","allow"]`（默认 `strict`），两个开关均已贯通到工具层；旧入口 `mapgis_topology_build_regions` 仅走 Python 引擎（支持 `async_mode` 异步作业）。
 
 ---
 

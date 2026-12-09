@@ -2,13 +2,17 @@ from __future__ import annotations
 
 import ast
 import asyncio
+from collections import OrderedDict
+from concurrent.futures import Future, ThreadPoolExecutor
 import ctypes
 import datetime as dt
+import hashlib
 import math
 import os
 import re
 import shutil
-import struct
+import threading
+import time
 import sys
 import uuid
 from pathlib import Path
@@ -48,9 +52,14 @@ _NATIVE_HEADER_SIGNATURES: dict[str, bytes] = {
 _NATIVE_HEADER_KIND_CODES: dict[str, int] = {".wt": 1, ".wl": 0, ".wp": 2}
 _NATIVE_WRITE_TYPES: dict[str, str] = {".wt": "POINT", ".wl": "LINE", ".wp": "POLYGON"}
 
-_UNSUPPORTED_LOCAL_WRITE_METHODS: frozenset[str] = frozenset({
-    "mapgis.get_job_status",
-})
+_LAYER_CACHE_MAX = 8
+_LAYER_CACHE: OrderedDict[tuple[str, int, int, str], tuple[str, list[tuple[str, str, int | None]], list[float] | None, Any]] = OrderedDict()
+_LAYER_CACHE_LOCK = threading.Lock()
+
+_JOB_LOCK = threading.Lock()
+_JOB_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="mapgis-job")
+_LOCAL_JOBS: OrderedDict[str, dict[str, Any]] = OrderedDict()
+_LOCAL_JOBS_MAX = 256
 
 
 def _process_session_id() -> int | None:
@@ -90,22 +99,15 @@ def _bounds_list(gdf: Any) -> list[float] | None:
     return values
 
 
-def _sync_compacted_active_header(path: Path, active_count: int) -> None:
-    if path.suffix.lower() not in {".wl", ".wt"}:
-        return
-    raw = bytearray(path.read_bytes())
-    if len(raw) < 264:
-        raise MapGISError("ERR_INVALID_ARGUMENT", f"Compacted output '{path.name}' is too short for active-record header")
-    struct.pack_into("<I", raw, 260, int(active_count))
-    temp_path = path.parent / f".{path.name}.{uuid.uuid4().hex}.tmp"
+def _file_cache_key(path: Path) -> tuple[str, int, int, str] | None:
     try:
-        temp_path.write_bytes(raw)
-        os.replace(temp_path, path)
-    finally:
-        try:
-            temp_path.unlink()
-        except OSError:
-            pass
+        resolved = path.resolve()
+        st = resolved.stat()
+        with resolved.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        return (os.path.normcase(str(resolved)), int(st.st_size), int(st.st_mtime_ns), digest)
+    except OSError:
+        return None
 
 
 def _crs_summary(crs: Any) -> dict[str, Any] | None:
@@ -146,20 +148,36 @@ def _resolve_crs_param(spec: dict[str, Any], label: str) -> Any:
 
 def _open_layer(path_str: str) -> tuple[str, list[tuple[str, str, int | None]], list[float] | None, Any]:
     path = Path(path_str)
+    cache_key = _file_cache_key(path)
+    if cache_key is not None:
+        with _LAYER_CACHE_LOCK:
+            cached = _LAYER_CACHE.get(cache_key)
+            if cached is not None:
+                _LAYER_CACHE.move_to_end(cache_key)
+                c_shape, c_fields, c_bbox, c_gdf = cached
+                copied = c_gdf.copy()
+                copied.attrs = dict(c_gdf.attrs)
+                return c_shape, list(c_fields), (list(c_bbox) if c_bbox is not None else None), copied
     try:
         with Reader(path) as reader:
             gdf = reader.geodataframe.copy()
             mask, evidence = active_mask(path)
+            shape_type = str(reader.shapeType or "").lower()
             if mask is not None:
                 if len(mask) != len(gdf):
                     raise MapGISError(
                         "ERR_INCONSISTENT_ACTIVE_FLAGS",
                         f"{path.name}: active mask has {len(mask)} records but pymapgis read {len(gdf)} features",
                     )
+                slots = [slot for slot, keep in enumerate(mask, start=1) if keep]
                 if not all(mask):
                     gdf = gdf[mask].reset_index(drop=True)
+            elif shape_type == "polygon" and len(reader._polygon_active_ids) == len(gdf):
+                slots = [int(pid) for pid in reader._polygon_active_ids]
+            else:
+                slots = list(range(1, len(gdf) + 1))
             gdf.attrs["active_records"] = evidence
-            shape_type = str(reader.shapeType or "").lower()
+            gdf.attrs["mapgis_record_slots"] = slots
             fields = [
                 (str(item[0]), str(item[1]), int(item[2]) if len(item) > 2 and item[2] is not None else None)
                 for item in (reader.fields or ())
@@ -167,6 +185,19 @@ def _open_layer(path_str: str) -> tuple[str, list[tuple[str, str, int | None]], 
             bbox = [float(v) for v in reader.bbox] if reader.bbox is not None else _bounds_list(gdf)
             if bbox is not None and any(math.isnan(v) for v in bbox):
                 bbox = None
+            if cache_key is not None:
+                with _LAYER_CACHE_LOCK:
+                    cached_gdf = gdf.copy()
+                    cached_gdf.attrs = dict(gdf.attrs)
+                    _LAYER_CACHE[cache_key] = (
+                        shape_type,
+                        list(fields),
+                        list(bbox) if bbox is not None else None,
+                        cached_gdf,
+                    )
+                    _LAYER_CACHE.move_to_end(cache_key)
+                    while len(_LAYER_CACHE) > _LAYER_CACHE_MAX:
+                        _LAYER_CACHE.popitem(last=False)
             return shape_type, fields, bbox, gdf
     except MapGISError:
         raise
@@ -472,6 +503,24 @@ def _atomic_write_native(
                 pass
 
 
+def _submit_local_job(fn: Any, *, output_path: str | None = None) -> str:
+    job_id = f"job-{uuid.uuid4().hex[:12]}"
+    record: dict[str, Any] = {
+        "job_id": job_id,
+        "started_monotonic": time.monotonic(),
+        "output_path": output_path,
+        "polls": 0,
+        "future": None,
+    }
+    with _JOB_LOCK:
+        future: Future[Any] = _JOB_EXECUTOR.submit(fn)
+        record["future"] = future
+        _LOCAL_JOBS[job_id] = record
+        while len(_LOCAL_JOBS) > _LOCAL_JOBS_MAX:
+            _LOCAL_JOBS.popitem(last=False)
+    return job_id
+
+
 def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
     if method == "mapgis.build_regions":
         from .region_engine import build_regions as engine_build
@@ -492,12 +541,6 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
             response["error"] = dict(code=code if code in known else "ERR_REGION_BUILD",
                                      message=result.get("reason") or "Region build failed", hint="Check engine result details and readiness evidence.")
         return response
-    if method in _UNSUPPORTED_LOCAL_WRITE_METHODS:
-        raise MapGISError(
-            "ERR_INVALID_ARGUMENT",
-            f"Operation '{method}' is not available in the local read-only pymapgis backend (pending R2 write-path decision).",
-            "Use read/query/export tools now, or set MAPGIS_BACKEND=bridge for contract testing.",
-        )
 
     if method == "mapgis.diagnose":
         sid = _process_session_id()
@@ -531,6 +574,9 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
             )
         shape_type, fields, bbox, gdf = _open_layer(str(params["path"]))
         count = len(gdf)
+        evidence = gdf.attrs.get("active_records") or {}
+        physical_slots = int(evidence.get("physical_slot_count", count))
+        soft_deleted = int(evidence.get("soft_deleted_count", max(0, physical_slots - count)))
         field_defs = [{"name": name, "type": ftype, "byte_length": blen} for name, ftype, blen in fields]
         return {
             "simulated": False,
@@ -539,9 +585,9 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
             "data": {
                 "file_type": shape_type,
                 "logical_feature_count": count,
-                "physical_slot_count": count,
-                "soft_deleted_count": 0,
-                "active_records": gdf.attrs.get("active_records"),
+                "physical_slot_count": physical_slots,
+                "soft_deleted_count": soft_deleted,
+                "active_records": evidence,
                 "bbox": bbox,
                 "fields": field_defs,
                 "crs": _crs_summary(gdf.crs),
@@ -572,14 +618,14 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
 
         geom_col = filtered.geometry.name
         attr_cols = [str(col) for col in filtered.columns if col != geom_col]
+        slots = gdf.attrs.get("mapgis_record_slots")
         features: list[dict[str, Any]] = []
         for idx, (row_label, row) in enumerate(page.iterrows(), start=offset + 1):
             attrs = {col: _normalize_value(row[col]) for col in attr_cols}
-            raw_id = attrs.get("ID")
-            if isinstance(raw_id, int) and not isinstance(raw_id, bool) and raw_id >= 0:
-                ent_id = raw_id
+            if slots is not None and isinstance(row_label, int) and 0 <= row_label < len(slots):
+                ent_id = int(slots[row_label])
             elif isinstance(row_label, int) and row_label >= 0:
-                ent_id = row_label
+                ent_id = row_label + 1
             else:
                 ent_id = idx
             geom_payload: dict[str, Any] | None = None
@@ -799,17 +845,12 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
     if method == "mapgis.delete_features":
         in_path = Path(str(params["path"]))
         out_path = _resolve_write_path(in_path, params, overwrite=bool(params.get("overwrite", False)))
-        input_active = None
-        if bool(params.get("compact", True)) and in_path.suffix.lower() in {".wl", ".wt"}:
-            input_active = struct.unpack("<I", in_path.read_bytes()[260:264])[0]
         result_data = delete_features(
             in_path,
             out_path,
             list(params.get("ent_ids") or []),
             compact=bool(params.get("compact", True)),
         )
-        if result_data.get("compacted") and input_active is not None:
-            _sync_compacted_active_header(out_path, input_active - int(result_data.get("deleted", 0)))
         return {
             "simulated": False,
             "status": "succeeded",
@@ -856,8 +897,37 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
         return {"simulated": False, "status": "succeeded", "backend": "pymapgis", "data": data}
 
     if method == "mapgis.topology_check":
+        rules = params.get("rules")
+        tolerance = float(params.get("tolerance", 1e-6))
+        if bool(params.get("async_mode", False)):
+            from .topology import TOPOLOGY_RULES
+
+            if rules is not None:
+                unknown = set(rules) - set(TOPOLOGY_RULES)
+                if unknown:
+                    raise MapGISError("ERR_INVALID_ARGUMENT", f"Unknown topology rules: {sorted(unknown)}")
+                if not rules:
+                    raise MapGISError("ERR_INVALID_ARGUMENT", "rules must not be empty")
+                checked_rules = [r for r in TOPOLOGY_RULES if r in rules]
+            else:
+                checked_rules = list(TOPOLOGY_RULES)
+            if tolerance < 0 or not math.isfinite(tolerance):
+                raise MapGISError("ERR_INVALID_ARGUMENT", "tolerance must be finite and non-negative")
+            path_str = str(params["path"])
+            job_id = _submit_local_job(lambda: check_topology(path_str, rules=rules, tolerance=tolerance))
+            return {
+                "simulated": False,
+                "status": "pending",
+                "backend": "pymapgis",
+                "data": {
+                    "errors": [],
+                    "checked_rules": checked_rules,
+                    "job_id": job_id,
+                    "status": "pending",
+                },
+            }
         try:
-            result = check_topology(str(params["path"]), rules=params.get("rules"), tolerance=float(params.get("tolerance", 1e-6)))
+            result = check_topology(str(params["path"]), rules=rules, tolerance=tolerance)
         except ValueError as exc:
             raise MapGISError("ERR_INVALID_ARGUMENT", str(exc)) from exc
         return {
@@ -890,6 +960,46 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
                     "output_wp_path": None,
                 },
             }
+        if bool(params.get("async_mode", False)):
+            in_wl = str(params["input_wl_path"])
+            out_wp = str(params["output_wp_path"])
+            tol = float(params.get("tolerance", 1e-6))
+            auto_clip = bool(params.get("auto_clip", True))
+            min_len = float(params.get("min_line_length", 0.0))
+            attr_fields = params.get("attr_fields")
+            overwrite_flag = bool(params.get("overwrite", False))
+            if not math.isfinite(tol) or tol < 0:
+                raise MapGISError("ERR_INVALID_ARGUMENT", "tolerance must be finite and non-negative")
+            if not math.isfinite(min_len) or min_len < 0:
+                raise MapGISError("ERR_INVALID_ARGUMENT", "min_line_length must be finite and non-negative")
+
+            def _run_region_job() -> dict[str, Any]:
+                res = build_regions(
+                    in_wl,
+                    out_wp,
+                    tolerance=tol,
+                    auto_clip=auto_clip,
+                    min_line_length=min_len,
+                    attr_fields=attr_fields,
+                    overwrite=overwrite_flag,
+                )
+                if res.get("status") != "success":
+                    raise MapGISError("ERR_REGION_BUILD", str(res.get("reason") or "Region build failed"))
+                return res
+
+            job_id = _submit_local_job(_run_region_job, output_path=out_wp)
+            return {
+                "simulated": False,
+                "status": "pending",
+                "backend": "pymapgis",
+                "data": {
+                    "job_id": job_id,
+                    "status": "pending",
+                    "regions_created": 0,
+                    "unclosed_residuals": [],
+                    "output_wp_path": out_wp,
+                },
+            }
         try:
             result = build_regions(
                 str(params["input_wl_path"]),
@@ -918,6 +1028,79 @@ def _dispatch_sync(method: str, params: dict[str, Any]) -> dict[str, Any]:
                 "reason": result["reason"],
             },
         }
+
+    if method == "mapgis.get_job_status":
+        job_id = str(params.get("job_id") or "")
+        with _JOB_LOCK:
+            record = _LOCAL_JOBS.get(job_id)
+            if record is None:
+                raise MapGISError("ERR_INVALID_ARGUMENT", f"Unknown job_id '{job_id}'", "Pass a job_id returned by an async topology tool.")
+            record["polls"] += 1
+            polls = int(record["polls"])
+            elapsed_ms = int((time.monotonic() - float(record["started_monotonic"])) * 1000)
+            future: Future[Any] = record["future"]
+            output_path = record.get("output_path")
+        if not future.done():
+            return {
+                "simulated": False,
+                "status": "succeeded",
+                "backend": "pymapgis",
+                "data": {
+                    "job_id": job_id,
+                    "status": "running",
+                    "progress": 50,
+                    "elapsed_ms": elapsed_ms,
+                    "output_path": output_path,
+                    "polls": polls,
+                },
+            }
+        try:
+            job_result = future.result()
+            if isinstance(job_result, dict) and job_result.get("output_wp_path"):
+                output_path = str(job_result["output_wp_path"])
+            return {
+                "simulated": False,
+                "status": "succeeded",
+                "backend": "pymapgis",
+                "data": {
+                    "job_id": job_id,
+                    "status": "succeeded",
+                    "progress": 100,
+                    "elapsed_ms": elapsed_ms,
+                    "output_path": output_path,
+                    "polls": polls,
+                },
+            }
+        except MapGISError as exc:
+            return {
+                "simulated": False,
+                "status": "failed",
+                "backend": "pymapgis",
+                "data": {
+                    "job_id": job_id,
+                    "status": "failed",
+                    "progress": 100,
+                    "elapsed_ms": elapsed_ms,
+                    "output_path": output_path,
+                    "polls": polls,
+                },
+                "error": {"code": exc.code, "message": exc.message, "hint": exc.hint},
+            }
+        except Exception as exc:
+            return {
+                "simulated": False,
+                "status": "failed",
+                "backend": "pymapgis",
+                "data": {
+                    "job_id": job_id,
+                    "status": "failed",
+                    "progress": 100,
+                    "elapsed_ms": elapsed_ms,
+                    "output_path": output_path,
+                    "polls": polls,
+                },
+                "error": {"code": "ERR_INTERNAL", "message": str(exc), "hint": "Inspect the async topology input layer and parameters."},
+            }
 
     if method == "mapgis.buffer":
         from .analysis import buffer_layer

@@ -1241,29 +1241,33 @@ def update_geometry(
             "update_geometry preserves geometry type; use .wt for points, .wl for lines, .wp for regions.",
         )
 
-    id_to_position: dict[int, int] = {}
-    for position, (index, row) in enumerate(gdf.iterrows()):
-        id_to_position[position + 1] = position
-        entity_id = _ent_id(row, index, position)
-        id_to_position.setdefault(entity_id, position)
+    from .native_writer import resolve_ent_id_rows
 
-    geometries = list(gdf.geometry)
-    updated: list[int] = []
+    slots = gdf.attrs.get("mapgis_record_slots")
+    parsed_updates: list[tuple[int, str]] = []
     for item in updates:
         if not isinstance(item, dict) or "ent_id" not in item or "wkt" not in item:
             raise _invalid("each update must provide 'ent_id' and 'wkt'")
         try:
-            entity_id = int(item["ent_id"])
+            raw_ent_id = item["ent_id"]
+            if isinstance(raw_ent_id, bool):
+                raise ValueError
+            entity_id = int(raw_ent_id)
         except (TypeError, ValueError):
             raise _invalid(f"ent_id must be an integer: {item['ent_id']!r}") from None
-        position = id_to_position.get(entity_id)
+        parsed_updates.append((entity_id, str(item["wkt"])))
+
+    resolved_positions = resolve_ent_id_rows(gdf, [item[0] for item in parsed_updates], slots=slots)
+    geometries = list(gdf.geometry)
+    updated: list[int] = []
+    for (entity_id, wkt_text), position in zip(parsed_updates, resolved_positions):
         if position is None:
             raise _invalid(
                 f"Unknown ent_id {entity_id}",
                 "Query the layer to obtain valid ent_id values.",
             )
         try:
-            geometry = shapely_wkt.loads(str(item["wkt"]))
+            geometry = shapely_wkt.loads(wkt_text)
         except Exception as exc:
             raise _invalid(f"Invalid WKT for ent_id {entity_id}: {exc}") from None
         if geometry is None or geometry.is_empty:
@@ -1769,7 +1773,7 @@ def project_clip(
 ) -> dict[str, Any]:
     from .mpj_parser import parse_mpj
     from .native_writer import backup_before_replace
-    from .path_policy import validate_workspace_directory
+    from .path_policy import validate_workspace_directory, validate_workspace_path
 
     output_directory = validate_workspace_directory(str(output_dir))
     mpj = parse_mpj(mpj_path)
@@ -1834,7 +1838,8 @@ def project_clip(
             elif layer.get("type") not in {"line", "point", "region"}:
                 entry["error"] = "unsupported layer type"
             else:
-                shape_type, _, _, source_gdf = _open_layer(str(resolved))
+                validated_layer = validate_workspace_path(str(resolved))
+                shape_type, _, _, source_gdf = _open_layer(str(validated_layer))
                 kind = _resolve_kind(shape_type, source_gdf)
                 positions = []
                 geometries = []

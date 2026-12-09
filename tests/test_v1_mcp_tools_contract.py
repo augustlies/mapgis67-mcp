@@ -185,6 +185,9 @@ async def test_all_tools_registered_with_correct_annotations(tmp_path: Path) -> 
     assert names == set(EXPECTED_TOOLS), f"registered tools differ: missing={set(EXPECTED_TOOLS) - names}, unexpected={names - set(EXPECTED_TOOLS)}"
     for tool in tools:
         assert tool.description and tool.description.strip(), f"{tool.name} has an empty description"
+        assert len(tool.description.strip()) >= 10 and all(ord(ch) >= 32 for ch in tool.description), (
+            f"{tool.name} has invalid/control description: {tool.description!r}"
+        )
         annotations = tool.annotations
         assert annotations is not None, f"{tool.name} has no annotations"
         read_only = getattr(annotations, "readOnlyHint", getattr(annotations, "read_only_hint", None))

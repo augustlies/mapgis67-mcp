@@ -19,6 +19,7 @@ pip install -e .
 ### 启动
 
 ```bash
+set MAPGIS_MCP_WORKSPACES=D:\AI Playground\mapgis67-mcp\temp
 python -m mapgis_mcp.server --transport stdio
 ```
 
@@ -28,23 +29,28 @@ python -m mapgis_mcp.server --transport stdio
 mapgis-mcp --transport stdio
 ```
 
+> **必须配置 `MAPGIS_MCP_WORKSPACES`**：所有文件读写工具（包括报告模板/插图、版面图层/插图、图例 `.cln`、工程裁剪 `.MPJ` 与输出目录）都会校验路径是否位于 `MAPGIS_MCP_WORKSPACES` 允许的根目录之下（多个目录用 `;` 分隔，禁止符号链接）。未设置时调用任意文件工具会返回 `ERR_PATH_OUT_OF_WORKSPACE`。
+
 ### MCP 客户端配置
 
-在 MCP 客户端的配置文件中加入（路径按实际安装位置调整）：
+在 MCP 客户端的配置文件中加入（路径按实际安装位置与工作目录调整）：
 
 ```json
 {
   "mcpServers": {
     "mapgis67": {
-      "command": "python",
+      "command": "C:\\Users\\ASUS\\AppData\\Local\\mapgis67-mcp\\venv\\Scripts\\python.exe",
       "args": ["-m", "mapgis_mcp.server", "--transport", "stdio"],
-      "cwd": "D:\\AI Playground\\mapgis67-mcp"
+      "cwd": "D:\\AI Playground\\mapgis67-mcp",
+      "env": {
+        "MAPGIS_MCP_WORKSPACES": "D:\\AI Playground\\mapgis67-mcp\\temp"
+      }
     }
   }
 }
 ```
 
-Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户端解析到系统 Python。
+Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户端解析到系统 Python。若要同时允许读取其他数据目录，可将多个绝对路径用 `;` 拼接进 `MAPGIS_MCP_WORKSPACES`。
 
 ---
 
@@ -85,6 +91,12 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 | `mapgis_raster_vectorize` | 按颜色/灰度分层把扫描图矢量化：颜色掩膜 → 去噪 → 细化 → 折线追踪/轮廓追踪 → 化简 → 断线连接，逐层输出 `.wl`/`.wp`；源图只读 | 写（新文件） |
 
 「写（新文件）」表示默认另存新文件，不覆盖原图。三个写工具 `mapgis_update_attributes`、`mapgis_append_features`、`mapgis_delete_features` 均支持 `output_path` 与 `overwrite`；显式原地写（`overwrite=True`）会自动生成 `.bak` 备份。`mapgis_build_regions` 另有 `must_differ` 保护，输入输出路径不得相同。
+
+**`ent_id` 与软删除约定（v1.4.1 起）**：
+- `mapgis_query_features` 返回的 `ent_id` 统一为图层内**唯一的 1-based 物理记录槽号**（`.wl`/`.wt` 为有效记录的物理序号，`.wp` 为拓扑区号），不再直接暴露可能重复或为 0 的 `ID` 字段值，确保跨图幅/过滤/分页后写操作仍精确命中目标要素。
+- `mapgis_update_attributes`、`mapgis_delete_features` 与几何更新优先按物理槽号匹配；当目标 ID 不在有效槽号内时仅允许匹配唯一且无歧义的 `ID` 字段值，存在重号会直接报 `ERR_INVALID_ARGUMENT`。
+- 软删除（`compact=False`）同步更新 `.wl`/`.wt` 几何标记、属性标记与头计数 `@260`（以及 `.wp` 拓扑与区属性标记），`mapgis_inspect_layer` 会如实返回 `physical_slot_count` 与 `soft_deleted_count`，读取、统计、导出与拓扑检查均自动跳过已软删除记录。
+- `mapgis_topology_check` 与 `mapgis_topology_build_regions` 在本地模式下支持 `async_mode=True` 后台异步执行，并通过 `mapgis_get_job_status` 轮询状态、进度与输出路径。
 
 ### v1.4 新工具（9 个）
 
@@ -379,6 +391,7 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 - **工程级裁剪与图库解析**：按多边形逐层裁剪 `.MPJ` 矢量图层并另存；只读解析 `.DBS` 层类、文件条目、段表与内嵌块
 - **剖面成图与报告**：采样序列 → PNG/SVG 剖面曲线，结构化章节与模板 → `.docx` 报告
 - **接边与版面导出**：跨图幅端点检测/对齐并另存副本，版面模型 → PNG/SVG 成品页
+- **扫描图矢量化**：按颜色/灰度分层掩膜、去噪、细化、追踪/化简与断线连接，逐层输出 `.wl`/`.wp`
 
 ### 原生拓扑造区（双工作区方案，`tol>=0.2` 可用）
 
@@ -416,9 +429,12 @@ Windows 上建议显式指定虚拟环境解释器的绝对路径，避免客户
 | `mapgis2shp>=2.7.3,<3` | 提供 `pymapgis`，负责 `.wt`/`.wl`/`.wp` 原生格式读写 |
 | `geopandas>=1.0` | 图层数据框与格式转换 |
 | `shapely>=2.0` | 几何运算（缓冲、叠加、裁剪、造区） |
+| `pyproj>=3.0` | 坐标系解析与重投影 |
 | `pandas>=2.0` | 属性表处理 |
-
-`pyproj` 由 `geopandas` 传递依赖引入，代码中通过 `GeoDataFrame.to_crs()` 间接使用，未直接 `import pyproj`。
+| `matplotlib>=3.8` | 柱状图、剖面曲线与版面渲染 |
+| `Pillow>=10` | 图像读写与矢量化预处理 |
+| `python-docx>=1.1` | `.docx` 报告生成与模板占位符替换 |
+| `openpyxl>=3.1` | Excel `.xlsx` 读写与明码表互转 |
 
 测试额外依赖：`pytest>=8,<9`、`pytest-asyncio>=0.24,<2`。
 
